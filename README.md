@@ -31,6 +31,10 @@ Android 앱 ──(Bluetooth + UWB)──▶ ESP32 + DW3000 보드 ──(Wi-Fi)
 
 ## 보드 FLASH 버튼
 
+USB 커넥터 옆에 **FLASH**라고 적힌 버튼입니다. 반대쪽 **RST**는 재부팅 버튼입니다.
+
+![FLASH 버튼과 IO0, GND 핀 위치](docs/images/flash-button.svg)
+
 버튼을 누르고 있다가 **손을 뗄 때** 동작합니다.
 
 | 누른 시간 | 동작 |
@@ -38,6 +42,18 @@ Android 앱 ──(Bluetooth + UWB)──▶ ESP32 + DW3000 보드 ──(Wi-Fi)
 | 3초 ~ 7초 | 휴대폰 연동 허용 (2분) |
 | 7초 ~ 12초 | SmartThings 등록 허용 (2분) |
 | 12초 이상 | Wi-Fi 설정 모드 (`RL-SETUP-…` Wi-Fi가 켜짐) |
+
+보드가 케이스 안에 있어 버튼을 누르기 어려우면 12핀 줄(J2)의 **IO0**과 **GND**를 외부 버튼이나 점퍼선으로 연결합니다.
+두 핀을 연결한 시간이 버튼을 누른 시간이 됩니다.
+
+- 전원을 켜거나 RST를 누를 때 두 핀이 연결되어 있으면 펌웨어가 실행되지 않습니다. 연결을 풀고 RST를 다시 누릅니다.
+- IO0을 3V3이나 5V0 핀에 연결하지 마세요.
+
+실제 보드 사진 (출처: [Makerfabs](https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000))
+
+| 앞면: USB 양옆의 FLASH, RST 버튼 | 뒷면: 12핀 줄의 핀 이름 (5V0, **GND**, IO3, IO1, **IO0** …) |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000/main/md_pic/main.jpg" alt="보드 앞면" width="360"> | <img src="https://wikiadmin.makerfabs.com/api/uploads/images/eca023b124ac4d67bbb85024c03e8287.png" alt="보드 뒷면" width="360"> |
 
 ## 폴더 구조
 

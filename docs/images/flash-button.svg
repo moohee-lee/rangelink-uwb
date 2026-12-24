@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<rect width="720" height="640" fill="#ffffff"/>
+<text x="345" y="30" font-size="18" font-weight="700" text-anchor="middle" fill="#222">Makerfabs ESP32 UWB DW3000 — 앞면 (USB가 아래)</text>
+<rect x="230" y="50" width="230" height="540" rx="12" fill="#d32f2f" stroke="#8e1b1b" stroke-width="2"/>
+<circle cx="244" cy="64" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
+<circle cx="446" cy="64" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
+<circle cx="244" cy="576" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
+<circle cx="446" cy="576" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
+<rect x="278" y="62" width="140" height="170" rx="4" fill="#c9ccd1" stroke="#80848a" stroke-width="2"/>
+<rect x="278" y="62" width="140" height="34" rx="4" fill="#3a3a3a"/>
+<text x="348" y="160" font-size="14" font-weight="700" text-anchor="middle" fill="#333">ESP32</text>
+<text x="348" y="178" font-size="12" text-anchor="middle" fill="#333">WROVER</text>
+<rect x="282" y="300" width="96" height="96" rx="4" fill="#c9ccd1" stroke="#80848a" stroke-width="2"/>
+<rect x="378" y="306" width="34" height="84" rx="3" fill="#eeeeee" stroke="#80848a" stroke-width="1.5"/>
+<text x="330" y="353" font-size="13" font-weight="700" text-anchor="middle" fill="#333">DW3000</text>
+<circle cx="246" cy="95.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="95.0" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="117.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="117.6" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="140.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="140.2" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="162.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="162.8" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="185.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="185.4" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="208.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="208.0" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="230.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="230.6" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="253.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="253.2" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="275.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="275.8" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="298.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="298.4" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="321.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="321.0" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="343.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="343.6" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="366.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="366.2" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="388.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="388.8" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="411.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="411.4" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="434.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="434.0" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="456.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="456.6" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="479.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="479.2" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="501.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="501.8" r="2.4" fill="#5a4300"/>
+<circle cx="246" cy="524.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="246" cy="524.4" r="2.4" fill="#5a4300"/>
+<text x="222" y="318" font-size="13" text-anchor="end" fill="#777">J1</text>
+<text x="462" y="84" font-size="12" fill="#777">J2 핀 이름 (뒷면에 인쇄)</text>
+<circle cx="444" cy="95.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="95.0" r="2.4" fill="#5a4300"/>
+<text x="462" y="99.5" font-size="13" fill="#555">5V0</text>
+<circle cx="444" cy="117.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="117.6" r="2.4" fill="#5a4300"/>
+<circle cx="444" cy="117.6" r="11" fill="none" stroke="#1565c0" stroke-width="3"/>
+<text x="462" y="122.6" font-size="15" font-weight="700" fill="#1565c0">GND</text>
+<circle cx="444" cy="140.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="140.2" r="2.4" fill="#5a4300"/>
+<text x="462" y="144.7" font-size="13" fill="#555">IO3</text>
+<circle cx="444" cy="162.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="162.8" r="2.4" fill="#5a4300"/>
+<text x="462" y="167.3" font-size="13" fill="#555">IO1</text>
+<circle cx="444" cy="185.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="185.4" r="2.4" fill="#5a4300"/>
+<circle cx="444" cy="185.4" r="11" fill="none" stroke="#1565c0" stroke-width="3"/>
+<text x="462" y="190.4" font-size="15" font-weight="700" fill="#1565c0">IO0</text>
+<circle cx="444" cy="208.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="208.0" r="2.4" fill="#5a4300"/>
+<text x="462" y="212.5" font-size="13" fill="#555">IO4</text>
+<circle cx="444" cy="230.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="230.6" r="2.4" fill="#5a4300"/>
+<text x="462" y="235.1" font-size="13" fill="#555">IO5</text>
+<circle cx="444" cy="253.2" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="253.2" r="2.4" fill="#5a4300"/>
+<text x="462" y="257.7" font-size="13" fill="#555">IO16</text>
+<circle cx="444" cy="275.8" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="275.8" r="2.4" fill="#5a4300"/>
+<text x="462" y="280.3" font-size="13" fill="#555">IO17</text>
+<circle cx="444" cy="298.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="298.4" r="2.4" fill="#5a4300"/>
+<text x="462" y="302.9" font-size="13" fill="#555">IO21</text>
+<circle cx="444" cy="321.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="321.0" r="2.4" fill="#5a4300"/>
+<text x="462" y="325.5" font-size="13" fill="#555">IO22</text>
+<circle cx="444" cy="343.6" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
+<circle cx="444" cy="343.6" r="2.4" fill="#5a4300"/>
+<text x="462" y="348.1" font-size="13" fill="#555">IO23</text>
+<path d="M500 117.6 H580 V136" fill="none" stroke="#1565c0" stroke-width="3"/>
+<path d="M500 185.4 H580 V167" fill="none" stroke="#1565c0" stroke-width="3"/>
+<rect x="540" y="136" width="150" height="31" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="615" y="157" font-size="13" font-weight="700" text-anchor="middle" fill="#0d47a1">외부 버튼 / 점퍼선</text>
+<text x="615" y="222" font-size="13" text-anchor="middle" fill="#0d47a1">IO0과 GND를 연결하면</text>
+<text x="615" y="240" font-size="13" text-anchor="middle" fill="#0d47a1">FLASH를 누른 것과 같음</text>
+<rect x="318" y="558" width="54" height="38" rx="4" fill="#bfc3c8" stroke="#6f7379" stroke-width="2"/>
+<text x="345" y="616" font-size="13" text-anchor="middle" fill="#555">USB</text>
+<rect x="262" y="548" width="34" height="30" rx="4" fill="#e6e6e6" stroke="#555" stroke-width="1.5"/>
+<circle cx="279" cy="563" r="9" fill="#222"/>
+<rect x="394" y="548" width="34" height="30" rx="4" fill="#e6e6e6" stroke="#555" stroke-width="1.5"/>
+<circle cx="411" cy="563" r="9" fill="#222"/>
+<circle cx="279" cy="563" r="25" fill="none" stroke="#f57c00" stroke-width="4"/>
+<path d="M254 548 L190 492" stroke="#f57c00" stroke-width="3"/>
+<text x="20" y="466" font-size="17" font-weight="700" fill="#e65100">FLASH 버튼 (IO0)</text>
+<text x="20" y="488" font-size="13" fill="#444">누르고 있다가 손을 떼면 동작</text>
+<path d="M430 563 L486 563" stroke="#777" stroke-width="2"/>
+<text x="492" y="560" font-size="14" font-weight="700" fill="#555">RST</text>
+<text x="492" y="578" font-size="12" fill="#777">재부팅 버튼</text>
+</svg>

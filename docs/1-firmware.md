@@ -130,5 +130,5 @@ firmware/.integration-pio/penv/bin/python \
 | Java 또는 SDK 오류 | 1-1의 SDK 설치 확인 후 1-3 다시 실행 |
 | `integration output root must be … mode 700` | `chmod 700 ~/RangeLinkPrivate/kits` 실행 후 다시 시도 |
 | 포트가 보이지 않음 | 데이터 전송용 USB 케이블로 바꾸고 다른 USB 포트에 연결 |
-| `Connecting...`에서 멈춤 | 보드의 FLASH(BOOT) 버튼을 누른 채로 다시 실행하고, 연결되면 손을 뗌 |
+| `Connecting...`에서 멈춤 | 보드의 [FLASH 버튼](../README.md#보드-flash-버튼)을 누른 채로 다시 실행하고, 연결되면 손을 뗌 |
 | 반복 재부팅, PSRAM 오류 | ESP32-WROVER(16MB, PSRAM) 보드인지 확인 |

@@ -42,7 +42,7 @@ TRUST="$KIT/public/android-trust.properties"
 [2-9](2-smartthings.md#2-9-smartthings에-보드-추가-처음-한-번)에서 Phone registration password를 정해 두어야 합니다.
 
 1. 휴대폰의 **Bluetooth**와 **UWB**를 켭니다. (삼성: 설정 → 연결 → UWB)
-2. 보드의 **FLASH 버튼을 3초** 누른 뒤 손을 뗍니다. 2분 동안 연동할 수 있습니다.
+2. 보드의 **FLASH 버튼을 3초** 누른 뒤 손을 뗍니다. 2분 동안 연동할 수 있습니다. ([버튼 위치](../README.md#보드-flash-버튼))
 3. **RangeLink 통합시험** 앱을 열고 요청하는 권한을 모두 허용합니다.
 4. 기기 선택 창에서 보드를 고릅니다.
 5. **휴대전화 별칭**과 **Phone registration password**를 입력하고 **연동하기**를 누릅니다.
