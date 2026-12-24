@@ -1,12 +1,14 @@
-# 1. 펌웨어 빌드와 보드 설치
+# 1. Build the firmware and flash the board
 
-macOS 기준입니다. 명령은 **터미널** 앱에 블록 단위로 붙여 넣어 실행합니다.
-오류가 나면 다음 단계로 넘어가지 말고 맨 아래 [문제 해결](#문제-해결)을 확인합니다.
+**English** | [한국어](1-firmware.ko.md)
 
-## 1-1. 프로그램 설치 (처음 한 번)
+These steps are for macOS. Paste each command block into the **Terminal** app.
+If an error appears, do not move on. Check [Troubleshooting](#troubleshooting) at the bottom.
 
-1. [Homebrew](https://brew.sh) 첫 화면의 설치 명령을 터미널에서 실행합니다.
-2. 필요한 프로그램을 설치합니다.
+## 1-1. Install programs (once)
+
+1. Run the install command shown on the [Homebrew](https://brew.sh) home page in Terminal.
+2. Install the required programs.
 
    ```bash
    xcode-select --install
@@ -14,28 +16,28 @@ macOS 기준입니다. 명령은 **터미널** 앱에 블록 단위로 붙여 �
    brew install --cask temurin@25 android-studio
    ```
 
-   `xcode-select`가 "already installed"라고 하면 그대로 진행합니다. Mac 비밀번호를 물으면 입력합니다.
-   Python은 꼭 **3.13**을 사용합니다. 더 최신 버전은 ESP32 빌드 도구가 지원하지 않습니다.
-3. Android Studio를 실행하고 처음 설정을 **Standard**로 끝냅니다.
-4. **More Actions → SDK Manager**에서 다음을 체크하고 **Apply**를 누릅니다.
+   If `xcode-select` says "already installed", just continue. Enter your Mac password if asked.
+   Use Python **3.13** exactly. Newer versions are not supported by the ESP32 build tools.
+3. Open Android Studio and finish the first setup with **Standard**.
+4. In **More Actions → SDK Manager**, check the items below and press **Apply**.
    - **SDK Platforms**: API Level **37**
    - **SDK Tools**: **Android SDK Platform-Tools**
 
-> 빌드 스크립트가 보드 펌웨어와 Android 앱을 함께 만들기 때문에 Android Studio도 필요합니다.
+> The build script makes both the board firmware and the Android app, so Android Studio is needed too.
 
-## 1-2. 소스 받기 (처음 한 번)
+## 1-2. Get the source (once)
 
-GitHub 저장소 페이지의 **Code** 버튼에서 주소를 복사해 `저장소주소` 자리에 넣습니다.
+Copy the address from the **Code** button on the GitHub repository page and put it in place of `REPOSITORY_URL`.
 
 ```bash
 cd ~
-git clone 저장소주소 rangelink
+git clone REPOSITORY_URL rangelink
 cd ~/rangelink
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
 ```
 
-## 1-3. 터미널 준비 (터미널을 열 때마다)
+## 1-3. Prepare the terminal (every new terminal)
 
 ```bash
 cd ~/rangelink
@@ -46,11 +48,11 @@ export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 KIT="$(cat ~/RangeLinkPrivate/kit-path.txt 2>/dev/null)"
 ```
 
-마지막 줄은 1-4에서 키트를 만든 뒤부터 사용됩니다.
+The last line starts working after you create the kit in 1-4.
 
-## 1-4. 키트 만들기 (처음 한 번)
+## 1-4. Create the kit (once)
 
-키트는 보드 인증서와 키를 모은 폴더입니다. 보드, 앱, 드라이버가 모두 이 키트를 사용합니다.
+The kit is a folder with the board's certificates and keys. The board, app, and driver all use this kit.
 
 ```bash
 mkdir -p -m 700 ~/RangeLinkPrivate
@@ -61,57 +63,57 @@ KIT="$(cat ~/RangeLinkPrivate/kit-path.txt)"
 ls "$KIT"
 ```
 
-`generated  integration-kit.json  private  public`이 보이면 성공입니다.
+Success if you see `generated  integration-kit.json  private  public`.
 
-> 이 명령은 **한 번만** 실행합니다. 키트를 다시 만들면 펌웨어, 앱, 드라이버를 모두 다시 설치해야 합니다.
-> `~/RangeLinkPrivate` 폴더는 지우지 말고 잘 보관하세요.
+> Run this **only once**. If you make a new kit, you must reinstall the firmware, app, and driver.
+> Keep the `~/RangeLinkPrivate` folder safe and do not delete it.
 
-## 1-5. 빌드
+## 1-5. Build
 
 ```bash
 ./firmware/scripts/build_integration.sh "$KIT"
 ```
 
-처음에는 도구를 내려받느라 10분 이상 걸릴 수 있습니다.
-마지막에 `RangeLink integration build: PASS`가 나오면 성공입니다.
+The first build downloads tools and can take 10 minutes or more.
+Success if the last lines show `RangeLink integration build: PASS`.
 
-| 결과물 | 위치 |
+| Output | Location |
 | --- | --- |
-| 펌웨어 | `firmware/.pio/build/rangelink_integration/firmware.bin` |
-| Android 앱 | `android/app/build/outputs/apk/integration/debug/app-integration-debug.apk` |
+| Firmware | `firmware/.pio/build/rangelink_integration/firmware.bin` |
+| Android app | `android/app/build/outputs/apk/integration/debug/app-integration-debug.apk` |
 
-## 1-6. 보드에 설치
+## 1-6. Flash the board
 
-1. 보드를 USB로 연결합니다. 시리얼 모니터 프로그램이 열려 있으면 닫습니다.
-2. 보드 포트를 확인합니다.
+1. Connect the board with USB. Close any serial monitor program.
+2. Find the board's port.
 
    ```bash
    ls /dev/cu.usbserial-*
    ```
 
-3. 나온 이름으로 `BOARD_PORT`를 정하고, 보드 내용을 백업합니다. 백업은 몇 분 걸립니다.
+3. Set `BOARD_PORT` to the name shown, then back up the board. The backup takes a few minutes.
 
    ```bash
-   BOARD_PORT=/dev/cu.usbserial-0001   # 위에서 나온 이름으로 바꾸기
+   BOARD_PORT=/dev/cu.usbserial-0001   # replace with the name shown above
    mkdir -p ~/RangeLinkPrivate/backups
    BACKUP="$HOME/RangeLinkPrivate/backups/board-$(date +%Y%m%d-%H%M%S).bin"
    ./firmware/scripts/backup_lab_board.sh "$BACKUP" "$BOARD_PORT"
    ```
 
-4. 펌웨어를 설치합니다. 빌드를 한 번 더 한 뒤 보드에 씁니다.
+4. Install the firmware. It builds once more and then writes to the board.
 
    ```bash
    ./firmware/scripts/upload_integration.sh --kit "$KIT" --backup "$BACKUP" "$BOARD_PORT"
    ```
 
-`Integration firmware and disposable NVS uploaded.`가 나오면 완료입니다.
+Done when you see `Integration firmware and disposable NVS uploaded.`
 
-다음: [2. SmartThings 드라이버 설치와 보드 등록](2-smartthings.md)
+Next: [2. Install the SmartThings driver and add the board](2-smartthings.md)
 
-## 펌웨어만 업데이트하기
+## Update only the firmware
 
-소스를 고친 뒤 Wi-Fi, SmartThings 등록, 휴대폰 등록을 **유지한 채** 펌웨어만 바꿀 때 사용합니다.
-1-6의 설치를 마친 보드에만 사용합니다. `BOARD_PORT`는 1-6처럼 정합니다.
+Use this after changing the source, to replace only the firmware and **keep** Wi-Fi, SmartThings, and phone registrations.
+Use it only on a board that finished 1-6. Set `BOARD_PORT` as in 1-6.
 
 ```bash
 ./firmware/scripts/build_integration.sh "$KIT"
@@ -121,14 +123,14 @@ firmware/.integration-pio/penv/bin/python \
   write-flash 0x30000 firmware/.pio/build/rangelink_integration/firmware.bin
 ```
 
-## 문제 해결
+## Troubleshooting
 
-| 증상 | 해결 |
+| Problem | Fix |
 | --- | --- |
-| `Python version must be 3.10 … 3.14` | `rm -rf .venv firmware/.integration-pio` 실행 후 1-2의 `python3.13` 명령부터 다시 실행 |
-| `Run the repository Python environment setup first.` | 1-2의 `venv`, `pip` 명령 다시 실행 |
-| Java 또는 SDK 오류 | 1-1의 SDK 설치 확인 후 1-3 다시 실행 |
-| `integration output root must be … mode 700` | `chmod 700 ~/RangeLinkPrivate/kits` 실행 후 다시 시도 |
-| 포트가 보이지 않음 | 데이터 전송용 USB 케이블로 바꾸고 다른 USB 포트에 연결 |
-| `Connecting...`에서 멈춤 | 보드의 [FLASH 버튼](../README.md#보드-flash-버튼)을 누른 채로 다시 실행하고, 연결되면 손을 뗌 |
-| 반복 재부팅, PSRAM 오류 | ESP32-WROVER(16MB, PSRAM) 보드인지 확인 |
+| `Python version must be 3.10 … 3.14` | Run `rm -rf .venv firmware/.integration-pio`, then repeat 1-2 from the `python3.13` line |
+| `Run the repository Python environment setup first.` | Run the `venv` and `pip` commands in 1-2 again |
+| Java or SDK error | Check the SDK install in 1-1, then run 1-3 again |
+| `integration output root must be … mode 700` | Run `chmod 700 ~/RangeLinkPrivate/kits` and try again |
+| Port does not appear | Use a USB cable that carries data and try another USB port |
+| Stuck at `Connecting...` | Hold the [FLASH button](../README.md#board-flash-button) (or connect IO0 to GND) and run again. Release once it connects |
+| Keeps rebooting, PSRAM error | Check that the board is ESP32-WROVER (16MB, PSRAM) |

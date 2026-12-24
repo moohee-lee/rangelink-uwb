@@ -13,10 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_DOCUMENTS = (
     "README.md",
+    "README.ko.md",
     "LICENSE",
     "docs/1-firmware.md",
+    "docs/1-firmware.ko.md",
     "docs/2-smartthings.md",
+    "docs/2-smartthings.ko.md",
     "docs/3-android.md",
+    "docs/3-android.ko.md",
 )
 
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")

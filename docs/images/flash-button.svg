@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
 <rect width="720" height="640" fill="#ffffff"/>
-<text x="345" y="30" font-size="18" font-weight="700" text-anchor="middle" fill="#222">Makerfabs ESP32 UWB DW3000 — 앞면 (USB가 아래)</text>
+<text x="345" y="30" font-size="18" font-weight="700" text-anchor="middle" fill="#222">Makerfabs ESP32 UWB DW3000 — front (USB at bottom)</text>
 <rect x="230" y="50" width="230" height="540" rx="12" fill="#d32f2f" stroke="#8e1b1b" stroke-width="2"/>
 <circle cx="244" cy="64" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
 <circle cx="446" cy="64" r="7" fill="#ffffff" stroke="#8e1b1b" stroke-width="2"/>
@@ -54,7 +54,7 @@
 <circle cx="246" cy="524.4" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
 <circle cx="246" cy="524.4" r="2.4" fill="#5a4300"/>
 <text x="222" y="318" font-size="13" text-anchor="end" fill="#777">J1</text>
-<text x="462" y="84" font-size="12" fill="#777">J2 핀 이름 (뒷면에 인쇄)</text>
+<text x="462" y="84" font-size="12" fill="#777">J2 pin names (printed on back)</text>
 <circle cx="444" cy="95.0" r="6" fill="#d4a017" stroke="#8a6d0a" stroke-width="1.5"/>
 <circle cx="444" cy="95.0" r="2.4" fill="#5a4300"/>
 <text x="462" y="99.5" font-size="13" fill="#555">5V0</text>
@@ -95,10 +95,10 @@
 <text x="462" y="348.1" font-size="13" fill="#555">IO23</text>
 <path d="M500 117.6 H580 V136" fill="none" stroke="#1565c0" stroke-width="3"/>
 <path d="M500 185.4 H580 V167" fill="none" stroke="#1565c0" stroke-width="3"/>
-<rect x="540" y="136" width="150" height="31" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
-<text x="615" y="157" font-size="13" font-weight="700" text-anchor="middle" fill="#0d47a1">외부 버튼 / 점퍼선</text>
-<text x="615" y="222" font-size="13" text-anchor="middle" fill="#0d47a1">IO0과 GND를 연결하면</text>
-<text x="615" y="240" font-size="13" text-anchor="middle" fill="#0d47a1">FLASH를 누른 것과 같음</text>
+<rect x="525" y="136" width="185" height="31" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="617" y="157" font-size="13" font-weight="700" text-anchor="middle" fill="#0d47a1">External button / jumper</text>
+<text x="617" y="222" font-size="13" text-anchor="middle" fill="#0d47a1">Connecting IO0 and GND</text>
+<text x="617" y="240" font-size="13" text-anchor="middle" fill="#0d47a1">= pressing FLASH</text>
 <rect x="318" y="558" width="54" height="38" rx="4" fill="#bfc3c8" stroke="#6f7379" stroke-width="2"/>
 <text x="345" y="616" font-size="13" text-anchor="middle" fill="#555">USB</text>
 <rect x="262" y="548" width="34" height="30" rx="4" fill="#e6e6e6" stroke="#555" stroke-width="1.5"/>
@@ -107,9 +107,9 @@
 <circle cx="411" cy="563" r="9" fill="#222"/>
 <circle cx="279" cy="563" r="25" fill="none" stroke="#f57c00" stroke-width="4"/>
 <path d="M254 548 L190 492" stroke="#f57c00" stroke-width="3"/>
-<text x="20" y="466" font-size="17" font-weight="700" fill="#e65100">FLASH 버튼 (IO0)</text>
-<text x="20" y="488" font-size="13" fill="#444">누르고 있다가 손을 떼면 동작</text>
+<text x="20" y="466" font-size="17" font-weight="700" fill="#e65100">FLASH button (IO0)</text>
+<text x="20" y="488" font-size="13" fill="#444">Acts when you release it</text>
 <path d="M430 563 L486 563" stroke="#777" stroke-width="2"/>
 <text x="492" y="560" font-size="14" font-weight="700" fill="#555">RST</text>
-<text x="492" y="578" font-size="12" fill="#777">재부팅 버튼</text>
+<text x="492" y="578" font-size="12" fill="#777">Reboot button</text>
 </svg>
