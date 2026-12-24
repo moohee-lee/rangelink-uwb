@@ -77,4 +77,11 @@ USB 커넥터 옆에 **FLASH**라고 적힌 버튼입니다. 반대쪽 **RST**�
 
 ## 라이선스
 
-[MIT](LICENSE). 빌드할 때 [Makerfabs DW3000 라이브러리](https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000)(Apache-2.0)를 자동으로 내려받습니다.
+[MIT](LICENSE).
+
+참고한 외부 자료:
+
+- [Makerfabs DW3000 라이브러리](https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000)(Apache-2.0)는 빌드할 때 내려받습니다. 이 저장소에는 들어 있지 않습니다.
+- FiRa STS 계산과 DW3000 레지스터 순서는 Qorvo의 공개 Linux UWB 코드(GPLv2)와 대조했습니다. 코드를 복사하지 않았습니다.
+- Android 테스트는 [sasodoma/uwb-ranging](https://github.com/sasodoma/uwb-ranging)과 대조했습니다. 진단 흐름은 `chronoshift/dw3000-samsung-fira-interop`(Apache-2.0)을 참고했습니다.
+- Android 앱은 AndroidX와 Material Components(Apache-2.0)를 사용합니다.

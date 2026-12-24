@@ -77,4 +77,11 @@ Real board photos (source: [Makerfabs](https://github.com/Makerfabs/Makerfabs-ES
 
 ## License
 
-[MIT](LICENSE). The build downloads the [Makerfabs DW3000 library](https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000) (Apache-2.0).
+[MIT](LICENSE).
+
+Third-party references:
+
+- The [Makerfabs DW3000 library](https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000) (Apache-2.0) is downloaded during the build. It is not included here.
+- FiRa STS derivation and DW3000 register order were cross-checked against Qorvo's public Linux UWB code (GPLv2). No code was copied.
+- Android tests were cross-checked with [sasodoma/uwb-ranging](https://github.com/sasodoma/uwb-ranging). The diagnostic flow referenced `chronoshift/dw3000-samsung-fira-interop` (Apache-2.0).
+- The Android app uses AndroidX and Material Components (Apache-2.0).
