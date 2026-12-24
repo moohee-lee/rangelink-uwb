@@ -27,11 +27,9 @@ If an error appears, do not move on. Check [Troubleshooting](#troubleshooting) a
 
 ## 1-2. Get the source (once)
 
-Copy the address from the **Code** button on the GitHub repository page and put it in place of `REPOSITORY_URL`.
-
 ```bash
 cd ~
-git clone REPOSITORY_URL rangelink
+git clone https://github.com/moohee-lee/rangelink-uwb.git rangelink
 cd ~/rangelink
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt

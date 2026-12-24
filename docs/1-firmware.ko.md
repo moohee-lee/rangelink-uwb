@@ -27,11 +27,9 @@ macOS 기준입니다. 명령은 **터미널** 앱에 블록 단위로 붙여 �
 
 ## 1-2. 소스 받기 (처음 한 번)
 
-GitHub 저장소 페이지의 **Code** 버튼에서 주소를 복사해 `저장소주소` 자리에 넣습니다.
-
 ```bash
 cd ~
-git clone 저장소주소 rangelink
+git clone https://github.com/moohee-lee/rangelink-uwb.git rangelink
 cd ~/rangelink
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
