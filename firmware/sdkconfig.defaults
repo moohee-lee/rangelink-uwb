@@ -1,0 +1,227 @@
+# RangeLink production component configuration. Secure Boot and release-mode
+# Flash Encryption signing/provisioning are performed by the external factory
+# flow; the application runtime refuses authorization until their eFuses and
+# encrypted NVS key partition are present.
+CONFIG_AUTOSTART_ARDUINO=y
+CONFIG_FREERTOS_HZ=1000
+# The authenticated control frame and the receiver rearm share a 2 ms slot.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# Match the proven diagnostic framework's optimization, including mbedTLS
+# and Arduino SPI. PlatformIO -Os only covers project/library compilation;
+# without this setting CMake builds these 2ms-slot dependencies with -Og.
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+# The production setup/loop callgraph gate reserves at least 8 KiB for
+# framework/RTOS/interrupt frames (4 KiB external runtime reserve plus a 4 KiB
+# loop safety floor) in addition to the known-project closure.  That closure is
+# 8 KiB because the gate measured the Role-1 sticky-resume migration chain at
+# 7,728 bytes on the audited preproduction Xtensa build: LAN frame -> transport service ->
+# runtime facade -> local continuation -> first-shadow capsule commit ->
+# lifecycle attestation -> authority commit replication -> SHA-256.  Every frame
+# on that chain is already at or below the 1,024-byte reachable frame bound, so
+# the remaining depth is inherent to the chain rather than to any single frame.
+# All three release-spec-bound roles share this exact sdkconfig authority;
+# external signing status is recorded separately in each build receipt.
+CONFIG_ARDUINO_LOOP_STACK_SIZE=16384
+
+# Keep release image metadata independent of wall-clock time, checkout paths,
+# and Git discovery. Release automation replaces the tracked application-version
+# placeholder with the canonical decimal softwareVersion from the release spec;
+# the bootloader has an independent, explicitly fixed version contract.
+CONFIG_APP_REPRODUCIBLE_BUILD=y
+CONFIG_APP_COMPILE_TIME_DATE=n
+CONFIG_BOOTLOADER_COMPILE_TIME_DATE=n
+CONFIG_APP_PROJECT_VER_FROM_CONFIG=y
+CONFIG_APP_PROJECT_VER="1"
+CONFIG_BOOTLOADER_PROJECT_VER=1
+
+# The verified target is ESP32-D0WD-V3. Secure Boot v2 is unavailable when the
+# binary permits pre-ECO3 silicon, so production refuses older revisions.
+CONFIG_ESP32_REV_MIN_3=y
+CONFIG_ESP32_REV_MIN=3
+CONFIG_ESP32_REV_MIN_FULL=300
+
+# The installed module has 16 MiB flash. Leave enough bootloader space for
+# Secure Boot v2 by moving the partition table from 0x8000 to 0x10000.
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# Build unsigned logical binaries for an external/HSM signing flow. The sealed
+# release producer regenerates exact ECO3/16MiB app and bootloader bytes from
+# their ELFs; the external signer alone adds the 64KiB Secure Boot v2 padding
+# and signature sector. No private signing key is present in this repository.
+CONFIG_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_V2_ENABLED=y
+CONFIG_SECURE_SIGNED_APPS=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=n
+# ROM download lockdown is an externally audited final factory operation.  The
+# application must not burn it implicitly during a pre-lock acceptance boot.
+CONFIG_SECURE_DISABLE_ROM_DL_MODE=n
+CONFIG_SECURE_INSECURE_ALLOW_DL_MODE=y
+
+# This build is intentionally not flashable by the local verification target.
+# An approved factory step pre-provisions a unique flash key and signed images.
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE=y
+CONFIG_NVS_ENCRYPTION=y
+
+# An unconfirmed OTA image rolls back automatically. The signed app descriptor
+# secure_version must equal the RangeLink RLIC contract. Confirming a release
+# whose version advances the device eFuse remains an explicit hardware rollout
+# gate; local build/test scripts never burn eFuses.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y
+CONFIG_BOOTLOADER_APP_SECURE_VERSION=1
+CONFIG_BOOTLOADER_APP_SEC_VER_SIZE_EFUSE_FIELD=32
+CONFIG_APP_ANTI_ROLLBACK=y
+CONFIG_APP_SECURE_VERSION=1
+
+# Production provisioning is Security 2 only. Security 0/1 are deliberately
+# unavailable so a configuration error cannot silently downgrade onboarding.
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1=n
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=n
+CONFIG_NETWORK_PROV_NETWORK_TYPE_WIFI=y
+
+# Required cryptographic primitives for BLE records, TLS, P-STS derivation,
+# signed OTA verification, and Wi-Fi Security 2.
+CONFIG_MBEDTLS_ECP_C=y
+CONFIG_MBEDTLS_ECDH_C=y
+CONFIG_MBEDTLS_ECDSA_C=y
+# Generator-point tables are public constants. Keep them in flash instead of
+# allocating their precomputation during each TLS/ECDSA operation.
+CONFIG_MBEDTLS_ECP_FIXED_POINT_OPTIM=y
+CONFIG_MBEDTLS_GCM_C=y
+CONFIG_MBEDTLS_HKDF_C=y
+CONFIG_MBEDTLS_SSL_KEYING_MATERIAL_EXPORT=y
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+# esp-tls allocates the outbound record buffer before each write. Stream
+# application frames through 2 KiB records to leave room for concurrent BLE
+# and TLS crypto; incoming TLS records retain their standard 16 KiB limit.
+CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=2048
+# Private keys, certificate parsing, plaintext records and handshake state
+# must never fall through to the unencrypted PSRAM allocator on original ESP32.
+CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC=y
+
+# The production target is the ESP32-WROVER module.  Require its quad PSRAM at
+# boot, but expose it only through the capability allocator: ordinary malloc,
+# every RangeLink credential/session owner and mbedTLS therefore remain in
+# internal DRAM.  ESP-IDF may place only Wi-Fi/lwIP packet buffers (TLS
+# ciphertext or public IP/mDNS traffic) in PSRAM.  Never ignore a missing chip;
+# a WROOM/no-PSRAM substitution is a hardware-contract failure, not a degraded
+# production mode.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_SPEED_40M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_MEMTEST=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=n
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=n
+CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=n
+
+# BLE is used for the versioned OOB/control service and the short physical
+# Wi-Fi provisioning window.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLE_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=y
+# RangeLink exposes one raw ESP-IDF GATT server in addition to Bluedroid's two
+# mandatory GAP/GATT service handle blocks. The controller and platform adapter
+# both support two simultaneous links; durable phone registrations are
+# independently bounded by kPersistentRegistrationCapacity. Keep BLE SMP for
+# link-layer protection, but do not reserve the unused GATT client or excess
+# server profile/attribute capacity in internal DRAM.
+CONFIG_BTDM_CTRL_BLE_MAX_CONN=2
+CONFIG_BT_ACL_CONNECTIONS=2
+CONFIG_BT_SMP_MAX_BONDS=8
+CONFIG_BT_ALARM_MAX_NUM=16
+CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY=y
+CONFIG_BT_GATT_MAX_SR_PROFILES=3
+CONFIG_BT_GATT_MAX_SR_ATTRIBUTES=16
+CONFIG_BT_GATTC_ENABLE=n
+CONFIG_BT_BLE_42_DTM_TEST_EN=n
+CONFIG_BT_BLE_42_SCAN_EN=n
+CONFIG_BTDM_CTRL_FULL_SCAN_SUPPORTED=n
+
+# The frozen SmartThings LAN contract is IPv4-only and publishes exactly one
+# _uwb-access._tcp service on the STA interface. Bound the stack to that
+# deployed contract so BLE, UWB and mutually authenticated LAN have runtime
+# headroom in the WROVER's security-sensitive INTERNAL DRAM pool.
+CONFIG_LWIP_IPV6=n
+# A 250 ms TCP tick gives lwIP a 500 ms retransmit clock. On a local
+# link even the steady three-tick retry can outlive the 1 s range sample.
+# Use a 100 ms retransmit clock and leave room for one initial retry.
+CONFIG_LWIP_TCP_TMR_INTERVAL=50
+CONFIG_LWIP_TCP_RTO_TIME=500
+CONFIG_MDNS_MAX_INTERFACES=1
+CONFIG_MDNS_MAX_SERVICES=1
+CONFIG_MDNS_ACTION_QUEUE_LEN=8
+CONFIG_MDNS_TASK_STACK_SIZE=3072
+CONFIG_MDNS_PREDEF_NETIF_AP=n
+CONFIG_MDNS_PREDEF_NETIF_ETH=n
+# Arduino's component manifest pulls esp-modbus into the IDF build even though
+# RangeLink does not use Modbus. Its optional mDNS integration assumes IPv6 and
+# is both unused and incompatible with the IPv4-only product configuration.
+CONFIG_FMB_MDNS_INTEGRATION_ENABLE=n
+
+# Arduino is only a thin compatibility layer for the verified DW3000/SPI code
+# and the Wi-Fi/BLE platform adapters. Selective compilation prevents unrelated
+# RainMaker/Zigbee/media libraries from entering the production link. Wi-Fi
+# onboarding uses Arduino 3.3.x's managed network_provisioning Security 2 API.
+CONFIG_ARDUINO_SELECTIVE_COMPILATION=y
+CONFIG_ARDUINO_SELECTIVE_SPI=y
+CONFIG_ARDUINO_SELECTIVE_Wire=n
+CONFIG_ARDUINO_SELECTIVE_ESP_SR=n
+CONFIG_ARDUINO_SELECTIVE_ESP_Video=n
+CONFIG_ARDUINO_SELECTIVE_EEPROM=n
+# Arduino BLE's CCCD implementation persists its value through Preferences.
+CONFIG_ARDUINO_SELECTIVE_Preferences=y
+CONFIG_ARDUINO_SELECTIVE_Ticker=n
+CONFIG_ARDUINO_SELECTIVE_Update=n
+CONFIG_ARDUINO_SELECTIVE_Zigbee=n
+CONFIG_ARDUINO_SELECTIVE_FS=n
+CONFIG_ARDUINO_SELECTIVE_SD=n
+CONFIG_ARDUINO_SELECTIVE_SD_MMC=n
+CONFIG_ARDUINO_SELECTIVE_SPIFFS=n
+CONFIG_ARDUINO_SELECTIVE_FFat=n
+CONFIG_ARDUINO_SELECTIVE_LittleFS=n
+CONFIG_ARDUINO_SELECTIVE_Network=y
+CONFIG_ARDUINO_SELECTIVE_Ethernet=n
+CONFIG_ARDUINO_SELECTIVE_PPP=n
+CONFIG_ARDUINO_SELECTIVE_Hash=n
+CONFIG_ARDUINO_SELECTIVE_ArduinoOTA=n
+CONFIG_ARDUINO_SELECTIVE_AsyncUDP=n
+CONFIG_ARDUINO_SELECTIVE_DNSServer=n
+CONFIG_ARDUINO_SELECTIVE_ESPmDNS=y
+CONFIG_ARDUINO_SELECTIVE_HTTPClient=n
+CONFIG_ARDUINO_SELECTIVE_Matter=n
+CONFIG_ARDUINO_SELECTIVE_NetBIOS=n
+CONFIG_ARDUINO_SELECTIVE_WebServer=n
+CONFIG_ARDUINO_SELECTIVE_WiFi=y
+CONFIG_ARDUINO_SELECTIVE_NetworkClientSecure=y
+CONFIG_ARDUINO_SELECTIVE_WiFiProv=n
+CONFIG_ARDUINO_SELECTIVE_BLE=y
+CONFIG_ARDUINO_SELECTIVE_BluetoothSerial=n
+CONFIG_ARDUINO_SELECTIVE_SimpleBLE=n
+CONFIG_ARDUINO_SELECTIVE_RainMaker=n
+CONFIG_ARDUINO_SELECTIVE_OpenThread=n
+CONFIG_ARDUINO_SELECTIVE_Insights=n
+
+# RangeLink LAN traffic is low-bandwidth control/telemetry. Keep the ESP32's
+# scarce IRAM available for BLE and the DW3000 timing path instead of the Wi-Fi
+# throughput-only fast paths (roughly 27 KiB combined according to ESP-IDF).
+# Four static RX buffers remain above the SDK minimum and match the BA window;
+# bounded dynamic pools still cover onboarding plus one low-rate TLS controller.
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=4
+CONFIG_ESP_WIFI_RX_BA_WIN=4
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER=y
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER=n
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=4
+CONFIG_ESP_WIFI_CACHE_TX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_MGMT_SBUF_NUM=8

@@ -1,0 +1,10 @@
+{
+  "dashboard": {"states": [], "actions": [], "basicPlus": []},
+  "detailView": [
+    {"label": "Revoke registration", "displayType": "pushButton", "pushButton": {"command": "revoke"}},
+    {"label": "Delete registration", "displayType": "pushButton", "pushButton": {"command": "deleteRegistration"}}
+  ],
+  "automation": {"conditions": [], "actions": []},
+  "id": "__NAMESPACE__.registrationManagement",
+  "version": 1
+}

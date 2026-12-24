@@ -1,0 +1,82 @@
+{
+  "$comment": "Cross-field image/source/target and credential-continuity equality is enforced by power_cut_campaign.py against the exact pending request.",
+  "$id": "https://rangelink.local/contracts/power-cut-adapter-result-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bootCount": {
+      "maximum": 10000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "durationMs": {
+      "maximum": 86400000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "evidenceByteLength": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "evidenceDigestSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "invocationId": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedCredentialContinuitySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedCredentialGeneration": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "observedImageSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedSecureVersion": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "recoveryState": {
+      "enum": [
+        "clear",
+        "sticky"
+      ]
+    },
+    "retiredOldAccepted": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "rangelink.power-cut-adapter.result.v1"
+    },
+    "terminalState": {
+      "enum": [
+        "complete-new",
+        "complete-old"
+      ]
+    }
+  },
+  "required": [
+    "bootCount",
+    "durationMs",
+    "evidenceByteLength",
+    "evidenceDigestSha256",
+    "invocationId",
+    "observedCredentialContinuitySha256",
+    "observedCredentialGeneration",
+    "observedImageSha256",
+    "observedSecureVersion",
+    "recoveryState",
+    "retiredOldAccepted",
+    "schema",
+    "terminalState"
+  ],
+  "title": "RangeLink power-cut adapter result v1",
+  "type": "object"
+}

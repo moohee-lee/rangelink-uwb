@@ -1,0 +1,66 @@
+{
+  "tag": "en",
+  "label": "RangeLink Phone Management",
+  "attributes": {
+    "passwordStatus": {
+      "label": "Phone registration password",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "notSet": {
+            "label": "Not set in SmartThings"
+          },
+          "syncing": {
+            "label": "Applying to board"
+          },
+          "configured": {
+            "label": "Configured"
+          },
+          "error": {
+            "label": "Check password and connection"
+          }
+        }
+      }
+    },
+    "registeredPhones": {
+      "label": "Registered phones",
+      "displayTemplate": "{{value}}"
+    },
+    "registrationEvent": {
+      "label": "Registration event",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "added": {
+            "label": "Phone added"
+          },
+          "approved": {
+            "label": "Phone approved"
+          },
+          "rejected": {
+            "label": "Phone rejected"
+          },
+          "expired": {
+            "label": "Request expired"
+          },
+          "revoked": {
+            "label": "Phone access revoked"
+          },
+          "deleted": {
+            "label": "Phone deleted"
+          }
+        }
+      }
+    }
+  },
+  "commands": {
+    "deletePhone": {
+      "label": "Delete phone by verification code",
+      "arguments": {
+        "verificationCode": {
+          "label": "12-character verification code"
+        }
+      }
+    }
+  }
+}

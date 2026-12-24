@@ -1,0 +1,162 @@
+{
+  "$comment": "The coordinator rejects a result unless the echoed invocation and tuple digest match, the requested boundary was reached, the declared fault was applied exactly, and observedTerminal equals one of the request's complete terminal profiles.",
+  "$id": "https://rangelink.local/contracts/power-cut-adapter-result-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink power-cut adapter result v2",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageRole": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "installedImageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "secureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "selectedPartition": {
+          "enum": [
+            "ota_0",
+            "ota_1"
+          ]
+        },
+        "protectedRootKind": {
+          "enum": [
+            "legacy-v4",
+            "v5-capsule-read-only"
+          ]
+        },
+        "protectedRootGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "otaJournalPhase": {
+          "const": "confirmed"
+        },
+        "storeGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "stateCommitmentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "imageRole",
+        "installedImageSha256",
+        "secureVersion",
+        "selectedPartition",
+        "protectedRootKind",
+        "protectedRootGeneration",
+        "otaJournalPhase",
+        "storeGeneration",
+        "stateCommitmentSha256"
+      ]
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "rangelink.power-cut-adapter.result.v2"
+    },
+    "invocationId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tupleSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "faultModeObserved": {
+      "enum": [
+        "power-loss",
+        "ambiguous-commit-result"
+      ]
+    },
+    "boundaryReached": {
+      "type": "boolean"
+    },
+    "faultApplied": {
+      "type": "boolean"
+    },
+    "powerInterrupted": {
+      "type": "boolean"
+    },
+    "boundaryWitnessSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedTerminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "observedCredentialContinuitySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedCredentialGeneration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "recoveryState": {
+      "enum": [
+        "clear",
+        "sticky"
+      ]
+    },
+    "retiredOldAccepted": {
+      "type": "boolean"
+    },
+    "bootCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "evidenceDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidenceByteLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    }
+  },
+  "required": [
+    "schema",
+    "invocationId",
+    "tupleSha256",
+    "faultModeObserved",
+    "boundaryReached",
+    "faultApplied",
+    "powerInterrupted",
+    "boundaryWitnessSha256",
+    "observedTerminal",
+    "observedCredentialContinuitySha256",
+    "observedCredentialGeneration",
+    "recoveryState",
+    "retiredOldAccepted",
+    "bootCount",
+    "durationMs",
+    "evidenceDigestSha256",
+    "evidenceByteLength"
+  ]
+}

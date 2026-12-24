@@ -1,0 +1,49 @@
+{
+  "dashboard": {
+    "states": [],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [],
+  "automation": {
+    "conditions": [
+      {
+        "label": "거리 (m)",
+        "displayType": "numberField",
+        "numberField": {
+          "value": "distanceMeters.value",
+          "valueType": "number",
+          "range": [
+            -1,
+            99
+          ]
+        }
+      },
+      {
+        "label": "측정 상태",
+        "displayType": "list",
+        "list": {
+          "value": "connectionState.value",
+          "valueType": "string",
+          "alternatives": [
+            {
+              "key": "connected",
+              "value": "측정 중"
+            },
+            {
+              "key": "stale",
+              "value": "측정 없음"
+            },
+            {
+              "key": "offline",
+              "value": "연결 끊김"
+            }
+          ]
+        }
+      }
+    ],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangelinkApprovedPhone",
+  "version": 1
+}

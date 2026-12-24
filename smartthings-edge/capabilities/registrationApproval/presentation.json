@@ -1,0 +1,10 @@
+{
+  "dashboard": {"states": [], "actions": [], "basicPlus": []},
+  "detailView": [
+    {"label": "Approve registration", "displayType": "pushButton", "pushButton": {"command": "approve"}},
+    {"label": "Reject registration", "displayType": "pushButton", "pushButton": {"command": "reject"}}
+  ],
+  "automation": {"conditions": [], "actions": []},
+  "id": "__NAMESPACE__.registrationApproval",
+  "version": 1
+}

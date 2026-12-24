@@ -1,0 +1,192 @@
+{
+  "$comment": "Schema v1 is deliberately preproduction-only and non-promotable. The verifier additionally requires each role to carry owner-controlled preproduction/non-signable execution evidence, no trusted-builder attestation, byte-exact source and toolchain manifest bindings, the exact Role-1/2/3 policy, every published output basename with its byte size and SHA-256 digest, and strict software-version ordering. A production-final signed triad requires a distinct future authenticated schema.",
+  "$id": "https://rangelink.local/contracts/production-role-triad-receipt-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink preproduction Role-1/Role-2/Role-3 triad receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "authorityAbi": {"const": 1},
+    "evidenceClass": {"const": "preproduction"},
+    "externallySecureBootSigned": {"const": false},
+    "featureMask": {"const": 0},
+    "journalAbi": {"const": 1},
+    "productId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "productTrustAnchorSha256": {
+      "$ref": "#/$defs/sha256",
+      "not": {"const": "0000000000000000000000000000000000000000000000000000000000000000"}
+    },
+    "productionSignable": {"const": false},
+    "readerAbi": {"const": 5},
+    "role1": {"$ref": "#/$defs/role1"},
+    "role2": {"$ref": "#/$defs/role2"},
+    "role3": {"$ref": "#/$defs/role3"},
+    "schema": {"const": "rangelink.production-role-triad.receipt.v1"},
+    "sharedArtifactsSha256": {"$ref": "#/$defs/sha256"},
+    "sourceDateEpoch": {"type": "string", "pattern": "^[1-9][0-9]{0,11}$"},
+    "sourceInputManifestSha256": {"$ref": "#/$defs/sha256"},
+    "sourceSecureVersion": {"type": "integer", "minimum": 1, "maximum": 32},
+    "toolchainManifestSha256": {"$ref": "#/$defs/sha256"}
+  },
+  "required": [
+    "authorityAbi",
+    "evidenceClass",
+    "externallySecureBootSigned",
+    "featureMask",
+    "journalAbi",
+    "productId",
+    "productTrustAnchorSha256",
+    "productionSignable",
+    "readerAbi",
+    "role1",
+    "role2",
+    "role3",
+    "schema",
+    "sharedArtifactsSha256",
+    "sourceDateEpoch",
+    "sourceInputManifestSha256",
+    "sourceSecureVersion",
+    "toolchainManifestSha256"
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size": {"type": "integer", "minimum": 1, "maximum": 134217728}
+      },
+      "required": ["sha256", "size"]
+    },
+    "outputArtifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boot_app0.bin": {"$ref": "#/$defs/artifact"},
+        "bootloader.bin": {"$ref": "#/$defs/artifact"},
+        "bootloader.elf": {"$ref": "#/$defs/artifact"},
+        "bootloader.map": {"$ref": "#/$defs/artifact"},
+        "build-context.json": {"$ref": "#/$defs/artifact"},
+        "build.ninja": {"$ref": "#/$defs/artifact"},
+        "compile_commands.json": {"$ref": "#/$defs/artifact"},
+        "firmware.bin": {"$ref": "#/$defs/artifact"},
+        "firmware.elf": {"$ref": "#/$defs/artifact"},
+        "firmware.map": {"$ref": "#/$defs/artifact"},
+        "generated-platformio.ini": {"$ref": "#/$defs/artifact"},
+        "generated-product-trust-anchor.h": {"$ref": "#/$defs/artifact"},
+        "generated-sdkconfig": {"$ref": "#/$defs/artifact"},
+        "partitions.bin": {"$ref": "#/$defs/artifact"},
+        "production-build-contract.json": {"$ref": "#/$defs/artifact"},
+        "resolved-toolchain-manifest.json": {"$ref": "#/$defs/artifact"},
+        "source-input-manifest.json": {"$ref": "#/$defs/artifact"}
+      },
+      "required": [
+        "boot_app0.bin",
+        "bootloader.bin",
+        "bootloader.elf",
+        "bootloader.map",
+        "build-context.json",
+        "build.ninja",
+        "compile_commands.json",
+        "firmware.bin",
+        "firmware.elf",
+        "firmware.map",
+        "generated-platformio.ini",
+        "generated-product-trust-anchor.h",
+        "generated-sdkconfig",
+        "partitions.bin",
+        "production-build-contract.json",
+        "resolved-toolchain-manifest.json",
+        "source-input-manifest.json"
+      ]
+    },
+    "roleBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authorityAbi": {"const": 1},
+        "buildEvidenceSha256": {"$ref": "#/$defs/sha256"},
+        "environment": {"type": "string"},
+        "featureMask": {"const": 0},
+        "firmwareSha256": {"$ref": "#/$defs/sha256"},
+        "firmwareSize": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "imageRole": {"type": "integer", "minimum": 1, "maximum": 3},
+        "journalAbi": {"const": 1},
+        "outputArtifacts": {"$ref": "#/$defs/outputArtifacts"},
+        "outputSetSha256": {"$ref": "#/$defs/sha256"},
+        "readableSchemaMask": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "readerAbi": {"const": 5},
+        "releaseSpecSha256": {"$ref": "#/$defs/sha256"},
+        "secureVersion": {"type": "integer", "minimum": 1, "maximum": 32},
+        "softwareVersion": {"type": "integer", "minimum": 1, "maximum": 18446744073709551615},
+        "targetPartition": {"type": "string"},
+        "writerSchema": {"type": "integer", "minimum": 1, "maximum": 65535}
+      },
+      "required": [
+        "authorityAbi",
+        "buildEvidenceSha256",
+        "environment",
+        "featureMask",
+        "firmwareSha256",
+        "firmwareSize",
+        "imageRole",
+        "journalAbi",
+        "outputArtifacts",
+        "outputSetSha256",
+        "readableSchemaMask",
+        "readerAbi",
+        "releaseSpecSha256",
+        "secureVersion",
+        "softwareVersion",
+        "targetPartition",
+        "writerSchema"
+      ]
+    },
+    "role1": {
+      "allOf": [
+        {"$ref": "#/$defs/roleBase"},
+        {
+          "properties": {
+            "environment": {"const": "rangelink_production"},
+            "imageRole": {"const": 1},
+            "readableSchemaMask": {"const": 24},
+            "targetPartition": {"const": "ota_0"},
+            "writerSchema": {"const": 4}
+          }
+        }
+      ]
+    },
+    "role2": {
+      "allOf": [
+        {"$ref": "#/$defs/roleBase"},
+        {
+          "properties": {
+            "environment": {"const": "rangelink_production_rescue"},
+            "imageRole": {"const": 2},
+            "readableSchemaMask": {"const": 56},
+            "targetPartition": {"const": "ota_1"},
+            "writerSchema": {"const": 4}
+          }
+        }
+      ]
+    },
+    "role3": {
+      "allOf": [
+        {"$ref": "#/$defs/roleBase"},
+        {
+          "properties": {
+            "environment": {"const": "rangelink_production_v5"},
+            "imageRole": {"const": 3},
+            "readableSchemaMask": {"const": 48},
+            "targetPartition": {"const": "ota_0"},
+            "writerSchema": {"const": 5}
+          }
+        }
+      ]
+    }
+  }
+}

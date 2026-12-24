@@ -1,0 +1,20 @@
+{
+  "tag": "ko",
+  "label": "페어링 상태",
+  "attributes": {
+    "pairingStatus": {
+      "label": "보드 페어링",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "required": {"label": "물리 코드 필요"},
+          "claiming": {"label": "등록 중"},
+          "paired": {"label": "페어링됨"},
+          "rejected": {"label": "등록 거부됨"},
+          "unavailable": {"label": "사용 불가"}
+        }
+      }
+    },
+    "safeDetail": {"label": "안전 세부 정보", "displayTemplate": "{{value}}"}
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{distanceDisplay.value}}"
+      }
+    ],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "거리",
+      "displayType": "state",
+      "state": {
+        "label": "{{distanceDisplay.value}}"
+      }
+    },
+    {
+      "label": "측정상태",
+      "displayType": "state",
+      "state": {
+        "label": "{{connectionState.value}}",
+        "alternatives": [
+          {
+            "key": "connected",
+            "value": "측정중"
+          },
+          {
+            "key": "stale",
+            "value": "측정없음"
+          },
+          {
+            "key": "offline",
+            "value": "연결끊김"
+          },
+          {
+            "key": "connecting",
+            "value": "연결중"
+          }
+        ]
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "label": "거리",
+        "displayType": "numberField",
+        "numberField": {
+          "value": "distanceCentimeters.value",
+          "valueType": "number",
+          "unit": "distanceCentimeters.unit",
+          "range": [
+            -100,
+            9900
+          ]
+        }
+      },
+      {
+        "label": "측정상태",
+        "displayType": "list",
+        "list": {
+          "value": "connectionState.value",
+          "valueType": "string",
+          "alternatives": [
+            {
+              "key": "connected",
+              "value": "측정중"
+            },
+            {
+              "key": "stale",
+              "value": "측정없음"
+            },
+            {
+              "key": "offline",
+              "value": "연결끊김"
+            },
+            {
+              "key": "connecting",
+              "value": "연결중"
+            }
+          ]
+        }
+      }
+    ],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangelinkPhoneRange",
+  "version": 1
+}

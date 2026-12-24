@@ -1,0 +1,367 @@
+{
+  "$comment": "records.jsonl contains one canonical v2 object per line. recordDigestSha256 is SHA-256 of the same object without recordDigestSha256, serialized with sorted keys, compact separators, ASCII escapes, and one trailing LF. The runtime verifier reconstructs every request from the exact manifest and immutable tuple matrix before accepting a record.",
+  "$id": "https://rangelink.local/contracts/power-cut-campaign-record-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink Phase-2 power-cut campaign record v2",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "tuple": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tupleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "domain": {
+          "enum": [
+            "persistent-writer",
+            "workflow",
+            "ota-role-transition"
+          ]
+        },
+        "executorRole": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "transactionKind": {
+          "enum": [
+            "compatibility-storage",
+            "phase2-ota",
+            "v5-migration",
+            "rescue-validation",
+            "migration-workflow"
+          ]
+        },
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "transitionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "cutpointId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "faultMode": {
+          "enum": [
+            "power-loss",
+            "ambiguous-commit-result"
+          ]
+        },
+        "powerInterrupted": {
+          "type": "boolean"
+        },
+        "allowedTerminalStates": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "complete-old",
+              "complete-new"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "requiredObservedTerminalStates": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "complete-old",
+              "complete-new"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "tupleId",
+        "domain",
+        "executorRole",
+        "transactionKind",
+        "storeId",
+        "operationId",
+        "transitionId",
+        "cutpointId",
+        "faultMode",
+        "powerInterrupted",
+        "allowedTerminalStates",
+        "requiredObservedTerminalStates"
+      ]
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageRole": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "installedImageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "secureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "selectedPartition": {
+          "enum": [
+            "ota_0",
+            "ota_1"
+          ]
+        },
+        "protectedRootKind": {
+          "enum": [
+            "legacy-v4",
+            "v5-capsule-read-only"
+          ]
+        },
+        "protectedRootGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "otaJournalPhase": {
+          "const": "confirmed"
+        },
+        "storeGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "stateCommitmentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "imageRole",
+        "installedImageSha256",
+        "secureVersion",
+        "selectedPartition",
+        "protectedRootKind",
+        "protectedRootGeneration",
+        "otaJournalPhase",
+        "storeGeneration",
+        "stateCommitmentSha256"
+      ]
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "rangelink.power-cut-campaign.record.v2"
+    },
+    "manifestDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "campaignId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "devicePseudonym": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "adapterConfigSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "adapterId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{2,63}$"
+    },
+    "adapterVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$"
+    },
+    "releasePairReceiptSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "qualificationMatrixSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "credentialContinuitySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "credentialGeneration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10099
+    },
+    "tuple": {
+      "$ref": "#/$defs/tuple"
+    },
+    "tupleSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "oldTerminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "newTerminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "previousRecordDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "invocationId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "faultModeObserved": {
+      "enum": [
+        "power-loss",
+        "ambiguous-commit-result"
+      ]
+    },
+    "boundaryReached": {
+      "type": "boolean"
+    },
+    "faultApplied": {
+      "type": "boolean"
+    },
+    "powerInterrupted": {
+      "type": "boolean"
+    },
+    "boundaryWitnessSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedTerminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "observedCredentialContinuitySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedCredentialGeneration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "recoveryState": {
+      "enum": [
+        "clear",
+        "sticky"
+      ]
+    },
+    "retiredOldAccepted": {
+      "type": "boolean"
+    },
+    "bootCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "evidenceDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidenceByteLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "terminalState": {
+      "enum": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    "credentialRetained": {
+      "type": "boolean"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "recordDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "manifestDigestSha256",
+    "campaignId",
+    "devicePseudonym",
+    "adapterConfigSha256",
+    "adapterId",
+    "adapterVersion",
+    "releasePairReceiptSha256",
+    "qualificationMatrixSha256",
+    "credentialContinuitySha256",
+    "credentialGeneration",
+    "sequence",
+    "tuple",
+    "tupleSha256",
+    "repetition",
+    "oldTerminal",
+    "newTerminal",
+    "previousRecordDigestSha256",
+    "invocationId",
+    "faultModeObserved",
+    "boundaryReached",
+    "faultApplied",
+    "powerInterrupted",
+    "boundaryWitnessSha256",
+    "observedTerminal",
+    "observedCredentialContinuitySha256",
+    "observedCredentialGeneration",
+    "recoveryState",
+    "retiredOldAccepted",
+    "bootCount",
+    "durationMs",
+    "evidenceDigestSha256",
+    "evidenceByteLength",
+    "terminalState",
+    "credentialRetained",
+    "passed",
+    "recordDigestSha256"
+  ]
+}

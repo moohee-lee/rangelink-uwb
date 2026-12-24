@@ -1,0 +1,113 @@
+{
+  "tag": "en",
+  "label": "RangeLink Phone Management",
+  "attributes": {
+    "passwordStatus": {
+      "label": "Phone registration password",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "notSet": {
+            "label": "Not set in SmartThings"
+          },
+          "syncing": {
+            "label": "Applying to board"
+          },
+          "configured": {
+            "label": "Configured"
+          },
+          "error": {
+            "label": "Check password and connection"
+          }
+        }
+      }
+    },
+    "registeredPhones": {
+      "label": "Linked phones",
+      "displayTemplate": "{{value}}"
+    },
+    "registrationEvent": {
+      "label": "Registration event",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "added": {
+            "label": "Phone added"
+          },
+          "approved": {
+            "label": "Phone approved"
+          },
+          "rejected": {
+            "label": "Phone rejected"
+          },
+          "expired": {
+            "label": "Request expired"
+          },
+          "revoked": {
+            "label": "Phone access revoked"
+          },
+          "deleted": {
+            "label": "Phone deleted"
+          }
+        }
+      }
+    },
+    "approvedPhones": {
+      "label": "Linked phones",
+      "displayTemplate": "{{value}}"
+    },
+    "pendingPhones": {
+      "label": "Link requests",
+      "displayTemplate": "{{value}}"
+    },
+    "unlinkRequest": {
+      "label": "Unlink phone",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "none": {
+            "label": "Choose a phone to unlink"
+          },
+          "1": {
+            "label": "Unlinking phone 1"
+          },
+          "2": {
+            "label": "Unlinking phone 2"
+          },
+          "3": {
+            "label": "Unlinking phone 3"
+          },
+          "4": {
+            "label": "Unlinking phone 4"
+          },
+          "5": {
+            "label": "Unlinking phone 5"
+          },
+          "6": {
+            "label": "Unlinking phone 6"
+          },
+          "7": {
+            "label": "Unlinking phone 7"
+          },
+          "8": {
+            "label": "Unlinking phone 8"
+          }
+        }
+      }
+    },
+    "availablePhones": {
+      "label": "Linked phone numbers",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "unlinkPhone": {
+      "label": "Unlink phone",
+      "arguments": {
+        "phoneSlot": {
+          "label": "Phone number"
+        }
+      }
+    }
+  }
+}

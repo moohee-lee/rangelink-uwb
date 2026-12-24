@@ -1,0 +1,5 @@
+name: RangeLink LAN Bridge
+packageKey: rangelink-production
+permissions:
+  lan: {}
+  discovery: {}

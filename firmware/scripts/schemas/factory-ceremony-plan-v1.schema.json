@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangelink.local/schemas/factory-ceremony-plan-v1.schema.json",
+  "title": "RangeLink immutable factory ceremony plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "actions",
+    "artifacts",
+    "board",
+    "ceremonyIdHex",
+    "createdAtUtc",
+    "domain",
+    "expiresAtUtc",
+    "keys",
+    "policy",
+    "release",
+    "schema",
+    "signatureHex"
+  ],
+  "properties": {
+    "schema": {"const": 1},
+    "domain": {"const": "RangeLink-v2/factory-ceremony-plan-v1"},
+    "ceremonyIdHex": {"$ref": "#/$defs/sha256"},
+    "createdAtUtc": {"$ref": "#/$defs/utcSeconds"},
+    "expiresAtUtc": {"$ref": "#/$defs/utcSeconds"},
+    "signatureHex": {"type": "string", "pattern": "^[0-9a-f]{128}$"},
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boardId",
+        "boardIdHex",
+        "chipIdentitySha256",
+        "codingScheme",
+        "efuseMacHex",
+        "factoryBundleJsonSha256",
+        "waferVersionMajor"
+      ],
+      "properties": {
+        "boardId": {"type": "string", "pattern": "^[A-Za-z0-9_-]{22}$"},
+        "boardIdHex": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "chipIdentitySha256": {"$ref": "#/$defs/sha256"},
+        "codingScheme": {"const": 0},
+        "efuseMacHex": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+        "factoryBundleJsonSha256": {"$ref": "#/$defs/sha256"},
+        "waferVersionMajor": {"type": "integer", "minimum": 3, "maximum": 4294967295}
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "buildEvidenceSha256",
+        "releaseJsonSha256",
+        "releaseSpecSha256",
+        "resolvedToolchainManifestSha256",
+        "secureBootEfuseKeyDigestHex",
+        "secureVersion",
+        "signedBootloaderSha256",
+        "signedBootloaderSize",
+        "signedImageSha256",
+        "signedImageSize",
+        "softwareVersion",
+        "sourceInputManifestSha256",
+        "targetPartitionAddress"
+      ],
+      "properties": {
+        "buildEvidenceSha256": {"$ref": "#/$defs/sha256"},
+        "releaseJsonSha256": {"$ref": "#/$defs/sha256"},
+        "releaseSpecSha256": {"$ref": "#/$defs/sha256"},
+        "resolvedToolchainManifestSha256": {"$ref": "#/$defs/sha256"},
+        "secureBootEfuseKeyDigestHex": {"$ref": "#/$defs/sha256"},
+        "secureVersion": {"type": "integer", "minimum": 1, "maximum": 32},
+        "signedBootloaderSha256": {"$ref": "#/$defs/sha256"},
+        "signedBootloaderSize": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "signedImageSha256": {"$ref": "#/$defs/sha256"},
+        "signedImageSize": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "softwareVersion": {"type": "string", "pattern": "^[1-9][0-9]{0,19}$"},
+        "sourceInputManifestSha256": {"$ref": "#/$defs/sha256"},
+        "targetPartitionAddress": {"const": 196608}
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "address",
+          "name",
+          "requiresAddressBoundEncryption",
+          "size",
+          "sourceSha256",
+          "stagedSha256"
+        ],
+        "properties": {
+          "address": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+          "name": {
+            "enum": [
+              "bootApp0",
+              "nvsKeysCiphertext",
+              "partitionTable",
+              "protectedNvsCiphertext",
+              "signedBootloader",
+              "signedOta0"
+            ]
+          },
+          "requiresAddressBoundEncryption": {"type": "boolean"},
+          "size": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+          "sourceSha256": {"$ref": "#/$defs/sha256"},
+          "stagedSha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvalAuthoritySpkiSha256",
+        "boardIdentityPublicKeySec1Sha256",
+        "boardIdentityPublicKeySpkiSha256",
+        "executorEvidenceAuthoritySpkiSha256",
+        "factoryReadbackAuthoritySpkiSha256",
+        "fixtureAuthoritySpkiSha256",
+        "flashEncryptionKeySha256",
+        "otaPublicKeySpkiSha256",
+        "planAuthoritySpkiSha256",
+        "productCaCertificateSha256"
+      ],
+      "properties": {
+        "approvalAuthoritySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "boardIdentityPublicKeySec1Sha256": {"$ref": "#/$defs/sha256"},
+        "boardIdentityPublicKeySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "executorEvidenceAuthoritySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "factoryReadbackAuthoritySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "fixtureAuthoritySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "flashEncryptionKeySha256": {"$ref": "#/$defs/sha256"},
+        "otaPublicKeySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "planAuthoritySpkiSha256": {"$ref": "#/$defs/sha256"},
+        "productCaCertificateSha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dryRunJsonSha256",
+        "factoryPolicyId",
+        "factoryPolicySha256",
+        "requiredExecutionOrderSha256"
+      ],
+      "properties": {
+        "dryRunJsonSha256": {"$ref": "#/$defs/sha256"},
+        "factoryPolicyId": {"const": "rangelink-factory-first-uart-lockdown-v2"},
+        "factoryPolicySha256": {"$ref": "#/$defs/sha256"},
+        "requiredExecutionOrderSha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address-bound-encrypted-flash-write",
+        "final-uart-wrdis-bit2-batch",
+        "prelock-security-batch",
+        "secure-version-floor-preburn"
+      ],
+      "properties": {
+        "secure-version-floor-preburn": {"$ref": "#/$defs/floorAction"},
+        "prelock-security-batch": {"$ref": "#/$defs/prelockAction"},
+        "address-bound-encrypted-flash-write": {"$ref": "#/$defs/flashAction"},
+        "final-uart-wrdis-bit2-batch": {"$ref": "#/$defs/finalAction"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^(?!0{64})[0-9a-f]{64}$"},
+    "utcSeconds": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "floorAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "capability", "irreversible", "parameters"],
+      "properties": {
+        "action": {"const": "secure-version-floor-preburn"},
+        "capability": {"const": "rangelink.factory.efuse.floor-preburn.v1"},
+        "irreversible": {"const": true},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["expectedEffectiveVersion", "expectedRawValue", "mustPrecedeSecondStageBoot"],
+          "properties": {
+            "expectedEffectiveVersion": {"type": "integer", "minimum": 1, "maximum": 32},
+            "expectedRawValue": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+            "mustPrecedeSecondStageBoot": {"const": true}
+          }
+        }
+      }
+    },
+    "prelockAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "capability", "irreversible", "parameters"],
+      "properties": {
+        "action": {"const": "prelock-security-batch"},
+        "capability": {"const": "rangelink.factory.efuse.prelock-security.v1"},
+        "irreversible": {"const": true},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approvedEfuseBatchReviewSha256", "forbiddenWrDisMask", "requiredWrDisMask", "uartDownloadMustRemainEnabled"],
+          "properties": {
+            "approvedEfuseBatchReviewSha256": {"$ref": "#/$defs/sha256"},
+            "forbiddenWrDisMask": {"const": 512},
+            "requiredWrDisMask": {"const": 62857},
+            "uartDownloadMustRemainEnabled": {"const": true}
+          }
+        }
+      }
+    },
+    "flashAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "capability", "irreversible", "parameters"],
+      "properties": {
+        "action": {"const": "address-bound-encrypted-flash-write"},
+        "capability": {"const": "rangelink.factory.flash.address-bound-write.v1"},
+        "irreversible": {"const": true},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["addressBindingsSha256", "completeFlashLayoutSha256"],
+          "properties": {
+            "addressBindingsSha256": {"$ref": "#/$defs/sha256"},
+            "completeFlashLayoutSha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      }
+    },
+    "finalAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "capability", "irreversible", "parameters"],
+      "properties": {
+        "action": {"const": "final-uart-wrdis-bit2-batch"},
+        "capability": {"const": "rangelink.factory.efuse.final-uart-wrdis-batch.v1"},
+        "irreversible": {"const": true},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["atomicFields", "forbiddenWrDisMask", "requiredFinalWrDisMask", "requiredPrefinalWrDisMask"],
+          "properties": {
+            "atomicFields": {"const": ["UART_DOWNLOAD_DIS", "WR_DIS.bit2"]},
+            "forbiddenWrDisMask": {"const": 512},
+            "requiredFinalWrDisMask": {"const": 62861},
+            "requiredPrefinalWrDisMask": {"const": 62857}
+          }
+        }
+      }
+    }
+  }
+}

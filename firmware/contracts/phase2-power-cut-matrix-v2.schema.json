@@ -1,0 +1,143 @@
+{
+  "$comment": "The runtime verifier requires semantic equality with the checked-in 101-tuple matrix and hashes its canonical sorted-key compact JSON representation with one trailing LF.",
+  "$id": "https://rangelink.local/contracts/phase2-power-cut-matrix-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink immutable Phase-2 power-cut qualification matrix v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "rangelink.phase2-power-cut-matrix.v2"
+    },
+    "matrixVersion": {
+      "const": 2
+    },
+    "minimumRepetitionsPerTuple": {
+      "const": 100
+    },
+    "tupleCount": {
+      "const": 101
+    },
+    "boundedCaseCount": {
+      "const": 10100
+    },
+    "tuples": {
+      "type": "array",
+      "minItems": 101,
+      "maxItems": 101,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tupleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "domain": {
+            "enum": [
+              "persistent-writer",
+              "workflow",
+              "ota-role-transition"
+            ]
+          },
+          "executorRole": {
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "transactionKind": {
+            "enum": [
+              "compatibility-storage",
+              "phase2-ota",
+              "v5-migration",
+              "rescue-validation",
+              "migration-workflow"
+            ]
+          },
+          "storeId": {
+            "type": "string",
+            "minLength": 1,
+              "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "operationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "transitionId": {
+            "type": "string",
+            "minLength": 1,
+              "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "cutpointId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "faultMode": {
+            "enum": [
+              "power-loss",
+              "ambiguous-commit-result"
+            ]
+          },
+          "powerInterrupted": {
+            "type": "boolean"
+          },
+          "allowedTerminalStates": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "complete-old",
+                "complete-new"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "requiredObservedTerminalStates": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "complete-old",
+                "complete-new"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "tupleId",
+          "domain",
+          "executorRole",
+          "transactionKind",
+          "storeId",
+          "operationId",
+          "transitionId",
+          "cutpointId",
+          "faultMode",
+          "powerInterrupted",
+          "allowedTerminalStates",
+          "requiredObservedTerminalStates"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "matrixVersion",
+    "minimumRepetitionsPerTuple",
+    "tupleCount",
+    "boundedCaseCount",
+    "tuples"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "tag": "en",
+  "label": "Phone distance",
+  "attributes": {
+    "distanceCentimeters": {
+      "label": "Distance",
+      "displayTemplate": "{{value}} {{unit}}"
+    },
+    "distanceDisplay": {
+      "label": "Distance",
+      "displayTemplate": "{{value}}"
+    },
+    "connectionState": {
+      "label": "Ranging state",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "Ranging"
+          },
+          "stale": {
+            "label": "No measurement"
+          },
+          "offline": {
+            "label": "Disconnected"
+          },
+          "connecting": {
+            "label": "Connecting"
+          }
+        }
+      }
+    }
+  },
+  "commands": {}
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "calls": [
+    {
+      "path": "android/app/src/main/java/com/astrix/rangelink/service/RangeLinkForegroundService.kt",
+      "arguments": "\"RangeLinkBle\",\n                                \"UWB recovery reason=${ended.platformReason ?: -1} delayMs=$retryMillis; BLE retained\"",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/crypto_provider.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] KDF rounds=%lu duration_us=%lld ok=%u hw_rounds=%lu hw_max_batch_us=%lld\\n\",\n        static_cast<unsigned long>(iterations),\n        static_cast<long long>(esp_timer_get_time() - started), ok ? 1U : 0U,\n        static_cast<unsigned long>(hardware_rounds),\n        static_cast<long long>(maximum_hardware_batch_us)",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_ble.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] BLE identity window=%u configured=%u free=%u largest=%u\\n\",\n            access != nullptr && access->windowOpen(),\n            access != nullptr && access->configured(),\n            static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n            static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_ble.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] BLE close state=%u requested=%u confirmationFailed=%u epochMissing=%u expired=%u\\n\",\n            static_cast<unsigned>(context.handshake->state()), disconnect,\n            confirmation && !confirmation_ok, epoch_ms == 0, secure_channel_expired",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_ble.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] BLE reassembly failed code=%u free=%u largest=%u\\n\",\n            static_cast<unsigned>(accepted),\n            static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n            static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_lan.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] TLS IO write result=%d bytes=%u free=%u largest=%u\\n\",\n                static_cast<int>(written), static_cast<unsigned>(tx_length - tx_offset),\n                static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n                static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_lan.cpp",
+      "arguments": "\"[RANGELINK][POWERBANK] configured=%u periodic=%u period_min=%u active_sec=%u\\n\",\n                applied ? 1U : 0U, settings.periodic ? 1U : 0U,\n                static_cast<unsigned>(settings.period_minutes),\n                static_cast<unsigned>(settings.active_seconds)",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_lan.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] TLS IO read result=%d bytes=%u free=%u largest=%u\\n\",\n                static_cast<int>(received), static_cast<unsigned>(request),\n                static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n                static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_uwb.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] uwb tMs=%u mailbox=%u/%u/%u stack=%u/%u internal=%u/%u/%u workMaxUs=%u timing=%06x counts=\",\n            static_cast<unsigned>(report_ms),\n            static_cast<unsigned>(replaced), static_cast<unsigned>(overflows), static_cast<unsigned>(high_water),\n            static_cast<unsigned>(impl_->diagnostic_radio_stack_bytes.load(std::memory_order_relaxed)),\n            static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)),\n            static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n            static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n            static_cast<unsigned>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n            static_cast<unsigned>(impl_->diagnostic_work_max_us.load(std::memory_order_relaxed)),\n            static_cast<unsigned>(impl_->diagnostic_control_timing.load(std::memory_order_relaxed))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_uwb.cpp",
+      "arguments": "\"%s%u\", index == 0 ? \"\" : \",\",\n                static_cast<unsigned>(impl_->diagnostic_counts[index].load(std::memory_order_relaxed))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_uwb.cpp",
+      "arguments": "\"%s%u\", index == 0 ? \"\" : \",\",\n                static_cast<unsigned>(impl_->diagnostic_work_histogram[index].load(std::memory_order_relaxed))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/platform_wifi.cpp",
+      "arguments": "\"[RANGELINK][POWERBANK] periodic=%u period_min=%u active_sec=%u active=%u applied=%u ps=%d error=%d\\n\",\n        settings.periodic ? 1U : 0U, static_cast<unsigned>(settings.period_minutes),\n        static_cast<unsigned>(settings.active_seconds), desired == WIFI_PS_NONE ? 1U : 0U,\n        applied ? 1U : 0U, error == ESP_OK ? static_cast<int>(observed) : -1,\n        static_cast<int>(error)",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/lib/rangelink_production/src/registration_access.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] KDF configured_same=%u\\n\", same ? 1U : 0U",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "firmware/src/production_main.cpp",
+      "arguments": "\"[RANGELINK][INTEGRATION] allocation failed bytes=%u caps=%u free=%u largest=%u\\n\",\n        static_cast<unsigned>(bytes), static_cast<unsigned>(caps),\n        static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),\n        static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT))",
+      "classification": "public-numeric-runtime-metadata"
+    },
+    {
+      "path": "smartthings-edge/driver/src/discovery.lua",
+      "arguments": "string.format(\"RL recovery result processed=%d valid=%d activated=%d ambiguous=%d\",\n              stats.processed, stats.valid, stats.activated, stats.ambiguous)",
+      "classification": "public-numeric-runtime-metadata"
+    }
+  ]
+}

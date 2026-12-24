@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangelink.invalid/schemas/role1-migration-client-v1.schema.json",
+  "title": "RangeLink Role-1 migration client campaign plan v1",
+  "description": "Non-secret immutable campaign and replay-floor input. Pairing tokens and release-bundle contents are deliberately excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "boardCertificateSpkiSha256",
+    "boardEpoch",
+    "boardId",
+    "campaignOperationId",
+    "credentialEpoch",
+    "credentialGeneration",
+    "credentialKeyId",
+    "imageBytes",
+    "imageSha256",
+    "minimumBoardSequence",
+    "nextRequestSequence",
+    "pairingCredentialId",
+    "pairingTokenVerifierSha256",
+    "productCaSha256",
+    "productCaSpkiSha256",
+    "protocolVersion",
+    "schema",
+    "signedManifestSha256"
+  ],
+  "properties": {
+    "boardCertificateSpkiSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "boardEpoch": {
+      "$ref": "#/$defs/uint64Nonzero"
+    },
+    "boardId": {
+      "$ref": "#/$defs/id16"
+    },
+    "campaignOperationId": {
+      "$ref": "#/$defs/uuid"
+    },
+    "credentialEpoch": {
+      "$ref": "#/$defs/uint64Nonzero"
+    },
+    "credentialGeneration": {
+      "$ref": "#/$defs/uint64Nonzero"
+    },
+    "credentialKeyId": {
+      "$ref": "#/$defs/uint32Nonzero"
+    },
+    "imageBytes": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,6}$"
+    },
+    "imageSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "minimumBoardSequence": {
+      "$ref": "#/$defs/uint64Nonzero"
+    },
+    "nextRequestSequence": {
+      "$ref": "#/$defs/uint64Nonzero"
+    },
+    "pairingCredentialId": {
+      "$ref": "#/$defs/id16"
+    },
+    "pairingTokenVerifierSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "productCaSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "productCaSpkiSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "protocolVersion": {
+      "const": 2
+    },
+    "schema": {
+      "const": 1
+    },
+    "signedManifestSha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "id16": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "uint32Nonzero": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,9}$"
+    },
+    "uint64Nonzero": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    }
+  }
+}

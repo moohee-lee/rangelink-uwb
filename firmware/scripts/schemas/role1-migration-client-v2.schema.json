@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangelink.invalid/schemas/role1-migration-client-v2.schema.json",
+  "title": "RangeLink signed Role-1 migration campaign plan v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "signatureAlgorithm",
+    "signatureDomain",
+    "signatureHex",
+    "tbs"
+  ],
+  "properties": {
+    "schema": { "const": 2 },
+    "signatureAlgorithm": { "const": "ECDSA P-256 SHA-256 raw low-S" },
+    "signatureDomain": { "const": "RangeLink-v2/role1-migration-campaign-plan-v2" },
+    "signatureHex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    },
+    "tbs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boardCertificateSpkiSha256",
+        "boardEpoch",
+        "boardId",
+        "campaignAuthoritySpkiSha256",
+        "campaignOperationId",
+        "credentialEpoch",
+        "credentialGeneration",
+        "credentialKeyId",
+        "cutoverManifestSha256",
+        "imageBytes",
+        "imageSha256",
+        "minimumBoardSequence",
+        "nextRequestSequence",
+        "notAfterMs",
+        "notBeforeMs",
+        "pairingCredentialId",
+        "pairingTokenVerifierSha256",
+        "productCaSha256",
+        "productCaSpkiSha256",
+        "protocolVersion",
+        "schema",
+        "signedManifestSha256"
+      ],
+      "properties": {
+        "boardCertificateSpkiSha256": { "$ref": "#/$defs/sha256" },
+        "boardEpoch": { "$ref": "#/$defs/uint64Nonzero" },
+        "boardId": { "$ref": "#/$defs/id16" },
+        "campaignAuthoritySpkiSha256": { "$ref": "#/$defs/sha256" },
+        "campaignOperationId": { "$ref": "#/$defs/uuid" },
+        "credentialEpoch": { "$ref": "#/$defs/uint64Nonzero" },
+        "credentialGeneration": { "$ref": "#/$defs/uint64Nonzero" },
+        "credentialKeyId": { "$ref": "#/$defs/uint32Nonzero" },
+        "cutoverManifestSha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        },
+        "imageBytes": { "$ref": "#/$defs/uint32Nonzero" },
+        "imageSha256": { "$ref": "#/$defs/sha256" },
+        "minimumBoardSequence": { "$ref": "#/$defs/uint64Nonzero" },
+        "nextRequestSequence": { "$ref": "#/$defs/uint64Nonzero" },
+        "notAfterMs": { "$ref": "#/$defs/uint64Nonzero" },
+        "notBeforeMs": { "$ref": "#/$defs/uint64Nonzero" },
+        "pairingCredentialId": { "$ref": "#/$defs/id16" },
+        "pairingTokenVerifierSha256": { "$ref": "#/$defs/sha256" },
+        "productCaSha256": { "$ref": "#/$defs/sha256" },
+        "productCaSpkiSha256": { "$ref": "#/$defs/sha256" },
+        "protocolVersion": { "const": 2 },
+        "schema": { "const": 2 },
+        "signedManifestSha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  },
+  "$defs": {
+    "id16": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": { "const": "0000000000000000000000000000000000000000000000000000000000000000" }
+    },
+    "uint32Nonzero": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,9}$"
+    },
+    "uint64Nonzero": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "not": { "const": "00000000-0000-0000-0000-000000000000" }
+    }
+  }
+}

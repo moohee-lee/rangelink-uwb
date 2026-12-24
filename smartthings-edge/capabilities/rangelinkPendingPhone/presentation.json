@@ -1,0 +1,49 @@
+{
+  "dashboard": {
+    "states": [],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "휴대폰 · 거리",
+      "displayType": "list",
+      "list": {
+        "state": {
+          "value": "rowDisplay.value",
+          "valueType": "string",
+          "alternatives": [
+            {
+              "key": "approve",
+              "value": "승인 요청 처리 중"
+            },
+            {
+              "key": "reject",
+              "value": "거부 요청 처리 중"
+            }
+          ]
+        },
+        "command": {
+          "name": "managePhone",
+          "alternatives": [
+            {
+              "key": "approve",
+              "value": "승인"
+            },
+            {
+              "key": "reject",
+              "value": "거부"
+            }
+          ],
+          "argumentType": "string"
+        }
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangelinkPendingPhone",
+  "version": 1
+}

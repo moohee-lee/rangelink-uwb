@@ -1,0 +1,47 @@
+{
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{alias.value}} · {{authorizationStatus.value}}"
+      }
+    ],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "Phone alias",
+      "displayType": "state",
+      "state": {
+        "label": "{{alias.value}}"
+      }
+    },
+    {
+      "label": "Verification code",
+      "displayType": "state",
+      "state": {
+        "label": "{{verificationCode.value}}"
+      }
+    },
+    {
+      "label": "Authorization",
+      "displayType": "state",
+      "state": {
+        "label": "{{authorizationStatus.value}}"
+      }
+    },
+    {
+      "label": "Credential generation",
+      "displayType": "state",
+      "state": {
+        "label": "{{credentialGeneration.value}}"
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.registrationStatus",
+  "version": 1
+}

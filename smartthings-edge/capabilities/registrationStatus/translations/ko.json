@@ -1,0 +1,47 @@
+{
+  "tag": "ko",
+  "label": "등록 상태",
+  "attributes": {
+    "alias": {
+      "label": "휴대폰 별칭",
+      "displayTemplate": "{{value}}"
+    },
+    "authorizationStatus": {
+      "label": "승인 상태",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "unregistered": {
+            "label": "미등록"
+          },
+          "pending": {
+            "label": "승인 대기"
+          },
+          "approved": {
+            "label": "승인됨"
+          },
+          "rejected": {
+            "label": "거절됨"
+          },
+          "expired": {
+            "label": "만료됨"
+          },
+          "revoked": {
+            "label": "폐기됨"
+          },
+          "deleted": {
+            "label": "삭제됨"
+          }
+        }
+      }
+    },
+    "credentialGeneration": {
+      "label": "자격 증명 세대",
+      "displayTemplate": "세대 {{value}}"
+    },
+    "verificationCode": {
+      "label": "확인 번호",
+      "displayTemplate": "{{value}}"
+    }
+  }
+}

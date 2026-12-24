@@ -1,0 +1,90 @@
+{
+  "tag": "en",
+  "label": "Linked phones",
+  "attributes": {
+    "alias": {
+      "label": "Phone name",
+      "displayTemplate": "{{value}}"
+    },
+    "recordId": {
+      "label": "Phone record",
+      "displayTemplate": "{{value}}"
+    },
+    "verificationCode": {
+      "label": "Verification code",
+      "displayTemplate": "{{value}}"
+    },
+    "distanceDisplay": {
+      "label": "Distance",
+      "displayTemplate": "{{value}}"
+    },
+    "rowState": {
+      "label": "Phone",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "approved": {
+            "label": "Linked"
+          }
+        }
+      }
+    },
+    "distanceMeters": {
+      "label": "Distance",
+      "displayTemplate": "{{value}}"
+    },
+    "connectionState": {
+      "label": "Ranging state",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "connected"
+          },
+          "stale": {
+            "label": "stale"
+          },
+          "offline": {
+            "label": "offline"
+          }
+        }
+      }
+    },
+    "securityMode": {
+      "label": "Authentication",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "productionPsts": {
+            "label": "productionPsts"
+          },
+          "unavailable": {
+            "label": "unavailable"
+          }
+        }
+      }
+    },
+    "rangingQuality": {
+      "label": "Ranging quality",
+      "displayTemplate": "{{value}}"
+    },
+    "lastSeen": {
+      "label": "Last measurement",
+      "displayTemplate": "{{value}}"
+    },
+    "rowDisplay": {
+      "label": "Phone · Distance",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "managePhone": {
+      "label": "Manage phone",
+      "arguments": {
+        "action": {
+          "label": "Action"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "tag": "ko",
+  "label": "RangeLink 휴대폰 관리",
+  "attributes": {
+    "passwordStatus": {
+      "label": "휴대폰 등록 비밀번호",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "notSet": {
+            "label": "SmartThings에서 설정 필요"
+          },
+          "syncing": {
+            "label": "보드에 적용 중"
+          },
+          "configured": {
+            "label": "설정됨"
+          },
+          "error": {
+            "label": "비밀번호와 연결을 확인하세요"
+          }
+        }
+      }
+    },
+    "registeredPhones": {
+      "label": "연결된 휴대폰",
+      "displayTemplate": "{{value}}"
+    },
+    "registrationEvent": {
+      "label": "휴대폰 등록 이벤트",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "added": {
+            "label": "휴대폰 추가"
+          },
+          "approved": {
+            "label": "휴대폰 승인"
+          },
+          "rejected": {
+            "label": "등록 거부"
+          },
+          "expired": {
+            "label": "등록 요청 만료"
+          },
+          "revoked": {
+            "label": "휴대폰 권한 해제"
+          },
+          "deleted": {
+            "label": "휴대폰 삭제"
+          }
+        }
+      }
+    },
+    "approvedPhones": {
+      "label": "연동된 휴대폰",
+      "displayTemplate": "{{value}}"
+    },
+    "pendingPhones": {
+      "label": "연동 요청",
+      "displayTemplate": "{{value}}"
+    },
+    "unlinkRequest": {
+      "label": "연동 해제",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "none": {
+            "label": "해제할 휴대폰 선택"
+          },
+          "1": {
+            "label": "1번 휴대폰 해제 요청 중"
+          },
+          "2": {
+            "label": "2번 휴대폰 해제 요청 중"
+          },
+          "3": {
+            "label": "3번 휴대폰 해제 요청 중"
+          },
+          "4": {
+            "label": "4번 휴대폰 해제 요청 중"
+          },
+          "5": {
+            "label": "5번 휴대폰 해제 요청 중"
+          },
+          "6": {
+            "label": "6번 휴대폰 해제 요청 중"
+          },
+          "7": {
+            "label": "7번 휴대폰 해제 요청 중"
+          },
+          "8": {
+            "label": "8번 휴대폰 해제 요청 중"
+          }
+        }
+      }
+    },
+    "availablePhones": {
+      "label": "연동된 휴대폰 번호",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "unlinkPhone": {
+      "label": "휴대폰 연동 해제",
+      "arguments": {
+        "phoneSlot": {
+          "label": "휴대폰 번호"
+        }
+      }
+    }
+  }
+}

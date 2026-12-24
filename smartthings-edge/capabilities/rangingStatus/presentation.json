@@ -1,0 +1,67 @@
+{
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{distanceDisplay.value}}"
+      }
+    ],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "Distance",
+      "displayType": "state",
+      "state": {
+        "label": "{{distanceDisplay.value}}"
+      }
+    },
+    {
+      "label": "Ranging quality",
+      "displayType": "state",
+      "state": {
+        "label": "{{rangingQuality.value}}%"
+      }
+    },
+    {
+      "label": "Security mode",
+      "displayType": "state",
+      "state": {
+        "label": "{{securityMode.value}}"
+      }
+    },
+    {
+      "label": "Connection",
+      "displayType": "state",
+      "state": {
+        "label": "{{connectionState.value}}"
+      }
+    },
+    {
+      "label": "Last authenticated sample",
+      "displayType": "state",
+      "state": {
+        "label": "{{lastSeen.value}}"
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "label": "Distance",
+        "displayType": "numberField",
+        "numberField": {
+          "value": "distanceMeters.value",
+          "valueType": "number",
+          "range": [
+            -1,
+            99
+          ]
+        }
+      }
+    ],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangingStatus",
+  "version": 1
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RangeLink Diagnostics</string>
+    <string name="legacy_title">Legacy interoperability fixture</string>
+    <string name="legacy_warning">Static security parameters are for regression testing only and never authorize presence.</string>
+    <string name="legacy_board_not_connected">Board not connected</string>
+    <string name="legacy_board_connected">Board %1$s · CH%2$d/P%3$d</string>
+    <string name="legacy_connect">Connect legacy service</string>
+    <string name="legacy_start">Start legacy controller</string>
+    <string name="legacy_stop">Stop</string>
+    <string name="legacy_vendor_current">Vendor bytes 07:08</string>
+    <string name="legacy_vendor_reversed">Vendor bytes 08:07 (reversed)</string>
+    <string name="legacy_no_telemetry">No telemetry</string>
+    <string name="legacy_telemetry_value">State=%1$d · CPERR=%2$b · STS-Q=%3$d\nRIM=%4$d · RRM=%5$d · RFM=%6$d</string>
+    <string name="legacy_distance_unavailable">— m</string>
+    <string name="legacy_log">Diagnostic log</string>
+    <string name="legacy_connect_description">Connect to the isolated legacy service</string>
+    <string name="legacy_vendor_description">Change the legacy vendor byte order</string>
+    <string name="legacy_start_description">Start the legacy controller fixture</string>
+    <string name="legacy_stop_description">Stop the legacy controller fixture</string>
+</resources>

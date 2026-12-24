@@ -1,0 +1,443 @@
+{
+  "$comment": "The runtime verifier requires semantic equality with the immutable checked-in matrix, exact tuple order and tuple digests, a byte-exact preproduction Role-1/Role-2 pair receipt, and deterministic old/new terminal profiles. Receipt schema v1 is deliberately non-promotable and cannot establish production qualification.",
+  "$id": "https://rangelink.local/contracts/power-cut-campaign-manifest-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink Phase-2 power-cut campaign manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageRole": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "installedImageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "secureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "selectedPartition": {
+          "enum": [
+            "ota_0",
+            "ota_1"
+          ]
+        },
+        "protectedRootKind": {
+          "enum": [
+            "legacy-v4",
+            "v5-capsule-read-only"
+          ]
+        },
+        "protectedRootGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "otaJournalPhase": {
+          "const": "confirmed"
+        },
+        "storeGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "stateCommitmentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "imageRole",
+        "installedImageSha256",
+        "secureVersion",
+        "selectedPartition",
+        "protectedRootKind",
+        "protectedRootGeneration",
+        "otaJournalPhase",
+        "storeGeneration",
+        "stateCommitmentSha256"
+      ]
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "rangelink.power-cut-campaign.manifest.v2"
+    },
+    "campaignId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "devicePseudonym": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "adapterBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "configSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]{2,63}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$"
+        },
+        "calibrationReceiptSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "configSha256",
+        "id",
+        "version",
+        "calibrationReceiptSha256"
+      ]
+    },
+    "releasePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "receiptSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schema": {
+          "const": "rangelink.production-role-pair.receipt.v1"
+        },
+        "evidenceClass": {
+          "const": "preproduction"
+        },
+        "productionSignable": {
+          "const": false
+        },
+        "externallySecureBootSigned": {
+          "const": false
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "readerAbi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "writerSchema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "journalAbi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "authorityAbi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "featureMask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "sourceSecureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "productTrustAnchorSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "not": {
+            "const": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        "commonArtifactsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "not": {
+            "const": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        "sourceInputManifestSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sourceDateEpoch": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,11}$"
+        },
+        "toolchainManifestSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "imageRole": {
+              "const": 1
+            },
+            "releaseSpecSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "buildEvidenceSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "logicalFirmwareSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "installedImageSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "firmwareSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 33554432
+            },
+            "softwareVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "secureVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "readableSchemaMask": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "targetPartition": {
+              "const": "ota_0"
+            }
+          },
+          "required": [
+            "imageRole",
+            "releaseSpecSha256",
+            "buildEvidenceSha256",
+            "logicalFirmwareSha256",
+            "installedImageSha256",
+            "firmwareSize",
+            "softwareVersion",
+            "secureVersion",
+            "readableSchemaMask",
+            "targetPartition"
+          ]
+        },
+        "role2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "imageRole": {
+              "const": 2
+            },
+            "releaseSpecSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "buildEvidenceSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "logicalFirmwareSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "installedImageSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "firmwareSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 33554432
+            },
+            "softwareVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "secureVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "readableSchemaMask": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "targetPartition": {
+              "const": "ota_1"
+            }
+          },
+          "required": [
+            "imageRole",
+            "releaseSpecSha256",
+            "buildEvidenceSha256",
+            "logicalFirmwareSha256",
+            "installedImageSha256",
+            "firmwareSize",
+            "softwareVersion",
+            "secureVersion",
+            "readableSchemaMask",
+            "targetPartition"
+          ]
+        }
+      },
+      "required": [
+        "receiptSha256",
+        "schema",
+        "evidenceClass",
+        "productionSignable",
+        "externallySecureBootSigned",
+        "productId",
+        "readerAbi",
+        "writerSchema",
+        "journalAbi",
+        "authorityAbi",
+        "featureMask",
+        "sourceSecureVersion",
+        "productTrustAnchorSha256",
+        "commonArtifactsSha256",
+        "sourceInputManifestSha256",
+        "sourceDateEpoch",
+        "toolchainManifestSha256",
+        "role1",
+        "role2"
+      ]
+    },
+    "credentialBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "continuitySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      },
+      "required": [
+        "continuitySha256",
+        "generation"
+      ]
+    },
+    "qualificationMatrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "rangelink.phase2-power-cut-matrix.v2"
+        },
+        "matrixSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "minimumRepetitionsPerTuple": {
+          "const": 100
+        },
+        "tupleBindings": {
+          "type": "array",
+          "minItems": 101,
+          "maxItems": 101,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tupleId": {
+                "type": "string",
+                "minLength": 1,
+            "maxLength": 160,
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+              },
+              "tupleSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "repetitions": {
+                "const": 100
+              },
+              "oldTerminal": {
+                "$ref": "#/$defs/terminal"
+              },
+              "newTerminal": {
+                "$ref": "#/$defs/terminal"
+              }
+            },
+            "required": [
+              "tupleId",
+              "tupleSha256",
+              "repetitions",
+              "oldTerminal",
+              "newTerminal"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "matrixSha256",
+        "minimumRepetitionsPerTuple",
+        "tupleBindings"
+      ]
+    },
+    "evidencePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "const": "privacy-safe-digest-only-v2"
+        },
+        "rawEvidenceInCampaignBundle": {
+          "const": false
+        },
+        "adapterStderrInCampaignBundle": {
+          "const": false
+        }
+      },
+      "required": [
+        "policy",
+        "rawEvidenceInCampaignBundle",
+        "adapterStderrInCampaignBundle"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "campaignId",
+    "devicePseudonym",
+    "adapterBinding",
+    "releasePair",
+    "credentialBaseline",
+    "qualificationMatrix",
+    "evidencePolicy"
+  ]
+}

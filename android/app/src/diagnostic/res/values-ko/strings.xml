@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RangeLink 진단</string>
+    <string name="legacy_title">이전 상호운용 fixture</string>
+    <string name="legacy_warning">고정 보안 파라미터는 회귀 시험 전용이며 presence를 승인하지 않습니다.</string>
+    <string name="legacy_board_not_connected">보드가 연결되지 않음</string>
+    <string name="legacy_board_connected">보드 %1$s · CH%2$d/P%3$d</string>
+    <string name="legacy_connect">이전 서비스 연결</string>
+    <string name="legacy_start">이전 controller 시작</string>
+    <string name="legacy_stop">중지</string>
+    <string name="legacy_vendor_current">Vendor 바이트 07:08</string>
+    <string name="legacy_vendor_reversed">Vendor 바이트 08:07 (역순)</string>
+    <string name="legacy_no_telemetry">telemetry 없음</string>
+    <string name="legacy_telemetry_value">상태=%1$d · CPERR=%2$b · STS-Q=%3$d\nRIM=%4$d · RRM=%5$d · RFM=%6$d</string>
+    <string name="legacy_distance_unavailable">— m</string>
+    <string name="legacy_log">진단 로그</string>
+    <string name="legacy_connect_description">격리된 이전 서비스에 연결합니다</string>
+    <string name="legacy_vendor_description">이전 vendor 바이트 순서를 변경합니다</string>
+    <string name="legacy_start_description">이전 controller fixture를 시작합니다</string>
+    <string name="legacy_stop_description">이전 controller fixture를 중지합니다</string>
+</resources>

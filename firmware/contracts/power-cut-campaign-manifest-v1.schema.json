@@ -1,0 +1,136 @@
+{
+  "$comment": "The runtime verifier additionally requires every named Phase-2 boundary exactly once. Files are RFC-8785-style deterministic JSON: sorted keys, compact separators, ASCII escapes, and one trailing LF.",
+  "$id": "https://rangelink.local/contracts/power-cut-campaign-manifest-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapterConfigSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "adapterId": {
+      "pattern": "^[a-z][a-z0-9.-]{2,63}$",
+      "type": "string"
+    },
+    "adapterVersion": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$",
+      "type": "string"
+    },
+    "boundaries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "enum": [
+              "ota",
+              "storage"
+            ]
+          },
+          "id": {
+            "maxLength": 96,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "repetitions": {
+            "maximum": 100000,
+            "minimum": 100,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain",
+          "id",
+          "repetitions"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "minItems": 14,
+      "type": "array"
+    },
+    "campaignId": {
+      "pattern": "^[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "devicePseudonym": {
+      "description": "Random campaign-scoped value; never derive it from a MAC, serial number, certificate, account, or alias.",
+      "pattern": "^[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "credentialBaselineSha256": {
+      "description": "Campaign-salted, privacy-safe continuity canary for the pre-campaign active credential; never a raw credential hash.",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "credentialGeneration": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "evidencePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "adapterStderrInCampaignBundle": {
+          "const": false
+        },
+        "policy": {
+          "const": "privacy-safe-digest-only-v1"
+        },
+        "rawEvidenceInCampaignBundle": {
+          "const": false
+        }
+      },
+      "required": [
+        "adapterStderrInCampaignBundle",
+        "policy",
+        "rawEvidenceInCampaignBundle"
+      ],
+      "type": "object"
+    },
+    "minimumRepetitionsPerBoundary": {
+      "maximum": 100000,
+      "minimum": 100,
+      "type": "integer"
+    },
+    "schema": {
+      "const": "rangelink.power-cut-campaign.manifest.v1"
+    },
+    "sourceImageSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "sourceSecureVersion": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "targetImageSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "targetSecureVersion": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "adapterConfigSha256",
+    "adapterId",
+    "adapterVersion",
+    "boundaries",
+    "campaignId",
+    "credentialBaselineSha256",
+    "credentialGeneration",
+    "devicePseudonym",
+    "evidencePolicy",
+    "minimumRepetitionsPerBoundary",
+    "schema",
+    "sourceImageSha256",
+    "sourceSecureVersion",
+    "targetImageSha256",
+    "targetSecureVersion"
+  ],
+  "title": "RangeLink Phase-2 power-cut campaign manifest v1",
+  "type": "object"
+}

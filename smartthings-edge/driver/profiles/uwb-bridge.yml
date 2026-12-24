@@ -1,0 +1,27 @@
+name: uwb-bridge
+components:
+  - id: main
+    capabilities:
+      - id: bridge
+        version: 1
+      - id: refresh
+        version: 1
+      - id: healthCheck
+        version: 1
+      - id: __NAMESPACE__.pairingStatus
+        version: 1
+      - id: __NAMESPACE__.rangelinkPhoneDirectory
+        version: 1
+    categories: []
+metadata:
+  ocfDeviceType: oic.d.hub
+preferences:
+  - name: registrationPassword
+    title: Phone registration password
+    description: Use 8 or more characters (up to 64 UTF-8 bytes). Wait for Configured, then hold FLASH for 3 seconds and release to add a phone.
+    required: false
+    preferenceType: string
+    definition:
+      stringType: password
+      minLength: 8
+      maxLength: 64

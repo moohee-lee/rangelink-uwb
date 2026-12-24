@@ -1,0 +1,62 @@
+{
+  "tag": "en",
+  "label": "Ranging Status",
+  "attributes": {
+    "distanceMeters": {
+      "label": "Distance",
+      "displayTemplate": "{{value}} {{unit}}"
+    },
+    "rangingQuality": {
+      "label": "Ranging quality",
+      "displayTemplate": "{{value}}%"
+    },
+    "lastSeen": {
+      "label": "Last authenticated sample",
+      "displayTemplate": "{{value}}"
+    },
+    "securityMode": {
+      "label": "Security mode",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "productionPsts": {
+            "label": "Production P-STS"
+          },
+          "diagnosticStaticSts": {
+            "label": "Diagnostic Static STS"
+          },
+          "unauthenticated": {
+            "label": "Unauthenticated"
+          },
+          "unavailable": {
+            "label": "Unavailable"
+          }
+        }
+      }
+    },
+    "connectionState": {
+      "label": "Connection",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "Connected"
+          },
+          "reconnecting": {
+            "label": "Reconnecting"
+          },
+          "stale": {
+            "label": "Stale"
+          },
+          "offline": {
+            "label": "Offline"
+          }
+        }
+      }
+    },
+    "distanceDisplay": {
+      "label": "Recent distance",
+      "displayTemplate": "{{value}}"
+    }
+  }
+}

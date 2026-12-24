@@ -1,0 +1,47 @@
+{
+  "tag": "ko",
+  "label": "연동 요청",
+  "attributes": {
+    "alias": {
+      "label": "휴대폰 이름",
+      "displayTemplate": "{{value}}"
+    },
+    "recordId": {
+      "label": "휴대폰 항목",
+      "displayTemplate": "{{value}}"
+    },
+    "verificationCode": {
+      "label": "확인번호",
+      "displayTemplate": "{{value}}"
+    },
+    "distanceDisplay": {
+      "label": "거리",
+      "displayTemplate": "{{value}}"
+    },
+    "rowState": {
+      "label": "휴대폰",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "pending": {
+            "label": "승인 대기"
+          }
+        }
+      }
+    },
+    "rowDisplay": {
+      "label": "휴대폰 · 거리",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "managePhone": {
+      "label": "휴대폰 관리",
+      "arguments": {
+        "action": {
+          "label": "동작"
+        }
+      }
+    }
+  }
+}

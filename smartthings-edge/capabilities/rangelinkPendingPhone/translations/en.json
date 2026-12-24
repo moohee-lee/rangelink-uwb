@@ -1,0 +1,47 @@
+{
+  "tag": "en",
+  "label": "Link requests",
+  "attributes": {
+    "alias": {
+      "label": "Phone name",
+      "displayTemplate": "{{value}}"
+    },
+    "recordId": {
+      "label": "Phone record",
+      "displayTemplate": "{{value}}"
+    },
+    "verificationCode": {
+      "label": "Verification code",
+      "displayTemplate": "{{value}}"
+    },
+    "distanceDisplay": {
+      "label": "Distance",
+      "displayTemplate": "{{value}}"
+    },
+    "rowState": {
+      "label": "Phone",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "pending": {
+            "label": "Awaiting approval"
+          }
+        }
+      }
+    },
+    "rowDisplay": {
+      "label": "Phone · Distance",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "managePhone": {
+      "label": "Manage phone",
+      "arguments": {
+        "action": {
+          "label": "Action"
+        }
+      }
+    }
+  }
+}

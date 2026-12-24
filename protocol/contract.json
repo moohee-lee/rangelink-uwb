@@ -1,0 +1,1775 @@
+{
+  "contract_revision": 1,
+  "protocol_name": "range_link",
+  "source_of_truth": true,
+  "fixtures": {
+    "legacy_v1_ble": {
+      "path": "protocol/fixtures/legacy_v1_ble.json",
+      "canonical_json_sha256": "f694f903fdc094659758078d0a9750c5e413718b59777fdf0e44599dfb86d145"
+    },
+    "fira_crypto_vectors": {
+      "path": "protocol/fixtures/fira_crypto_vectors.json",
+      "canonical_json_sha256": "423f5c623f99759ee6e1637d37c132eaa6e4e1ac9f4fa5b3a4017a02f011dcf8"
+    },
+    "lan_operation_hash_vectors": {
+      "path": "protocol/fixtures/lan_operation_hash_vectors.json",
+      "canonical_json_sha256": "911b12b78f00bee05629e25728f6b2182e04cd4ae566de572764b67794827231"
+    },
+    "lan_frame_budget_vectors": {
+      "path": "protocol/fixtures/lan_frame_budget_vectors.json",
+      "canonical_json_sha256": "c24d57ee1e8e635c5f45d12e46becd98a834bb9279a9b531c291deb83071dd71"
+    },
+    "lan_transition_hash_vectors": {
+      "path": "protocol/fixtures/lan_transition_hash_vectors.json",
+      "canonical_json_sha256": "2ce52fa21c121219c0e6035c0d97128256d462038ce3942959993a266e9b609a"
+    },
+    "lan_maintenance_auth_hash_vectors": {
+      "path": "protocol/fixtures/lan_maintenance_auth_hash_vectors.json",
+      "canonical_json_sha256": "ff48b553c710489c657631cc48bbc5d91e7b880c43bdf2b1c1c3dd189d223ee0"
+    }
+  },
+  "versioning_policy": {
+    "major": "Breaking wire changes require a new BLE service and LAN API path.",
+    "minor": "Additive fields and optional message types only; unknown critical extensions fail closed.",
+    "downgrade": "Production clients never fall back to legacy v1 without explicit diagnostic mode."
+  },
+  "v1": {
+    "status": "diagnostic_legacy_only",
+    "protocol_version": 1,
+    "ble": {
+      "advertising_name": "DW3000-UWB-MVP",
+      "uuids": {
+        "service": "7a0a0001-7e6d-4f42-9a39-54b83f134001",
+        "board_info": "7a0a0002-7e6d-4f42-9a39-54b83f134001",
+        "session": "7a0a0003-7e6d-4f42-9a39-54b83f134001",
+        "command": "7a0a0004-7e6d-4f42-9a39-54b83f134001",
+        "telemetry": "7a0a0005-7e6d-4f42-9a39-54b83f134001"
+      },
+      "board_info": {
+        "size_bytes": 8,
+        "fields": [
+          {"name": "version", "offset": 0, "size": 1, "type": "u8"},
+          {"name": "address_length", "offset": 1, "size": 1, "type": "u8"},
+          {"name": "board_address", "offset": 2, "size": 2, "type": "bytes"},
+          {"name": "capability_flags", "offset": 4, "size": 1, "type": "bitset"},
+          {"name": "channel", "offset": 5, "size": 1, "type": "u8"},
+          {"name": "preamble_index", "offset": 6, "size": 1, "type": "u8"},
+          {"name": "version_repeat", "offset": 7, "size": 1, "type": "u8"}
+        ],
+        "capability_flags": {"static_sts_supported": 1}
+      },
+      "session": {
+        "size_bytes": 21,
+        "fields": [
+          {"name": "version", "offset": 0, "size": 1, "type": "u8"},
+          {"name": "session_id", "offset": 1, "size": 4, "type": "u32", "byte_order": "big"},
+          {"name": "phone_address", "offset": 5, "size": 2, "type": "bytes"},
+          {"name": "board_address", "offset": 7, "size": 2, "type": "bytes"},
+          {"name": "channel", "offset": 9, "size": 1, "type": "u8"},
+          {"name": "preamble_index", "offset": 10, "size": 1, "type": "u8"},
+          {"name": "static_sts_key_info", "offset": 11, "size": 8, "type": "bytes"},
+          {"name": "slot_duration_rstu", "offset": 19, "size": 2, "type": "u16", "byte_order": "big"}
+        ]
+      },
+      "commands": {
+        "stop": 0,
+        "start": 1,
+        "reset_counters": 2
+      },
+      "telemetry": {
+        "size_bytes": 20,
+        "fields": [
+          {"name": "version", "offset": 0, "size": 1, "type": "u8"},
+          {"name": "state", "offset": 1, "size": 1, "type": "u8"},
+          {"name": "flags", "offset": 2, "size": 1, "type": "bitset"},
+          {"name": "sts_quality", "offset": 3, "size": 1, "type": "i8"},
+          {"name": "rim_count", "offset": 4, "size": 4, "type": "u32", "byte_order": "little"},
+          {"name": "response_count", "offset": 8, "size": 4, "type": "u32", "byte_order": "little"},
+          {"name": "final_count", "offset": 12, "size": 4, "type": "u32", "byte_order": "little"},
+          {"name": "distance_mm", "offset": 16, "size": 4, "type": "i32", "byte_order": "little"}
+        ],
+        "flags": {
+          "cperr": 1,
+          "slot_locked": 2,
+          "kdf_self_test_passed": 4,
+          "session_configured": 8
+        },
+        "states": {
+          "idle": 0,
+          "configured": 1,
+          "wait_rim": 2,
+          "wait_final": 3,
+          "wait_measurement_report": 4,
+          "error": 5
+        }
+      }
+    }
+  },
+  "v2": {
+    "status": "production",
+    "version": {"major": 2, "minor": 0},
+    "wifi_power_extension": {
+      "version": 1,
+      "deployment": "firmware_first_then_edge; old_peers_reject_unknown_extension_fail_closed",
+      "framing": "existing_4_byte_big_endian_length_prefix_with_binary_body",
+      "admission": "live_controller_authenticated_tls_session_after_mandatory_snapshot; exact_nonzero_session_nonce; no_recovery_rotation_or_migration",
+      "request": {"bytes": 31, "magic_ascii": "RLP1", "session_nonce_base64url_bytes": 22, "mode_u8": {"save_only": 0, "periodic": 1}, "period_minutes_u16_be": {"minimum": 1, "maximum": 1440}, "active_seconds_u16_be": {"minimum": 1, "maximum": 3600}},
+      "reply": {"bytes": 32, "magic_ascii": "RLQ1", "echo_nonce_and_settings_bytes": 27, "status_u8": {"rejected": 0, "saved": 1}},
+      "validation": "periodic_active_seconds_must_be_less_than_period_minutes_times_60; identical_configuration_does_not_reset_timer_or_rewrite_flash",
+      "durability": "non_authority_settings_in_single_nvs_blob_with_commit_and_exact_readback; no_phone_or_controller_authority_changes",
+      "scheduling": "board_monotonic_clock; first_active_window_after_full_period; skip_missed_windows; return_to_min_modem_after_duration; unchanged_config_survives_hub_disconnect; reboot_restarts_period"
+    },
+    "registration_access_extension": {
+      "unlock_failure_policy": "A configured board with a closed or expired physical registration window returns authenticated EXPIRED for registration_unlock. A password rejected while the window is open returns FORBIDDEN. The app retains the current input on failure and instructs the user to hold FLASH for 3 seconds and retry when EXPIRED is received.",
+      "version": 1,
+      "deployment": "firmware_first_then_edge_and_android; old_peers_reject_unknown_extension_fail_closed",
+      "password": {"encoding": "strict_utf8", "min_code_points": 8, "max_bytes": 64, "normalization": "none"},
+      "derived_key": {"algorithm": "sha256", "domain_utf8_nul_terminated": "RangeLink registration v1", "bytes": 32},
+      "stored_verifier": {"algorithm": "pbkdf2_hmac_sha256", "iterations": 100000, "salt_bytes": 16, "bytes": 32},
+      "physical_window_ms": 120000,
+      "lockout": {"failures": 5, "duration_ms": 300000, "scope": "device_ram_not_connection; power_cycle_resets_counter"},
+      "lan_configuration": {
+        "framing": "existing_4_byte_big_endian_length_prefix_with_binary_body",
+        "admission": "one_request_per_live_controller_authenticated_tls_session_after_mandatory_snapshot; no_recovery_rotation_or_migration",
+        "request": {"bytes": 58, "magic_ascii": "RLE1", "session_nonce_base64url_bytes": 22, "key_bytes": 32},
+        "reply": {"bytes": 27, "magic_ascii": "RLA1", "session_nonce_base64url_bytes": 22, "status_byte": {"rejected": 0, "configured": 1}},
+        "durability": "verifier_only_in_separate_ab_nvs_record; no_key_in_lan_wal_capsule_or_durable_intent"
+      },
+      "ble_unlock": {"message": "registration_unlock", "transport": "existing_authenticated_encrypted_control_channel", "grant": "current_connection_and_current_physical_window_generation"},
+      "existing_registrations": "status_retry_and_approved_ranging_unchanged; password_is_required_for_new_registration"
+    },
+    "ble": {
+      "uuids": {
+        "service": "7a0a1001-7e6d-4f42-9a39-54b83f134001",
+        "capabilities": "7a0a1002-7e6d-4f42-9a39-54b83f134001",
+        "control_rx": "7a0a1003-7e6d-4f42-9a39-54b83f134001",
+        "control_tx": "7a0a1004-7e6d-4f42-9a39-54b83f134001",
+        "telemetry": "7a0a1005-7e6d-4f42-9a39-54b83f134001"
+      },
+      "characteristics": {
+        "capabilities": ["read"],
+        "control_rx": ["write_with_response"],
+        "control_tx": ["indicate"],
+        "telemetry": ["notify"]
+      },
+      "fragment": {
+        "magic_hex": "5557",
+        "header_size_bytes": 12,
+        "byte_order": "big",
+        "fields": [
+          {"name": "magic", "offset": 0, "size": 2, "type": "bytes"},
+          {"name": "major", "offset": 2, "size": 1, "type": "u8"},
+          {"name": "flags", "offset": 3, "size": 1, "type": "bitset"},
+          {"name": "transfer_id", "offset": 4, "size": 4, "type": "u32"},
+          {"name": "offset", "offset": 8, "size": 2, "type": "u16"},
+          {"name": "total_length", "offset": 10, "size": 2, "type": "u16"}
+        ],
+        "flags": {"start": 1, "end": 2, "abort": 4},
+        "max_record_bytes": 4096,
+        "max_inflight_per_direction": 1,
+        "reassembly_timeout_ms": 5000,
+        "minimum_att_mtu": 23,
+        "require_contiguous_offsets": true
+      },
+      "record": {
+        "magic_hex": "5557",
+        "header_size_bytes": 36,
+        "byte_order": "big",
+        "body_encoding": "deterministic_cbor_rfc8949",
+        "fields": [
+          {"name": "magic", "offset": 0, "size": 2, "type": "bytes"},
+          {"name": "major", "offset": 2, "size": 1, "type": "u8"},
+          {"name": "minor", "offset": 3, "size": 1, "type": "u8"},
+          {"name": "message_type", "offset": 4, "size": 2, "type": "u16"},
+          {"name": "flags", "offset": 6, "size": 2, "type": "bitset"},
+          {"name": "request_id", "offset": 8, "size": 16, "type": "bytes"},
+          {"name": "sequence", "offset": 24, "size": 8, "type": "u64"},
+          {"name": "body_length", "offset": 32, "size": 4, "type": "u32"}
+        ],
+        "flags": {"encrypted": 1, "response": 2, "error": 4},
+          "aead_tag_bytes": 16,
+          "max_body_bytes": 4044,
+          "plaintext_sequence": 0,
+          "first_secure_sequence": 1,
+          "request_id_semantics": "request_id is a 16-byte transport exchange ID, unique per newly sequenced request in one sender direction; it is not a stable registration operation ID. A direct response copies the triggering request_id and sets the response flag.",
+          "exact_retry_semantics": "An exact transport retry reuses the identical encoded request record, including request_id, sequence, nonce, ciphertext, and tag. The receiver may return the identical cached encoded response with its original outbound sequence. This retry is valid only while the requester has not accepted a later peer sequence; otherwise use a newly sequenced request/status_query with a fresh request_id.",
+          "cross_sequence_retry_semantics": "Never place an old request_id on a new sequence. A logical retry after sequence advancement or reconnect uses a fresh request_id/sequence and a stable operation identifier in the message body; application idempotency then emits a freshly sequenced response correlated to the fresh request_id."
+      },
+      "messages": {
+        "client_hello": 1,
+        "server_hello": 2,
+        "client_finish": 3,
+        "server_finish": 4,
+        "board_identity_request": 5,
+        "board_identity_result": 6,
+        "channel_renewal_query": 7,
+        "channel_renewal_capabilities": 8,
+        "channel_renewal_request": 9,
+        "channel_renewal_result": 10,
+        "channel_renewal_commit": 11,
+        "channel_renewal_committed": 12,
+        "channel_renewal_confirm": 13,
+        "register_request": 256,
+        "registration_status": 257,
+        "status_query": 258,
+        "registration_unlock": 259,
+        "session_request": 512,
+        "session_offer": 513,
+        "session_accept": 514,
+        "session_start": 515,
+        "session_stop": 516,
+        "telemetry": 768,
+        "ack": 32766,
+        "error": 32767
+      },
+      "channel_renewal": {
+        "version": 1,
+        "channel_lifetime_ms": 300000,
+        "renew_ahead_ms": 60000,
+        "transaction_lifetime_ms": 15000,
+        "inner_record_max_bytes": 256,
+        "client_signature_domain_ascii": "RangeLink-v2/renewal-client",
+        "server_signature_domain_ascii": "RangeLink-v2/renewal-server",
+        "transcript_domain_ascii": "RangeLink-v2/renewal-transcript",
+        "binding_domain_ascii": "RangeLink-v2/renewal-binding",
+        "context_domain_ascii": "RangeLink-v2/renewal-context",
+        "activation": "An encrypted channel_renewal_query/capabilities exchange explicitly negotiates extension version 1 on the existing authenticated 2.0 record channel. A legacy encrypted malformed/unsupported-message response keeps legacy expiry; timeout or authentication failure never implies support. No existing CBOR body or record version changes.",
+        "context": "The renewal context is SHA-256 of context_domain_ascii (without NUL), current channel binding (32), fresh renewal nonce (32), device ID (16), registration ID (16), credential generation (u32be), and current UWB session handle (16). The client signs client_signature_domain_ascii || context || ephemeral_public_key (65). The hello payload is deterministic CBOR {0: ephemeral_public_key, 1: signature (64)}. The server hello payload is {0: ephemeral_public_key (65), 1: nonce (32), 2: connection_id (4), 3: expiry (u64), 4: signature (64)}. The server signs server_signature_domain_ascii || context || exact client hello CBOR || server hello CBOR without key 4. Both verify the currently authenticated identity key. The transcript is SHA-256(transcript_domain_ascii || context || exact client hello CBOR || exact server hello CBOR). The existing ECDH/HKDF schedule uses context as client_nonce and this transcript. The new binding is SHA-256(binding_domain_ascii || transcript || derived secure_channel_id (16)).",
+        "request_stages": {"hello": 0, "reserved_rejected": 1, "poll": 2, "abort": 3},
+        "result_states": {"pending": 0, "ready": 1, "busy": 2, "aborted": 3},
+        "commit": "Commit is the first record (sequence 1) encrypted by the independently signed candidate channel; it binds renewal nonce and old/new channel bindings. The board rechecks live registration, credential/status generations and UWB handle, seals the committed response with candidate keys at sequence 1, then transfers channel authority without restarting UWB. Both directions continue at sequence 2 for the new-key confirm and ACK. Until that confirm is accepted, only the exact cached commit retry is permitted and unsolicited pushes are held. A bounded confirmation deadline closes an unconfirmed channel.",
+        "failure": "Preparing, polling, failed validation or receipt loss never extends the old expiry. Cancellation, reconnect or a changed live authority discards the candidate. Actual disconnect/reboot/revoke still tears down UWB; reconnect performs the original fresh handshake and new UWB offer. New keys have new sequence/nonce space; old traffic keys are never reset or reused."
+      },
+      "installed_board_identity_bootstrap": {
+        "gate": "Only before ClientHello while the physical registration window is open and registration password is configured. Failure closes the connection. No registration or ranging authority is granted.",
+        "signature": "ECDSA P-256 SHA-256 raw r||s low-S, signed by the provisioned TLS leaf private key over ASCII RangeLink-v2/installed-board-identity (no NUL), exact board_identity_request wire, deterministic CBOR map of result fields 0..2 (map size 3), in that order.",
+        "verification": "Fresh random request ID (16 bytes) and nonce (32 bytes); exact response ID and RESPONSE-only flags, sequence zero. Verify leaf to the bundled product CA, validity, digitalSignature, serverAuth, non-CA and exactly one URI SAN urn:uwb-board:<base64url board_id without padding>. Verify proof before deriving SHA-256 of the SEC1 BLE identity public key. The original fingerprint-authenticated handshake and encrypted registration password/approval follow unchanged."
+      },
+      "body_encoding_rules": {
+        "encoding": "deterministic_cbor_rfc8949",
+        "container": "map_with_unsigned_integer_keys",
+        "duplicate_keys": "reject",
+        "unknown_keys": "ignore only when the key is declared optional by a negotiated minor version; otherwise reject",
+        "text": "valid NFC UTF-8",
+        "integers": "shortest deterministic CBOR encoding",
+        "signature_format": "raw fixed-width r || s",
+        "hash": "SHA-256"
+      },
+      "body_schemas": {
+        "channel_renewal_query": {
+          "record_security": "encrypted",
+          "fields": [{"key": 0, "name": "extension_version", "type": "uint", "required": true, "bits": 8}]
+        },
+        "channel_renewal_capabilities": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "extension_version", "type": "uint", "required": true, "bits": 8},
+            {"key": 1, "name": "channel_lifetime_ms", "type": "uint", "required": true, "bits": 32},
+            {"key": 2, "name": "renew_ahead_ms", "type": "uint", "required": true, "bits": 32}
+          ]
+        },
+        "channel_renewal_request": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "renewal_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "stage", "type": "uint", "required": true, "bits": 8},
+            {"key": 2, "name": "registration_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 3, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 4, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 5, "name": "handshake_record", "type": "bytes", "required": true, "max_bytes": 256}
+          ]
+        },
+        "channel_renewal_result": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "renewal_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "stage", "type": "uint", "required": true, "bits": 8},
+            {"key": 2, "name": "state", "type": "uint", "required": true, "bits": 8},
+            {"key": 3, "name": "handshake_record", "type": "bytes", "required": true, "max_bytes": 256}
+          ]
+        },
+        "channel_renewal_commit": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "renewal_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "old_channel_binding", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "new_channel_binding", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "channel_renewal_committed": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "renewal_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "new_channel_binding", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "channel_expires_at_ms", "type": "uint", "required": true, "bits": 64}
+          ]
+        },
+        "channel_renewal_confirm": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "renewal_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "new_channel_binding", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "board_identity_request": {
+          "record_security": "plaintext_sequence_zero",
+          "fields": [
+            {
+              "key": 0,
+              "name": "nonce",
+              "type": "bytes",
+              "required": true,
+              "size_bytes": 32
+            }
+          ]
+        },
+        "board_identity_result": {
+          "record_security": "plaintext_sequence_zero_signed",
+          "fields": [
+            {
+              "key": 0,
+              "name": "board_id",
+              "type": "bytes",
+              "required": true,
+              "size_bytes": 16
+            },
+            {
+              "key": 1,
+              "name": "board_identity_public_key",
+              "type": "bytes",
+              "required": true,
+              "size_bytes": 65
+            },
+            {
+              "key": 2,
+              "name": "tls_certificate_der",
+              "type": "bytes",
+              "required": true,
+              "max_bytes": 2048
+            },
+            {
+              "key": 3,
+              "name": "identity_signature",
+              "type": "bytes",
+              "required": true,
+              "size_bytes": 64
+            }
+          ]
+        },
+        "client_hello": {
+          "record_security": "plaintext_sequence_zero",
+          "fields": [
+            {"key": 0, "name": "supported_versions", "type": "array_version_pair", "required": true, "min_items": 1, "max_items": 4},
+            {"key": 1, "name": "client_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 3, "name": "identity_public_key", "type": "bytes", "required": true, "size_bytes": 65},
+            {"key": 4, "name": "ephemeral_public_key", "type": "bytes", "required": true, "size_bytes": 65},
+            {"key": 5, "name": "capabilities", "type": "capability_map", "required": true},
+            {"key": 6, "name": "expected_board_identity_fingerprint", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "server_hello": {
+          "record_security": "plaintext_sequence_zero_signed",
+          "fields": [
+            {"key": 0, "name": "selected_version", "type": "version_pair", "required": true},
+            {"key": 1, "name": "server_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "board_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 3, "name": "board_identity_public_key", "type": "bytes", "required": true, "size_bytes": 65},
+            {"key": 4, "name": "board_identity_fingerprint", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 5, "name": "ephemeral_public_key", "type": "bytes", "required": true, "size_bytes": 65},
+            {"key": 6, "name": "capabilities", "type": "capability_map", "required": true},
+            {"key": 7, "name": "connection_id", "type": "bytes", "required": true, "size_bytes": 4},
+            {"key": 8, "name": "client_hello_hash", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 9, "name": "transcript_signature", "type": "bytes", "required": true, "size_bytes": 64},
+            {"key": 10, "name": "certificate_chain_der", "type": "array_bytes", "required": false, "max_items": 2, "max_item_bytes": 1536}
+          ]
+        },
+        "client_finish": {
+          "record_security": "encrypted_first_client_sequence",
+          "fields": [
+            {"key": 0, "name": "transcript_hash", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "identity_proof_signature", "type": "bytes", "required": true, "size_bytes": 64},
+            {"key": 2, "name": "client_key_fingerprint", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "server_finish": {
+          "record_security": "encrypted_first_server_sequence",
+          "fields": [
+            {"key": 0, "name": "transcript_hash", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 1, "name": "server_confirmation_signature", "type": "bytes", "required": true, "size_bytes": 64},
+            {"key": 2, "name": "secure_channel_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 3, "name": "secure_channel_expires_at_ms", "type": "uint", "required": true, "bits": 64}
+          ]
+        },
+        "register_request": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "identity_public_key_fingerprint", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "alias", "type": "text", "required": true, "constraint_ref": "v2.limits.alias"},
+            {"key": 3, "name": "protocol_version", "type": "version_pair", "required": true},
+            {"key": 4, "name": "capabilities", "type": "capability_map", "required": true},
+            {"key": 5, "name": "capability_digest", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 6, "name": "registration_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 7, "name": "proof_of_possession_signature", "type": "bytes", "required": true, "size_bytes": 64},
+            {"key": 8, "name": "requested_at_ms", "type": "uint", "required": true, "bits": 64},
+            {"key": 9, "name": "registration_operation_id", "type": "bytes", "required": true, "size_bytes": 16}
+          ]
+        },
+        "registration_status": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "registration_id", "type": "nullable_bytes", "required": true, "size_bytes": 16},
+            {"key": 2, "name": "state", "type": "enum", "required": true, "enum_ref": "v2.registration.states"},
+            {"key": 3, "name": "status_generation", "type": "uint", "required": true, "bits": 64},
+            {"key": 4, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 5, "name": "reason_code", "type": "nullable_enum", "required": true, "enum_ref": "v2.errors"},
+            {"key": 6, "name": "updated_at_ms", "type": "uint", "required": true, "bits": 64},
+            {"key": 7, "name": "expires_at_ms", "type": "nullable_uint", "required": true, "bits": 64},
+            {"key": 8, "name": "retry_after_ms", "type": "nullable_uint", "required": true, "bits": 32},
+            {"key": 9, "name": "registration_operation_id", "type": "bytes", "required": true, "size_bytes": 16}
+          ]
+        },
+        "registration_unlock": {
+        "record_security": "encrypted",
+        "fields": [
+          {"key": 0, "name": "registration_key", "type": "bytes", "required": true, "size_bytes": 32}
+        ]
+      },
+      "status_query": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "known_status_generation", "type": "uint", "required": true, "bits": 64},
+            {"key": 2, "name": "registration_operation_id", "type": "bytes", "required": true, "size_bytes": 16}
+          ]
+        },
+        "session_request": {
+          "record_security": "encrypted_approved_only",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "registration_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 2, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 3, "name": "client_session_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 4, "name": "phone_address", "type": "opaque_uwb_address", "required": true, "allowed_sizes_bytes": [2, 8]},
+            {"key": 5, "name": "selected_channel", "type": "uint", "required": true, "bits": 8},
+            {"key": 6, "name": "selected_preamble_index", "type": "uint", "required": true, "bits": 8},
+            {"key": 7, "name": "supported_config_ids", "type": "array_uint", "required": true, "min_items": 1, "max_items": 8, "item_bits": 8},
+            {"key": 8, "name": "capability_digest", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 9, "name": "requested_fira_profile", "type": "semantic_fira_profile", "required": true, "const": "production_provisioned_sts_deferred_ds_twr_6slot_v1"}
+          ]
+        },
+        "session_offer": {
+          "record_security": "encrypted_approved_only",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "registration_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 2, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 3, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 4, "name": "session_nonce", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 5, "name": "session_id", "type": "uint", "required": true, "bits": 32},
+            {"key": 6, "name": "sub_session_id", "type": "uint", "required": true, "bits": 32, "const": 0},
+            {"key": 7, "name": "phone_address", "type": "opaque_uwb_address", "required": true, "allowed_sizes_bytes": [2, 8]},
+            {"key": 8, "name": "board_address", "type": "opaque_uwb_address", "required": true, "allowed_sizes_bytes": [2, 8]},
+            {"key": 9, "name": "channel", "type": "uint", "required": true, "bits": 8},
+            {"key": 10, "name": "preamble_index", "type": "uint", "required": true, "bits": 8},
+            {"key": 11, "name": "slot_duration_rstu", "type": "uint", "required": true, "bits": 16, "const": 2400},
+            {"key": 12, "name": "fira_profile", "type": "semantic_fira_profile", "required": true, "const": "production_provisioned_sts_deferred_ds_twr_6slot_v1"},
+            {"key": 13, "name": "fira_configuration", "type": "semantic_fira_configuration", "required": true, "const": "unicast_deferred_ds_twr_provisioned_sts"},
+            {"key": 14, "name": "androidx_config_id", "type": "uint", "required": true, "bits": 8, "const": 4},
+            {"key": 15, "name": "sts_mode", "type": "text", "required": true, "const": "provisioned"},
+            {"key": 16, "name": "provisioned_sts_session_key", "type": "bytes", "required": true, "size_bytes": 16, "note": "AndroidX Core UWB 1.0 production path requires exactly 16 bytes; generic FiRa derivation may support 32-byte keys."},
+            {"key": 17, "name": "expires_at_ms", "type": "uint", "required": true, "bits": 64},
+            {"key": 18, "name": "offer_hash", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "session_accept": {
+          "record_security": "encrypted_approved_only",
+          "fields": [
+            {"key": 0, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "offer_hash", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 3, "name": "accepted_fira_profile", "type": "semantic_fira_profile", "required": true, "const": "production_provisioned_sts_deferred_ds_twr_6slot_v1"},
+            {"key": 4, "name": "accepted_at_ms", "type": "uint", "required": true, "bits": 64},
+            {"key": 5, "name": "acceptance_hash", "type": "bytes", "required": true, "size_bytes": 32}
+          ]
+        },
+        "session_start": {
+          "record_security": "encrypted_approved_only",
+          "fields": [
+            {"key": 0, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "offer_hash", "type": "bytes", "required": true, "size_bytes": 32},
+            {"key": 2, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 3, "name": "start_generation", "type": "uint", "required": true, "bits": 64},
+            {"key": 4, "name": "start_deadline_ms", "type": "uint", "required": true, "bits": 64}
+          ]
+        },
+        "session_stop": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "stop_generation", "type": "uint", "required": true, "bits": 64},
+            {"key": 2, "name": "reason_code", "type": "enum", "required": true, "enum_ref": "v2.errors"},
+            {"key": 3, "name": "stopped_at_ms", "type": "uint", "required": true, "bits": 64}
+          ]
+        },
+        "telemetry": {
+          "record_security": "encrypted_authorized_samples_only",
+          "fields": [
+            {"key": 0, "name": "device_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "registration_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 2, "name": "credential_generation", "type": "uint", "required": true, "bits": 32},
+            {"key": 3, "name": "session_handle", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 4, "name": "sample_sequence", "type": "uint", "required": true, "bits": 64},
+            {"key": 5, "name": "measured_at_ms", "type": "uint", "required": true, "bits": 64},
+            {"key": 6, "name": "distance_mm", "type": "int", "required": true, "bits": 32},
+            {"key": 7, "name": "sts_quality", "type": "int", "required": true, "bits": 16},
+            {"key": 8, "name": "ranging_flags", "type": "uint", "required": true, "bits": 32},
+            {"key": 9, "name": "authorized", "type": "boolean", "required": true, "const": true},
+            {"key": 10, "name": "sts_mode", "type": "text", "required": true, "const": "provisioned"},
+            {"key": 11, "name": "fira_profile", "type": "semantic_fira_profile", "required": true, "const": "production_provisioned_sts_deferred_ds_twr_6slot_v1"}
+          ]
+        },
+        "ack": {
+          "record_security": "encrypted",
+          "fields": [
+            {"key": 0, "name": "acked_request_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 1, "name": "acked_sequence", "type": "uint", "required": true, "bits": 64},
+            {"key": 2, "name": "result_generation", "type": "uint", "required": true, "bits": 64}
+          ]
+        },
+        "error": {
+          "record_security": "encrypted_after_handshake",
+          "fields": [
+            {"key": 0, "name": "error_code", "type": "enum", "required": true, "enum_ref": "v2.errors"},
+            {"key": 1, "name": "failed_request_id", "type": "bytes", "required": true, "size_bytes": 16},
+            {"key": 2, "name": "safe_detail", "type": "text", "required": true, "max_utf8_bytes": 192},
+            {"key": 3, "name": "retryable", "type": "boolean", "required": true},
+            {"key": 4, "name": "current_generation", "type": "uint", "required": true, "bits": 64}
+          ]
+        }
+      },
+      "capability_map_schema": {
+        "container": "map_with_unsigned_integer_keys",
+        "fields": [
+          {"key": 0, "name": "uwb_supported", "type": "boolean", "required": true},
+          {"key": 1, "name": "provisioned_sts_supported", "type": "boolean", "required": true},
+          {"key": 2, "name": "supported_address_lengths", "type": "array_uint", "required": true, "allowed_values": [2, 8], "unique_items": true},
+          {"key": 3, "name": "supported_config_ids", "type": "array_uint", "required": true, "item_bits": 8, "max_items": 8, "unique_items": true},
+          {"key": 4, "name": "supported_channels", "type": "array_uint", "required": true, "item_bits": 8, "max_items": 16, "unique_items": true},
+          {"key": 5, "name": "supported_preamble_indices", "type": "array_uint", "required": true, "item_bits": 8, "minimum_item": 1, "max_items": 32, "unique_items": true},
+          {"key": 6, "name": "supported_slot_durations_ms", "type": "array_uint", "required": true, "allowed_values": [1, 2], "unique_items": true},
+          {"key": 7, "name": "background_ranging_supported", "type": "boolean", "required": true}
+        ],
+        "semantic_rules": {
+          "unsupported": "uwb_supported=false requires every UWB array empty, provisioned_sts_supported=false, and background_ranging_supported=false",
+          "provisioned_sts": "provisioned_sts_supported=true requires uwb_supported=true, address length 2 or 8, config ID 4, channel 5 or 9, and slot duration 2 ms",
+          "deferred_preamble": "supported_preamble_indices may be empty because AndroidX can select the controller preamble only after scope creation; session_request authenticates the selected value"
+        }
+      },
+      "security": {
+        "key_agreement": "ECDH_P256",
+        "ecdh_shared_secret_encoding": "32-byte big-endian P-256 affine x-coordinate, left-zero-padded",
+        "identity_signature": "ECDSA_P256_SHA256_RAW_RS",
+        "identity_signature_rules": {
+          "prehash": "ECDSA hashes the exact preimage with SHA-256 once",
+          "encoding": "r_u256_be || s_u256_be",
+          "size_bytes": 64,
+          "canonical_s": "low_s_required",
+          "public_key_encoding": "SEC1 uncompressed 0x04 || x_u256_be || y_u256_be"
+        },
+        "kdf": "HKDF_SHA256",
+        "key_schedule": {
+          "extract_salt": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/handshake-salt",
+            "ordered_fields": ["client_nonce_32", "server_nonce_32", "connection_id_u32_be", "hello_transcript_hash_32"]
+          },
+          "extract_ikm": "ecdh_shared_secret_32",
+          "expand_context": "hello_transcript_hash_32",
+          "expand_labels_ascii": {
+            "client_to_server_write_key": "RangeLink-v2/client-write-key",
+            "server_to_client_write_key": "RangeLink-v2/server-write-key",
+            "secure_channel_id": "RangeLink-v2/secure-channel-id"
+          },
+          "output_lengths_bytes": {
+            "client_to_server_write_key": 32,
+            "server_to_client_write_key": 32,
+            "secure_channel_id": 16
+          },
+          "encoding_rule": "ASCII domain/label bytes are concatenated directly with the fixed-width ordered fields/context; no NUL terminator or length prefix"
+        },
+        "aead": "AES_256_GCM",
+        "aead_directional_keys": {
+          "client_to_server": "client_to_server_write_key",
+          "server_to_client": "server_to_client_write_key"
+        },
+        "aead_nonce": "connection_id_u32_be || sequence_u64_be",
+        "aead_aad": "record_header_36_bytes",
+        "aead_lifecycle": "Each direction starts secure sequence at 1 and increments exactly by one. Directional keys are distinct. A sender caches and reuses the exact encoded record for an exact retry and must never encrypt different plaintext with an already-used key/nonce. The server generates a fresh connection_id for every handshake and rejects reuse among active handshakes.",
+        "transcript_encoding": "deterministic_cbor_rfc8949",
+        "transcript_record_images": {
+          "wire_record": "exact 36-byte header followed by transmitted body and any AEAD tag",
+          "plaintext_record": "exact transmitted 36-byte header followed by the deterministic-CBOR plaintext body, with ciphertext/tag omitted",
+          "tbs_record": "copy the transmitted header but set body_length to the deterministic-CBOR body length after omitting only the named signature/hash field, then append that TBS body; retain message type, flags, request_id, and sequence"
+        },
+        "transcripts": {
+          "client_hello_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/client-hello-hash",
+            "ordered_parts": ["client_hello_wire_record"]
+          },
+          "server_hello_signature": {
+            "domain_ascii": "RangeLink-v2/server-hello-signature",
+            "ordered_parts": ["client_hello_wire_record", "server_hello_tbs_record_without_transcript_signature"]
+          },
+          "hello_transcript_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/hello-transcript-hash",
+            "ordered_parts": ["client_hello_wire_record", "server_hello_wire_record"]
+          },
+          "client_finish_signature": {
+            "domain_ascii": "RangeLink-v2/client-finish-signature",
+            "ordered_parts": ["hello_transcript_hash_32", "secure_channel_id_16", "client_finish_tbs_record_without_identity_proof_signature"]
+          },
+          "client_finish_transcript_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/client-finish-transcript-hash",
+            "ordered_parts": ["hello_transcript_hash_32", "client_finish_plaintext_record"]
+          },
+          "server_finish_signature": {
+            "domain_ascii": "RangeLink-v2/server-finish-signature",
+            "ordered_parts": ["client_finish_transcript_hash_32", "server_finish_tbs_record_without_server_confirmation_signature"]
+          },
+          "secure_channel_binding": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/secure-channel-binding",
+            "ordered_parts": ["hello_transcript_hash_32", "client_finish_plaintext_record", "server_finish_plaintext_record"]
+          },
+          "register_proof_of_possession_signature": {
+            "domain_ascii": "RangeLink-v2/register-proof-of-possession",
+            "ordered_parts": ["secure_channel_binding_32", "register_request_tbs_record_without_proof_of_possession_signature"],
+            "request_id_binding": "The request_id is bytes 8..23 of the included TBS record header."
+          },
+          "capability_digest": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/capability-digest",
+            "ordered_parts": ["deterministic_cbor_capability_map"]
+          },
+          "registration_operation_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/registration-operation-hash",
+            "ordered_parts": ["register_request_deterministic_cbor_body_without_proof_of_possession_signature"],
+            "transport_independence": "The record header/request_id/sequence and transport-bound proof signature are excluded; every other register body field, including registration_operation_id, nonce, and requested_at_ms, remains bound."
+          },
+          "session_offer_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/session-offer-hash",
+            "ordered_parts": ["session_offer_tbs_record_without_offer_hash"]
+          },
+          "session_acceptance_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/session-acceptance-hash",
+            "ordered_parts": ["session_accept_tbs_record_without_acceptance_hash"]
+          },
+          "idempotency_body_hash": {
+            "hash": "SHA-256",
+            "domain_ascii": "RangeLink-v2/idempotency-body-hash",
+            "ordered_parts": ["message_type_u16_be", "deterministic_cbor_plaintext_body"]
+          }
+        },
+        "board_identity": "pinned_project_certificate_or_qr_fingerprint",
+        "allow_legacy_static_sts": false
+      }
+    },
+    "registration": {
+      "states": {
+        "unregistered": 0,
+        "pending": 1,
+        "approved": 2,
+        "rejected": 3,
+        "expired": 4,
+        "revoked": 5
+      },
+      "allowed_transitions": [
+        ["unregistered", "approved"],
+        ["unregistered", "pending"],
+        ["pending", "approved"],
+        ["pending", "rejected"],
+        ["pending", "expired"],
+        ["approved", "revoked"]
+      ],
+      "terminal_credential_states": ["rejected", "expired", "revoked"],
+      "new_registration_authorization": "A valid channel-bound password grant, open physical registration window, and installation proof authorize a new registration directly. Persist approved state, credential_generation 1, and pending expiry 0 atomically with the registration before returning its authenticated status. No separate SmartThings approval is required. Legacy pending records and transitions remain compatible but are not automatically promoted.",
+      "identity_field": "device_id",
+      "alias_is_identity": false,
+      "duplicate_alias_policy": "allowed_disambiguate_with_short_fingerprint",
+      "transport_idempotency": "The exact same request_id/sequence/wire returns the cached exact response wire. The same request_id on a new sequence or with changed bytes is rejected.",
+      "operation_idempotency": "register_request carries registration_operation_id. The board persists operation ID plus registration_operation_hash and current/final registration status. A newly sequenced request with a fresh header request_id, valid new transport-bound proof, and the same operation ID/hash returns a freshly sequenced registration_status carrying that operation ID; a changed hash conflicts.",
+      "status_query_semantics": "status_query always uses a fresh header request_id and carries device_id plus registration_operation_id. registration_status copies the triggering header request_id for correlation and carries the stable registration_operation_id."
+    },
+    "errors": {
+      "malformed": 1,
+      "unsupported_version": 2,
+      "unsupported_message": 3,
+      "invalid_state": 4,
+      "unauthorized": 5,
+      "forbidden": 6,
+      "replay": 7,
+      "out_of_order": 8,
+      "expired": 9,
+      "idempotency_conflict": 10,
+      "capability_mismatch": 11,
+      "alias_invalid": 12,
+      "address_length_unsupported": 13,
+      "resource_limit": 14,
+      "crypto_failure": 15,
+      "not_found": 16,
+      "revocation_required": 17,
+      "internal": 255
+    },
+    "limits": {
+      "request_id_bytes": 16,
+      "device_id_bytes": 16,
+      "board_id_bytes": 16,
+      "nonce_bytes": 32,
+      "fingerprint_sha256_bytes": 32,
+      "p256_public_key_sec1_uncompressed_bytes": 65,
+      "p256_signature_raw_rs_bytes": 64,
+      "supported_uwb_address_lengths_bytes": [2, 8],
+      "provisioned_sts_key_lengths_bytes": [16, 32],
+      "androidx_uwb_1_0_provisioned_sts_key_lengths_bytes": [16],
+      "alias": {
+        "encoding": "utf-8",
+        "normalization": "NFC",
+        "min_unicode_scalars": 1,
+        "max_unicode_scalars": 32,
+        "max_utf8_bytes": 64,
+        "reject_leading_or_trailing_unicode_whitespace": true,
+        "collapse_whitespace": false,
+        "forbidden_code_point_ranges": [
+          "U+0000-U+001F",
+          "U+007F-U+009F",
+          "U+061C",
+          "U+200E-U+200F",
+          "U+2028-U+202E",
+          "U+2066-U+2069",
+          "U+FDD0-U+FDEF",
+          "U+nFFFE-U+nFFFF"
+        ],
+        "reject_invalid_or_unpaired_surrogates": true
+      }
+    },
+    "lan": {
+      "version": {
+        "major": 2,
+        "baselineMinor": 0,
+        "currentMinor": 1
+      },
+      "telemetry_batch_extension": {
+        "version": 1,
+        "request_magic": "RLT1",
+        "reply_magic": "RLU1",
+        "retirement_version": 2,
+        "retirement_request_magic": "RLT2",
+        "retirement_reply_magic": "RLU2",
+        "result_confirmation_version": 3,
+        "result_confirmation_request_magic": "RLT3",
+        "result_confirmation_reply_magic": "RLU3",
+        "receipt_ack_request_magic": "RLA3",
+        "receipt_ack_reply_magic": "RLK3",
+        "receipt_ack_request_bytes": 66,
+        "receipt_ack_reply_bytes": 67,
+        "result_confirmation": "RLT3 retains RLT2 behavior and opts into same-session delete confirmation. Persist the exact authenticated deletion result, then require its messageId-correlated exact-next snapshot, matching terminal tombstone and nondecreasing result generations. Seal ResultConfirmationProof and durably advance the receipt ack floor before retiring the intent. No physical-close proof is fabricated. LAN 2.1 Board reports the exact Applied operation with one new receipt generation before sending the result. A continuous confirmation requires the next receipt generation and no unrelated uncertain intents. Failed/missing results or snapshots preserve the intent and use real disconnect/reconciliation.",
+        "receipt_ack": "After durable result+snapshot confirmation, RLA3 carries current sessionNonce (22 ASCII base64url bytes), receipt epoch and generation (20 zero-padded decimal ASCII bytes each). RLK3 echoes those 62 bytes and appends status byte 1 after atomic journal readback. Reject invalid length/digits/overflow/nonce/epoch/future floor and any unreported or Applying receipt. Retire only covered terminal/witness reports; do not advance the report generation. Repeated acknowledgement is idempotent. A cut before acknowledgement retains the durable Edge floor for the next authenticated Hello; a cut before confirmation queries the checkpointed deletion receipt without resending the mutation.",
+        "request_bytes": 26,
+        "reply_bytes": 27,
+        "session_binding": "22 ASCII base64url bytes of the current authenticated Hello sessionNonce after the four-byte magic; reply appends byte 1",
+        "scope": "Optional connection-local output format, usable on the application plane only after authenticated Hello and mandatory snapshot. It changes no durable minor, receipt, credential, or application replay floor. It is disabled after every disconnect and on maintenance connections.",
+        "activation": "Board enables ranging.batch only after the exact reply is fully written. Edge enables it only after checking reply length, magic, status and the pending session binding on the same live socket. Unsolicited or wrong-session replies and batches without negotiation are rejected.",
+        "legacy": "The board starts with ranging.sample. Edge probes RLT4 through RLT1 in descending order and uses legacy samples if none succeed. A previously acknowledged version gets one retry on a new connection after a lost reply. Sustained expired measurements in a negotiated lower version or legacy fallback can trigger bounded reconnection to probe RLT4. An active RLT4 connection acknowledges discarded batches and continues on the same socket. Each connection requires its own exact acknowledgement. The persisted minor and authorization checks still apply.",
+        "deleted_retirement": "RLT2 and RLT3 additionally opt this authenticated connection into completed-deletion retirement. RLT1 never enables retirement. Enable only after the exact RLU2/RLU3 reply is fully written and mandatory LAN 2.1 snapshot had zero reconcile intents. While the physical phone-registration window is open, a loaded non-quarantined same-epoch receipt WAL must be empty and no maintenance admission retained. Atomically clear only occupied deleted+revoked tombstones, advance board revision once, retain cached terminal request/operation results, and publish a complete snapshot. Keep active and revoked-only registrations. Edge accepts disappearance only for already-observed deleted records with no live intent, a newly validated snapshot proof and strictly higher board revision. An old registration cannot restore its prior authorization; registration still requires current password/window and fresh authenticated proof, and creates a new registration ID.",
+        "flush_interval_ms": 240,
+        "maximum_records": 8,
+        "maximum_payload_canonical_nodes": 128,
+        "maximum_payload_canonical_bytes": 4096,
+        "samples": "One newest valid unsent sample per record at a common flush; no per-phone timer, empty batch, duplicate record, fabricated freshness, history backlog, or waiting for missing phones. Each original measuredAtMs and sampleSequence is retained; envelope sequence advances once per batch. A malformed batch is rejected before publication; a no-longer-authorized or stale member cannot refresh a child or suppress other valid members."
+      },
+      "version_negotiation": {
+        "bootstrap_envelope": {"major": 2, "minor": 0},
+        "legacy_advertisement": {"major": 2, "minor": 0},
+        "local_advertisement": {"major": 2, "baselineMinor": 0, "maxMinor": 1},
+        "selection_rule": "Select the highest minor in the inclusive intersection of authenticated peer ranges for major 2; reject an empty intersection, a selected value not advertised by both peers, or any other major.",
+        "legacy_first_exchange": "The first connection uses envelope 2.0 and the exact legacy {major:2,minor:0} supportedProtocol request. The response is also exact legacy shape with no selectedProtocol and is followed by a 2.0 snapshot. A new peer may only open a separate range-advertisement upgrade probe after this authenticated compatibility exchange. An old peer can remain on 2.0 indefinitely.",
+        "transition_states": ["ACTIVE_BASELINE", "PROBE_IN_FLIGHT", "PREPARED_TARGET", "ACTIVE_TARGET"],
+        "connection_sequence": [
+          "C1: normal envelope-2.0 legacy hello and mandatory snapshot consume the ordinary application sequence floors",
+          "C2: a separate TLS connection carries only the envelope-2.0 sequence-0 upgrade probe/result and then closes",
+          "C3: a separate TLS connection carries only the envelope-2.1 sequence-0 target commit/status and then closes",
+          "C4: normal envelope-2.1 application hello uses the unchanged next application sequence and is followed by the mandatory receipt snapshot"
+        ],
+        "control_transaction": {
+          "identity": "C2 and C3 are fresh exact-wire controller-proof-authenticated hello envelopes with sequence=0, a stable transitionId and transitionHash, current boardId/pairingCredentialId/keyId/board epoch/credential generation, and a stable nonzero controller epoch/generation. Edge creates a cryptographically random nonzero controllerEpoch when the pairing credential is claimed, starts controllerGeneration at 1, and reserves/increments that generation durably before a new transition; both values remain fixed across C2/C3 retries, and lost controller state requires re-pairing rather than reset to zero. Board rejects a lower generation or reuse with a changed transition hash. They are outside both application replay floors and never consume, skip, reset, or catch up an application sequence.",
+          "fresh_retry": "Every retry keeps transitionId, transitionHash, controller epoch/generation, board epoch/generation, and selected target fixed but uses a fresh messageId, sessionNonce, sentAtMs, and expiresAtMs. Expiry therefore never requires replaying expired bytes or changing an application sequence.",
+          "atomic_board_journal": "Before any C2 response byte, Board atomically A/B commits and readback-verifies one active transition descriptor containing transitionId/hash, controller epoch/generation, board epoch, keyId, credential generation, target minor, PREPARED_TARGET, receiptEpoch, and deterministic response authority. C3 atomically advances that same descriptor and the active minor to ACTIVE_TARGET before any response byte. A different ID while one is active, or the same ID with a changed hash/binding, fails closed.",
+          "edge_journal": "Before C2, Edge atomically persists PROBE_IN_FLIGHT with the complete stable transition descriptor. After validating PREPARED_TARGET it atomically persists target and receiptEpoch before close. Before C3 it persists the exact stable commit intent. On ACTIVE_TARGET it retains the terminal transition descriptor for authenticated C3 idempotency for the pairing credential and board epoch. It never clears or downgrades these states on timeout, close, expiry, restart, or an unauthenticated response.",
+          "idempotent_status": "The same transitionId/hash returns a fresh correlated status for the durable phase. A lost C2 result or Edge cut before its PREPARED write is recovered by another fresh C2 request. If Board is already ACTIVE_TARGET, its authenticated C2 status may restore only Edge PREPARED_TARGET and receiptEpoch; it never authorizes Edge to mark ACTIVE_TARGET or skip C3. A lost C3 result or either-side restart is recovered by an exact-identity fresh C3 request. Only that C3 ACTIVE_TARGET result lets Edge persist terminal ACTIVE_TARGET. Board retains the terminal descriptor for C3 idempotency and rejects LAN 2.0 application traffic.",
+          "legacy_fallback": "An old peer rejects the unknown sequence-0 control request before application replay inspection, so its next application sequence is unchanged. Edge may prove ACTIVE_BASELINE only with a normal exact-legacy application hello and its mandatory snapshot at that unchanged next sequence. A PREPARED_TARGET board rejects that application hello and continues answering the journaled transition status; timeout or rejection alone is never baseline proof.",
+          "unresolved_intents": "C2 is forbidden while any 2.0 logical command is unresolved. C3 carries the required LAN 2.1 fields with acknowledgedReceiptGeneration=0 and empty reconcileIntents and performs no application reconciliation or mutation. C4 includes every ATTEMPT_UNCERTAIN and TRANSPORT_CLOSED intent in reconcileIntents until snapshot confirmation advances the receipt cursor. A TRANSPORT_CLOSED intent accepts only an applied receipt with adjacent snapshot confirmation of its saved result; it cannot authorize retry or cancellation. Recovery never converts uncertainty into notApplied. PENDING has no wire attempt, RETRY_AUTHORIZED awaits a fresh attempt, and RESULT_CHECKPOINTED must close its transport before reconciliation."
+        },
+        "authenticated_transition": "C2 selects the highest common minor. Board makes PREPARED_TARGET(1) and its nonzero receipt WAL epoch durable before returning selectedProtocol 2.1, transition state, and receiptEpoch. receiptEpoch equals the authenticated board/envelope epoch. Edge persists the same state before closing. C3 uses envelope 2.1 and the same transition identity to commit ACTIVE_TARGET, then closes. C2/C3 never carry snapshot, command, or incremental state. C4 alone resumes application traffic and its mandatory receipt snapshot.",
+        "transition_recovery": "PREPARED_TARGET is never timed out or silently cleared. Fresh sequence-0 control retries query or advance only the exact journaled transition. Board ACTIVE_TARGET retains the terminal descriptor for the pairing credential and board epoch. Its C2 status can recover a missing Edge PREPARED write but cannot authorize ACTIVE; only an exact C3 retry returns terminal ACTIVE authority. ACTIVE_TARGET rejects every LAN 2.0 application envelope. No control retry changes either application sequence floor.",
+        "application_hello_recovery": {
+          "sender": "For a sequence-greater-than-zero C1/C4 application hello, Edge persists the exact proof-marker template/hash/expiry and already-reserved next application sequence before write. It deterministically rematerializes the TLS-bound proof and retries byte-identical bytes while fresh. After expiry it atomically retires that image and sends a fresh controller-proof-authenticated hello at the next never-used application sequence with new transport identity and the same durable protocol/receipt/intent state.",
+          "board_request_floor": "After bounded schema, exact-wire TLS-bound controller proof, credential/epoch, transition-state, and freshness validation, Board may advance its receive floor across a gap only for an application hello.request. It persists the new floor/result before response. No command, event, control sequence 0, lower sequence, wrong epoch, or unauthenticated record can use this exception.",
+          "edge_result_floor": "After Edge has sent and journaled the triggering authenticated application hello, it may advance its Board-to-Edge receive floor only to the fresh hello.result that exactly correlates that request and passes all board/credential/key/epoch/session/protocol bindings. Cached state remains stale until the immediately following authoritative snapshot is validated; the snapshot uses result sequence+1. No unsolicited result/event or sequence-0 control result can advance this floor.",
+          "unresolved_intents": "A 2.0 application hello gap is allowed only with no unresolved logical command. A 2.1 hello includes every ATTEMPT_UNCERTAIN and TRANSPORT_CLOSED intent in reconcileIntents; other nonterminal phases remain durable but are not receipt queries. Saved successful results require applied receipts and adjacent snapshot confirmation and never authorize retry or cancellation. Recovery never infers notApplied and never changes the negotiated minor or control-transaction journal."
+        },
+        "baseline_transition": "A bootstrap hello that selects 2.0 continues on the same connection and is immediately followed by the mandatory 2.0 snapshot.",
+        "downgrade_policy": "ACTIVE_TARGET is a persistent minor floor. A lower application envelope, advertisement, or selectedProtocol is rejected. PREPARED_TARGET permits only the exact sequence-0 control transaction above. An unresolved logical intent forbids starting an upgrade, clearing PREPARED_TARGET, reducing ACTIVE_TARGET, or falling back; recovery must reconnect at the durable state and reconcile the intent.",
+        "legacy_compatibility": "The exact legacy {major:2,minor:0} supportedProtocol object is accepted as the closed range [0,0]. New peers advertise {major:2,baselineMinor:0,maxMinor:1}."
+      },
+      "protocol_planes": {
+        "application": {
+          "allowed_envelope_minors": [0, 1]
+        },
+        "maintenance_migration": {
+          "envelope_minor": 0,
+          "message_types": [
+            "migration.resume",
+            "migration.open",
+            "migration.ready",
+            "migration.result",
+            "migration.cutover",
+            "migration.cutover.result"
+          ],
+          "separation": "Maintenance and migration messages never negotiate or use LAN 2.1 receipt reconciliation. Their first-record authentication/admission remains on the LAN 2.0 maintenance plane, uses only a purpose-specific A/B maintenance descriptor/cursor or cutover journal, and is not accepted by the application-plane parser or application replay cache. ACTIVE_TARGET rejects LAN 2.0 application traffic but continues to accept this independently authenticated maintenance admission only after every Role-1 application receipt has been acknowledged and drained; the target image does not import that receipt WAL. Only after migration.open has durably crossed the existing Role-1 freeze boundary may the Phase-2 cross-image handoff intentionally merge/reserve the shared board TX floor for migration.ready/result continuity.",
+          "self_authenticated_first_records": {
+            "message_types": ["migration.resume", "migration.open", "migration.cutover"],
+            "envelope_constraints": "Each is the first and only JSON request on a fresh server-authenticated TLS connection, uses exact envelope protocol {major:2,minor:0}, correlationId=null, and a nonzero sequence reserved from the purpose-specific durable maintenance admission cursor. Pre-authentication and admission neither consume nor change an application replay floor, active minor, receipt epoch/generation, or receipt WAL entry; they read receipt state only for the drained/non-retained safety gate. Direct cross-image admission requires the Role-1 receipt WAL to contain no retained WITNESSED_NOT_APPLIED, APPLYING, or APPLIED entry.",
+            "identity_constraints": "For migration.open and migration.cutover, attemptOperationId exactly equals envelope messageId. migration.resume preserves a distinct fresh envelope messageId because hello.result correlates it while migration.ready/result correlate attemptOperationId. pairingCredentialId exactly equals the envelope and current credential. challengeNonce exactly equals sessionNonce. boardId, keyId, epoch, and credentialGeneration exactly equal current durable pairing state and the signed campaign plan. supportedProtocol is the exact legacy object {major:2,minor:0}; range form, extra members, and every unknown payload member are rejected.",
+            "authentication": "After verified board TLS, the controller computes a 32-byte HMAC controllerProof with the protected proof key. The proof binds the current board and credential identities, key id, board epoch, credential generation, session nonce, message id, exact board TLS leaf DER SHA-256, and SHA-256 of the exact UTF-8 request with only the parser-captured proof value replaced by the fixed 43-byte marker. The board validates it in constant time before admitting the sequence or mutating a journal. Neither the raw pairing token nor the proof key crosses the maintenance wire; the proof is never persisted or included in the typed authenticated-request hash.",
+            "required_payload_fields": {
+              "migration.resume": ["pairingCredentialId", "controllerProof", "challengeNonce", "supportedProtocol", "credentialGeneration", "campaignOperationId", "attemptOperationId", "signedManifest"],
+              "migration.open": ["pairingCredentialId", "controllerProof", "challengeNonce", "supportedProtocol", "credentialGeneration", "campaignOperationId", "attemptOperationId", "signedManifest"],
+              "migration.cutover": ["pairingCredentialId", "controllerProof", "challengeNonce", "supportedProtocol", "credentialGeneration", "campaignOperationId", "attemptOperationId", "signedOperationalManifest"]
+            },
+            "payload_schemas": {
+              "migration.resume": {
+                "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32, "secret": true, "exact_wire_capture": true},
+                "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "supportedProtocol": {"type": "protocol_version_2_0"},
+                "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+                "campaignOperationId": {"type": "uuid_lowercase"},
+                "attemptOperationId": {"type": "uuid_lowercase"},
+                "signedManifest": {"type": "base64url_no_padding", "decoded_size_bytes": 192}
+              },
+              "migration.open": {
+                "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32, "secret": true, "exact_wire_capture": true},
+                "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "supportedProtocol": {"type": "protocol_version_2_0"},
+                "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+                "campaignOperationId": {"type": "uuid_lowercase"},
+                "attemptOperationId": {"type": "uuid_lowercase"},
+                "signedManifest": {"type": "base64url_no_padding", "decoded_size_bytes": 192}
+              },
+              "migration.cutover": {
+                "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32, "secret": true, "exact_wire_capture": true},
+                "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+                "supportedProtocol": {"type": "protocol_version_2_0"},
+                "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+                "campaignOperationId": {"type": "uuid_lowercase"},
+                "attemptOperationId": {"type": "uuid_lowercase"},
+                "signedOperationalManifest": {"type": "base64url_no_padding", "decoded_size_bytes": 192}
+              }
+            },
+            "legacy_same_session_compatibility": "The old two-field migration.open or migration.cutover payload may be accepted only after an exact authenticated LAN 2.0 application hello on the same TLS session while the board is durably ACTIVE_BASELINE. It is forbidden in PREPARED_TARGET and ACTIVE_TARGET, is not emitted by the production host client, and cannot select or downgrade an application minor.",
+            "response_order": "A direct migration.open receives migration.ready as its first framed response, followed by the raw R1OT stream when requested and then migration.result. A sticky migration.resume retains its recovery sequence hello.result, snapshot, migration.ready, migration.result. A direct migration.cutover receives exactly one migration.cutover.result and the board may close. No hello.result or application snapshot appears on the direct open or cutover connections."
+          },
+          "authenticated_request_hashes": {
+            "algorithm": "SHA-256",
+            "concatenation": "exact byte concatenation without separators, length prefixes, or NUL terminators",
+            "artifact_digest": "SHA-256 over the exact decoded 192-byte manifest before typed preimage construction",
+            "layering": "The exact-wire controller proof and this typed semantic hash are validated before purpose-specific admission. The typed hash deliberately excludes controllerProof, sentAtMs, expiresAtMs, and the distinct resume envelope messageId. Exact transport replay is a separate digest/journal layer; stable campaign/artifact authority is a downstream transport or cutover journal layer.",
+            "common_preimage": ["domain_ascii", "protocolMajor_u8", "protocolMinor_u8", "boardId_16", "pairingCredentialId_16", "keyId_u32be", "credentialEpoch_u64be", "maintenanceSequence_u64be", "sessionNonce_16", "credentialGeneration_u32be", "campaignOperationId_uuid16", "attemptOperationId_uuid16", "artifactSha256_32"],
+            "migration.resume": {"domain_ascii": "RangeLink-v2/lan-migration-resume-authenticated-request", "artifact_field": "signedManifest"},
+            "migration.open": {"domain_ascii": "RangeLink-v2/lan-migration-open-authenticated-request", "artifact_field": "signedManifest"},
+            "migration.cutover": {"domain_ascii": "RangeLink-v2/lan-migration-cutover-authenticated-request", "artifact_field": "signedOperationalManifest"},
+            "fixture_ref": "lan_maintenance_auth_hash_vectors"
+          },
+          "replay_policy": {
+            "fresh_attempt": "Every initial open or operator cutover attempt uses a fresh TLS connection, nonzero purpose-specific maintenance sequence, session nonce/challenge, attemptOperationId/messageId, sentAtMs, and expiresAtMs. campaignOperationId and its exact artifact digest remain stable.",
+            "maximum_authenticated_forward_gap": 32,
+            "admission_fingerprint": "After exact-wire proof/current-state checks and the typed semantic hash succeed, direct open/cutover admission stores SHA-256 of the exact received UTF-8 JSON body plus decomposed kind, protocol, board/credential/key/epoch, maintenance sequence/session, credential generation, campaign ID, attempt ID, message ID, artifact hash, full canonical pre-state hash/generation/application RX/TX floors, and exact downstream A/B absent/current anchor in the independent A/B maintenance descriptor. The same attempt with changed bytes or binding conflicts. ADMITTED_PENDING cannot be replaced. A fresh reserved sequence may advance across an authenticated external-coordinator reservation gap only after the prior descriptor is OPEN_HANDOFF_COMMITTED, CUTOVER_TERMINAL, or ABORTED_NOT_APPLIED from exact downstream-absence and unchanged-prestate evidence. Only digests, never pairing tokens, proof keys, or controllerProof bytes, are persisted.",
+            "initial_open": "The first authenticated open uses the next externally reserved dedicated maintenance admission sequence; an authenticated forward gap represents only abandoned coordinator reservations and never repairs an application floor. The Board commits/readback-verifies ADMITTED_PENDING before entering the Role1MigrationTransportJournal, then commits OPEN_HANDOFF_COMMITTED only after exact downstream journal readback. The downstream transport journal binds stable campaign/artifact authority and durably crosses the freeze boundary before migration.ready. Once crossed, another migration.open is not retried; recovery uses migration.resume with a newly reserved maintenance cursor and attempt identity.",
+            "resume": "The existing Role1MigrationTransportJournal owns resume replay. beginFreshAttempt durably binds the fresh maintenance sequence, session serial, request message ID, and attempt ID; its exact-write journal binds the correlated hello.result bytes. A crash before any response may use a new authenticated resume messageId/attempt retained under the bounded attempt history, while campaign/artifact authority remains stable.",
+            "cutover": "Direct admission first commits/readback-verifies the exact attempt descriptor. Before migration.cutover.result, the separate A/B cutover request store durably binds and readback-verifies stable board/credential/generation, campaignOperationId, exact operational manifest, and terminal state. An explicit fresh operator attempt for that identical stable campaign/artifact may return alreadyStaged; a changed artifact or binding fails closed.",
+            "isolation": "No direct maintenance request is inspected by or inserted into the application exact-result cache, and admission never consumes, catches up, resets, or otherwise changes an application receive floor, minor, or LAN 2.1 receipt state. Because a successful target image does not import the old Role-1 receipt journal, maintenance admission fails closed until every application receipt is acknowledgement-drained; migration may not discard receipt authority. The receipt journal has no separate maintenance TX authority: the only TX authority is the existing Phase-2 board shared reservation/merge after a successful migration.open has durably frozen Role-1 for cross-image response continuity; it cannot authorize the request or repair an application request gap. A power cut after downstream commit but before receipt terminalization enters sticky migration from downstream authority without overwriting or aborting ADMITTED_PENDING. A later Role-1 normal-LAN boot or rollback terminalizes it from exact downstream evidence before accepting LAN; after the required drain, a successful target image need not read the old Role-1 receipt journal."
+          }
+        }
+      },
+      "transport": "server_authenticated_tls_1_2_raw_length_prefixed_json_plus_exact_wire_controller_proof",
+      "framing": {
+        "encoding": "utf8_json",
+        "length_prefix_bytes": 4,
+        "length_prefix_endian": "big",
+        "http_used": false
+      },
+      "minimum_tls_version": "1.2",
+      "server_certificate_chain_verification_required": true,
+      "client_certificate_required": false,
+      "board_role": "tls_server",
+      "edge_role": "tls_client",
+      "application_authentication": {
+        "mode": "board_issued_physical_pairing_token_derived_controller_proof",
+        "pairing_token_encoding": "base64url_no_padding",
+        "pairing_token_bytes": 32,
+        "pairing_credential_id_encoding": "base64url_no_padding_16_bytes",
+        "token_transmission": "The raw pairing token crosses the wire exactly once in pairing.claim.result on the already verified physical-claim TLS session. Edge immediately derives and durably stores only the board-scoped proof key. Every authenticated hello and maintenance first record carries an ephemeral exact-wire controllerProof; neither token nor proof key is transmitted.",
+        "board_storage": "Store only the pairing-token verifier/proof key, credential generation, board epoch, strict per-direction next sequence, and the bounded exact-duplicate result cache.",
+        "edge_storage": "Persist only the derived board-scoped proof key in the sealed schema-v5 capsule. A legacy raw token is converted in a one-way adjacent capsule commit before any connection and is never replayed.",
+        "edge_driver_client_private_key_assets": "forbidden"
+      },
+      "staged_controller_challenge_proof": {
+        "activation_minor": 0,
+        "activation_policy": "Active for every post-claim hello.request and every self-authenticated maintenance first record, independent of the negotiated application minor. Raw-token hello is forbidden. Legacy capsules first retire any uncertain token-bearing hello journal, then atomically harden the controller material to the exact derived proof key before a socket may open.",
+        "proof_key": {
+          "algorithm": "SHA-256",
+          "domain_ascii": "RangeLink-v2/pairing-token-verifier",
+          "domain_terminator": "none",
+          "preimage": ["domain_ascii", "boardId_16", "pairingCredentialId_16", "pairingToken_32"],
+          "output_bytes": 32,
+          "board_storage": "Store only this proof key/verifier; never store the raw pairing token in the migrated board lifecycle blob."
+        },
+        "request_transcript": {
+          "algorithm": "SHA-256",
+          "domain_ascii": "RangeLink-v2/controller-request-transcript-v1",
+          "domain_terminator": "single_nul",
+          "controller_proof_marker_ascii": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "preimage": ["domain_ascii_nul", "exact_utf8_request_with_controllerProof_value_replaced_by_marker"],
+          "output_bytes": 32,
+          "security": "The marker is exactly the 43-byte base64url-no-padding width of a 32-byte proof. Edge hashes the durable exact request template before materialization; Board reconstructs that same template from the exact received UTF-8 bytes and the parser-captured controllerProof value. Re-encoding, field reordering, duplicate proof fields, escaped proof bytes, or a changed byte produces a different digest or fails closed."
+        },
+        "challenge_proof": {
+          "algorithm": "HMAC-SHA256",
+          "mode": 1,
+          "domain_ascii": "RangeLink-v2/controller-challenge-proof-v1",
+          "domain_terminator": "single_nul",
+          "preimage": ["domain_ascii_nul", "mode_u8", "boardId_16", "pairingCredentialId_16", "keyId_u32be", "boardEpoch_u64be", "credentialGeneration_u64be", "sessionNonce_16", "messageId_uuid16", "tlsLeafSha256_32", "requestTranscriptSha256_32"],
+          "output_bytes": 32,
+          "security": "The proof is fresh-request, board, credential, generation, pinned TLS identity, and exact request-transcript bound. A failed presentation never advances replay state."
+        },
+        "rotation_hash": {
+          "algorithm": "SHA-256",
+          "domain_ascii": "RangeLink-v2/controller-credential-rotation-v1",
+          "domain_terminator": "single_nul",
+          "preimage": ["domain_ascii_nul", "boardId_16", "controllerEpoch_u64be", "rotationId_uuid16", "activeCredentialId_16", "activeKeyId_u32be", "activeGeneration_u64be", "candidateCredentialId_16", "candidateKeyId_u32be", "candidateGeneration_u64be", "candidateProofKey_32"],
+          "output_bytes": 32
+        },
+        "rotated_proof_key": {
+          "algorithm": "SHA-256",
+          "domain_ascii": "RangeLink-v2/controller-rotated-proof-key-v1",
+          "domain_terminator": "single_nul",
+          "preimage": ["domain_ascii_nul", "activeProofKey_32", "boardId_16", "rotationId_uuid16", "candidateCredentialId_16", "candidateKeyId_u32be", "candidateGeneration_u64be"],
+          "output_bytes": 32,
+          "security": "The candidate controller secret is independently derived by Edge and Board and is never transmitted. It is admitted only through the active-proof prepare transaction and cannot authenticate ordinary application traffic before durable commit."
+        },
+        "known_answer": {
+          "pairingTokenHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "boardIdHex": "101112131415161718191a1b1c1d1e1f",
+          "pairingCredentialIdHex": "202122232425262728292a2b2c2d2e2f",
+          "keyId": 16909060,
+          "boardEpoch": "72623859790382856",
+          "credentialGeneration": "9",
+          "sessionNonceHex": "303132333435363738393a3b3c3d3e3f",
+          "messageIdHex": "505152535455565758595a5b5c5d5e5f",
+          "tlsLeafSha256": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+          "requestTemplateUtf8": "{\"payload\":{\"controllerProof\":\"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\"}}",
+          "requestTranscriptSha256": "7507033e1005ce825cd4ec17e28446ee82f40f5397ed7cf596ef9b10f6a723d2",
+          "proofKeySha256": "388a1d61c35136675f5e831eee8f0ace8eefbd61e611fba375018b830308f709",
+          "controllerProofSha256": "6b17777e74c44eebc5561f11329a0075f34fce78b21d96cd5059e250b5df279b",
+          "rotationIdHex": "7071727374754677b8797a7b7c7d7e7f",
+          "candidateCredentialIdHex": "808182838485868788898a8b8c8d8e8f",
+          "candidateKeyId": 16909061,
+          "candidateGeneration": "10",
+          "rotatedProofKeySha256": "2d49d4a76f8ae53c900a8bfe1ea1d188007f05c257399bbfbcf14fd9c04cfa8f",
+          "rotationHashSha256": "0781bff22200ea22f2f7c49d6e5a3e9bcc3600ef4b7b66dd0a8920b0383357b4"
+        }
+      },
+      "pairing_claim_policy": {
+        "button_pairing": {
+          "request_type": "pairing.button.request",
+          "authorization": "A locally opened 120-second physical window authorizes one controller claim. Successful physical SoftAP credential commit and completed AP teardown open initial registration only on an unpaired board; ordinary boot/reconnect never opens it. Release after a 7-second hold (less than 12 seconds) explicitly permits initial registration or replacement of existing Hub credentials. Opening or expiring a window preserves the current controller; only a successful new button claim replaces it. Release after 3 seconds (less than 7) opens phone registration; 12 seconds opens Wi-Fi setup without replacing the controller.",
+          "tls_precondition": "Product CA and exact board-ID URI SAN verification precede the request. The verified peer leaf SHA-256 is pinned in the durable controller capsule after registration; no shared/default code exists.",
+          "credential_id": "The controller supplies a fresh nonzero 16-byte identifier (the fresh session nonce). Envelope and payload identifiers must match.",
+          "result_type": "pairing.claim.result",
+          "network_assumption": "Trusted local LAN; an active LAN peer can race the intended Hub during this physical window. CA validation authenticates the board, not ownership of the requesting Hub.",
+          "discovery_hint": "pairing=button while open; pairing=closed or paired otherwise. TXT is untrusted and never grants authorization."
+        },
+        "tls_precondition": "The Edge client verifies the board certificate chain and the physically supplied board SAN/fingerprint before sending a claim code.",
+        "claim_code_encoding": "base64url_no_padding_16_bytes",
+        "claim_code_is_bearer_credential": false,
+        "claim_window_ms": 120000,
+        "maximum_failed_attempts_per_window": 5,
+        "request_envelope": "epoch, sequence, and keyId are decimal string 0; correlationId is null; pairingCredentialId is the public QR/label identifier; challengeNonce exactly equals sessionNonce.",
+        "result_envelope": "epoch and sequence are decimal string 0; keyId and pairingCredentialId equal the result payload; correlationId equals the claim request messageId; challengeNonce exactly equals sessionNonce and the request challenge. claimedAtMs equals response sentAtMs and may differ from the Hub request interval within maximum_clock_skew_ms; normal response-envelope freshness checks still apply. The Hub must reject arrival after its own request expiresAtMs, independently of board timestamps. claimedAtMs does not establish operational clock authority.",
+        "atomicity": "Only while the physical window is open, atomically consume the initial claim or explicitly authorized physical replacement and create one 32-byte pairing token. Production replacement commits its controller authority journal before state readback; Wi-Fi, TLS identity and phone records are preserved. After replacement authority is durable and before returning the token/resume floor, atomically retire prior-controller command receipts. This neither replays nor undoes operations nor classifies unknown outcomes as not applied. An older interrupted claim may retire those receipts only during a new physical window and an authenticated first application Hello with both credential replay floors still 1 and no reconciliation intents. Ordinary reconnects retain complete receipt coverage. Legacy label claims never replace an active controller. Concurrent, replayed, expired, or rate-limited claims fail without returning a token.",
+        "initial_clock_bootstrap": "With a non-rollback clock state, an unpaired board or an explicitly opened physical replacement window may accept a claim without operational UTC. The locally opened monotonic window authorizes button mode; the unused factory claim additionally authorizes legacy initial label mode. The exact baseline claim envelope must have a positive lifetime of at most default_expiry_ms and sentAtMs at least 2024-01-01 UTC. Its timestamp is echoed only as claim-result metadata; it never advances the operational clock or grants BLE/UWB. A subsequent fresh exact-wire controller-proof-authenticated application Hello must durably establish the trusted time anchor. Normal claims with an existing operational clock retain the ordinary freshness check.",
+        "retry_policy": "The token-bearing result is returned once on the same verified TLS connection and is never placed in the replay cache. Loss before durable Edge storage requires a new explicit physical re-pairing window.",
+        "logging": "claimCode and pairingToken are secrets and must never be logged, included in diagnostics, or emitted as SmartThings events. The one-time Edge preference is erased after a successful claim."
+      },
+      "owner_recovery_policy": {
+        "physical_window_ms": 120000,
+        "maximum_failed_attempts": 5,
+        "proof_domain_ascii": "RangeLink-v2/owner-recovery-proof-v1",
+        "proof_domain_terminator": "single_nul",
+        "proof_algorithm": "ECDSA P-256 SHA-256 raw low-S",
+        "proof_preimage": ["domain_ascii_nul", "boardId_16", "windowGeneration_u64be", "messageId_uuid16", "challengeNonce_16", "priorBoardEpoch_u64be", "nextBoardEpoch_u64be", "priorControllerEpoch_u64be", "nextControllerEpoch_u64be", "candidateCredentialId_16", "candidateKeyId_u32be", "candidateGeneration_u64be", "candidateProofKey_32"],
+        "transport": "The verified board TLS endpoint accepts challenge/authorize only while the release-measured physical recovery window is open. These sequence-0 records never enter the application replay plane and authorize no ordinary command.",
+        "challenge": "The board durably opens a fresh window before returning its random challenge, window generation, current epochs and exact next credential generation. A reboot closes the window and destroys the nonce.",
+        "authorization": "The offline owner key public SPKI must hash to the immutable factory binding. The board durably records every failed proof before another attempt and permanently locks at five failures. Authorized is committed before a success response and forces a clean reboot.",
+        "success_effect": "Controller and board epochs advance exactly once, old controller/prepared/retiring authorities are revoked, replay/result caches reset, and every phone registration is revoked and privacy-scrubbed. Cross-store recovery is idempotent after every power cut."
+      },
+      "tls_identity_rotation_policy": {
+        "phases": ["ActiveOld", "StagedNew", "ProbeNew", "NewAuthenticated", "GraceOld", "Finalized"],
+        "manifest_domain_ascii": "RangeLink-v2/tls-identity-rotation-manifest-v1",
+        "manifest_domain_terminator": "single_nul",
+        "manifest_algorithm": "ECDSA P-256 SHA-256 raw low-S",
+        "manifest_preimage": ["domain_ascii_nul", "boardId_16", "rotationId_uuid16", "fromGeneration_u64be", "candidateGeneration_u64be", "candidateCertificateSha256_32", "candidateSpkiSha256_32", "candidatePrivateKeySha256_32", "candidateNotBeforeEpochMs_u64be", "candidateNotAfterEpochMs_u64be", "activationNotBeforeEpochMs_u64be", "activationNotAfterEpochMs_u64be"],
+        "key_wrap_domain_ascii": "RangeLink-v2/tls-identity-key-wrap-v1",
+        "key_wrap_algorithm": "P-256 ECDH HKDF-SHA256 AES-256-GCM",
+        "key_wrap_aad": "rotationHash_32",
+        "maximum_probe_window_ms": 300000,
+        "old_identity_grace_ms": 604800000,
+        "staging": "A controller-authenticated request may stage only generation active+1. The board verifies the vendor manifest, exact board URI SAN, serverAuth EKU, product chain, validity, certificate/private-key match, inactive-slot full readback, and trusted activation time before exposing a probe endpoint.",
+        "pin_policy": "Ordinary traffic uses the active-old pin through ProbeNew. Edge may use the staged-new pin only on an explicit isolated probe and must complete the normal controller challenge hello over that TLS leaf. After NewAuthenticated, ordinary traffic moves to new; old is recovery-only during the bounded grace and is removed last.",
+        "power_loss": "Every phase and credential-slot promotion is A/B journaled. Before NewAuthenticated a failed or expired probe returns to old without changing ordinary authority. At or after NewAuthenticated the board never restores old as ordinary authority."
+      },
+      "post_hello_snapshot_policy": {
+        "requirement": "Every successful application-plane hello.result with sequence greater than zero is immediately followed on the same authenticated TLS connection by a snapshot as the next board-to-Edge application sequence. C2/C3 sequence-0 control results never carry a snapshot and require connection close. No heartbeat, incremental event, or command result may intervene before an application snapshot.",
+        "binding": "The application snapshot uses the same boardId, pairingCredentialId, keyId, epoch, and sessionNonce as hello.result, correlationId equals hello.result.messageId, has sequence hello.result.sequence + 1, and has boardRevision greater than or equal to hello.result.boardRevision. This arithmetic never mixes a sequence-0 control result with an application floor.",
+        "refresh": "An Edge refresh reconnects, completes hello.request/result, and waits for this mandatory snapshot. Until it validates and applies the snapshot, cached device state is stale and commands fail closed.",
+        "failure": "A missing, expired, malformed, stale, or non-adjacent snapshot closes the TLS connection without applying incremental state."
+      },
+      "receipt_reconciliation": {
+        "maximum_intents": 8,
+        "receipt_eligible_intent_phases": ["ATTEMPT_UNCERTAIN"],
+        "dispositions": ["applied", "notApplied", "conflict"],
+        "wal_stages": ["WITNESSED_NOT_APPLIED", "APPLYING", "APPLIED"],
+        "wal_transition": "For each operationId/hash, durably write WITNESSED_NOT_APPLIED before any application mutation, then durably write APPLYING before mutation, then durably write APPLIED with the committed result. Stages never move backward.",
+        "not_applied_semantics": "notApplied is emitted only from a durable WITNESSED_NOT_APPLIED record proving that no mutation started. A missing cache/WAL entry, APPLYING entry, parse failure, restart uncertainty, or timeout must never be reported as notApplied.",
+        "epoch_ownership": "The durable receipt WAL epoch is the nonzero authenticated board epoch. It is advertised in the PREPARED_TARGET range-probe hello.result, persisted with the selected minor by Edge, and exactly echoed by every 2.1 hello.request/result/snapshot. Resetting the receipt WAL requires advancing the board epoch; an acknowledgement from any other epoch is rejected and cannot delete an entry.",
+        "snapshot_binding": "intentReceipts has exactly the same length and order as the exact hello.request correlated by hello.result and exactly echoes every operationType, operationId, and operationHash. Board, credential, key, epoch, session nonce, and correlation bindings must all match. receiptEpoch equals the request/result receiptEpoch, authenticated envelope/board epoch, and durable board WAL epoch. receiptGeneration is monotonic within that epoch and is not below acknowledgedReceiptGeneration.",
+        "applying_recovery": "After restart, APPLYING may advance to APPLIED only after authoritative state proves the exact operationId/hash effect. If that proof is unavailable it remains conflict and retained; it is never changed to notApplied, deleted by acknowledgement, or blindly re-applied.",
+        "retention": "Keep at most eight WAL entries. An acknowledgement is the pair (receiptEpoch, acknowledgedReceiptGeneration), affects only the identical durable WAL epoch, and may delete only WITNESSED_NOT_APPLIED or APPLIED entries previously reported at or below that generation. Edge advances it only after durably applying the complete bound snapshot and receipts. APPLYING is never acknowledgeable. Capacity exhaustion fails closed before mutation."
+      },
+      "operation_hashes": {
+        "algorithm": "SHA-256",
+        "concatenation": "exact byte concatenation without separators, length prefixes, or NUL terminators",
+        "uuid_encoding": "RFC 4122 network-order 16-byte representation",
+        "decision": {
+          "domain_ascii": "RangeLink-v2/lan-registration-decision-payload",
+          "action_codes": {"approve": 0, "reject": 1, "revoke": 2, "delete": 3},
+          "preimage": ["domain_ascii", "recordId_uuid16", "decisionId_uuid16", "registrationId_16", "deviceId_16", "action_u8", "expectedStatusGeneration_u64be", "policyRevision_u64be"]
+        },
+        "threshold": {
+          "domain_ascii": "RangeLink-v2/lan-threshold-set-payload",
+          "preimage": ["domain_ascii", "recordId_uuid16", "requestId_uuid16", "registrationId_16", "deviceId_16", "thresholdMm_u32be", "expectedStatusGeneration_u64be", "policyRevision_u64be"]
+        },
+        "upgrade_transition": {
+          "domain_ascii": "RangeLink-v2/lan-upgrade-transition",
+          "preimage": ["domain_ascii", "transitionId_uuid16", "pairingCredentialId_16", "boardId_16", "controllerEpoch_u64be", "controllerGeneration_u64be", "boardEpoch_u64be", "keyId_u32be", "credentialGeneration_u32be", "baselineMinor_u8", "targetMinor_u8"],
+          "fixture_ref": "lan_transition_hash_vectors"
+        },
+        "fixture_ref": "lan_operation_hash_vectors"
+      },
+      "alias_emission_policy": "Before persistence and every authenticated LAN emission, the board MUST NFC-normalize and validate alias using v2.limits.alias, emit the canonical NFC value, and set aliasValidated=true. Edge MUST reject or ignore alias values without this authenticated marker and MUST NOT apply a narrower character policy.",
+      "integer_encoding": "u64 revision, epoch, sequence, and timestamps are unsigned decimal strings",
+      "envelope": {
+        "encoding": "utf8_json",
+        "unknown_fields": "Reject every field not declared for the active negotiated minor. A declared non-critical additive field may be ignored only after that minor is selected; unknown critical extensions always fail closed.",
+        "required_fields": [
+          "protocol",
+          "type",
+          "messageId",
+          "correlationId",
+          "boardId",
+          "pairingCredentialId",
+          "keyId",
+          "epoch",
+          "sequence",
+          "sessionNonce",
+          "sentAtMs",
+          "expiresAtMs",
+          "payload"
+        ],
+        "fields": {
+          "protocol": {"type": "object", "required_members": {"major": 2}, "allowed_minor_values": [0, 1]},
+          "type": {"type": "string", "enum_ref": "v2.lan.message_types"},
+          "messageId": {"type": "uuid_lowercase"},
+          "correlationId": {"type": "nullable_uuid_lowercase"},
+          "boardId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "keyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "epoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "sequence": {"type": "uint_decimal_string", "max_digits": 20},
+          "sessionNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "sentAtMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "expiresAtMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "payload": {"type": "object"}
+        }
+      },
+      "message_types": [
+        "pairing.claim.request",
+        "pairing.claim.result",
+        "hello.request",
+        "hello.result",
+        "snapshot",
+        "registration.pending",
+        "registration.decision",
+        "registration.result",
+        "threshold.set",
+        "threshold.result",
+        "ranging.sample",
+        "ranging.batch",
+        "presence.changed",
+        "heartbeat",
+        "ack",
+        "error",
+        "controller.rotate.prepare",
+        "controller.rotate.prepare.result",
+        "controller.rotate.prove",
+        "controller.rotate.prove.result",
+        "controller.rotate.commit",
+        "controller.rotate.commit.result",
+        "owner.recovery.challenge",
+        "owner.recovery.challenge.result",
+        "owner.recovery.authorize",
+        "owner.recovery.authorize.result",
+        "tls.rotate.stage",
+        "tls.rotate.stage.result",
+        "tls.rotate.probe",
+        "tls.rotate.probe.result",
+        "tls.rotate.activate",
+        "tls.rotate.activate.result",
+        "tls.rotate.finalize",
+        "tls.rotate.finalize.result",
+        "pairing.button.request"
+      ],
+      "payload_required_fields": {
+        "pairing.button.request": [
+          "pairingCredentialId",
+          "challengeNonce",
+          "supportedProtocol"
+        ],
+        "pairing.claim.request": ["pairingCredentialId", "claimCode", "challengeNonce", "supportedProtocol"],
+        "pairing.claim.result": ["pairingCredentialId", "pairingToken", "keyId", "boardEpoch", "credentialGeneration", "challengeNonce", "claimedAtMs"],
+        "hello.request": ["pairingCredentialId", "controllerProof", "challengeNonce", "supportedProtocol"],
+        "hello.result": ["pairingCredentialId", "challengeNonce", "pairingAuthenticated", "boardEpoch", "boardRevision", "credentialGeneration", "supportedProtocol"],
+        "snapshot": ["boardRevision", "policyRevision", "registrations", "revocationTombstones"],
+        "registration.pending": ["recordId", "requestId", "registrationId", "deviceId", "fingerprint", "alias", "aliasValidated", "capabilities", "statusGeneration", "boardRevision"],
+        "registration.decision": ["recordId", "decisionId", "registrationId", "deviceId", "action", "expectedStatusGeneration", "policyRevision"],
+        "registration.result": ["recordId", "decisionId", "registrationId", "deviceId", "state", "statusGeneration", "credentialGeneration", "boardRevision", "policyRevision"],
+        "threshold.set": ["recordId", "requestId", "registrationId", "deviceId", "thresholdMm", "expectedStatusGeneration", "policyRevision"],
+        "threshold.result": ["recordId", "requestId", "registrationId", "deviceId", "thresholdMm", "statusGeneration", "boardRevision", "policyRevision"],
+        "ranging.batch": ["samples"],
+        "ranging.sample": ["recordId", "registrationId", "deviceId", "credentialGeneration", "statusGeneration", "boardRevision", "policyRevision", "sampleSequence", "distanceMm", "quality", "qualityValid", "securityMode", "authenticated", "measuredAtMs"],
+        "presence.changed": ["recordId", "eventId", "registrationId", "deviceId", "credentialGeneration", "statusGeneration", "boardRevision", "policyRevision", "state", "distanceMm", "quality", "qualityValid", "securityMode", "authenticated", "measuredAtMs"],
+        "heartbeat": ["boardRevision", "uptimeMs"],
+        "ack": ["ackedMessageId"],
+        "error": ["failedMessageId", "errorCode", "retryable", "safeDetail"],
+        "controller.rotate.prepare": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "candidateCredentialId", "candidateKeyId", "candidateGeneration", "rotationHash"],
+        "controller.rotate.prepare.result": ["rotationId", "rotationHash", "activeCredentialId", "activeKeyId", "activeGeneration", "rotationState", "rebootRequired"],
+        "controller.rotate.prove": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "rotationHash"],
+        "controller.rotate.prove.result": ["rotationId", "rotationHash", "activeCredentialId", "activeKeyId", "activeGeneration", "rotationState", "rebootRequired"],
+        "controller.rotate.commit": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "rotationHash"],
+        "controller.rotate.commit.result": ["rotationId", "rotationHash", "activeCredentialId", "activeKeyId", "activeGeneration", "rotationState", "rebootRequired"],
+        "owner.recovery.challenge": ["challengeRequestNonce"],
+        "owner.recovery.challenge.result": ["challengeRequestNonce", "windowGeneration", "challengeNonce", "priorBoardEpoch", "nextBoardEpoch", "priorControllerEpoch", "nextControllerEpoch", "minimumCandidateKeyId", "candidateGeneration"],
+        "owner.recovery.authorize": ["windowGeneration", "challengeNonce", "priorBoardEpoch", "nextBoardEpoch", "priorControllerEpoch", "nextControllerEpoch", "candidateCredentialId", "candidateKeyId", "candidateGeneration", "candidateProofKey", "recoveryPublicKey", "ownerSignature"],
+        "owner.recovery.authorize.result": ["requestDigest", "activeCredentialId", "activeKeyId", "activeGeneration", "boardEpoch", "controllerEpoch", "recoveryState", "rebootRequired"],
+        "tls.rotate.stage": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "fromGeneration", "candidateGeneration", "candidateCertificateSha256", "candidateSpkiSha256", "candidatePrivateKeySha256", "candidateNotBeforeEpochMs", "candidateNotAfterEpochMs", "activationNotBeforeEpochMs", "activationNotAfterEpochMs", "rotationHash", "vendorSignature", "certificateDer", "senderEphemeralPublicKey", "wrapNonce", "encryptedPrivateKey", "authenticationTag"],
+        "tls.rotate.stage.result": ["rotationId", "rotationHash", "activeGeneration", "candidateGeneration", "candidateCertificateSha256", "candidateSpkiSha256", "rotationState", "rebootRequired"],
+        "tls.rotate.probe": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "rotationHash", "probeDeadlineEpochMs"],
+        "tls.rotate.probe.result": ["rotationId", "rotationHash", "activeGeneration", "candidateGeneration", "candidateCertificateSha256", "candidateSpkiSha256", "rotationState", "rebootRequired"],
+        "tls.rotate.activate": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "rotationHash", "graceDeadlineEpochMs"],
+        "tls.rotate.activate.result": ["rotationId", "rotationHash", "activeGeneration", "candidateGeneration", "candidateCertificateSha256", "candidateSpkiSha256", "rotationState", "rebootRequired"],
+        "tls.rotate.finalize": ["proofCredentialId", "controllerProof", "challengeNonce", "rotationId", "rotationHash"],
+        "tls.rotate.finalize.result": ["rotationId", "rotationHash", "activeGeneration", "candidateGeneration", "candidateCertificateSha256", "candidateSpkiSha256", "rotationState", "rebootRequired"]
+      },
+      "payload_object_schemas": {
+        "rangingSample": {
+          "recordId": {
+            "type": "uuid_lowercase"
+          },
+          "registrationId": {
+            "type": "base64url_no_padding",
+            "decoded_size_bytes": 16
+          },
+          "deviceId": {
+            "type": "base64url_no_padding",
+            "decoded_size_bytes": 16
+          },
+          "credentialGeneration": {
+            "type": "uint_decimal_string",
+            "max_digits": 10
+          },
+          "statusGeneration": {
+            "type": "uint_decimal_string",
+            "max_digits": 20
+          },
+          "boardRevision": {
+            "type": "uint_decimal_string",
+            "max_digits": 20
+          },
+          "policyRevision": {
+            "type": "uint_decimal_string",
+            "max_digits": 20
+          },
+          "sampleSequence": {
+            "type": "uint_decimal_string",
+            "max_digits": 20
+          },
+          "distanceMm": {
+            "type": "integer",
+            "minimum": -1000,
+            "maximum": 99000
+          },
+          "quality": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "qualityValid": {
+            "type": "boolean",
+            "const": true
+          },
+          "securityMode": {
+            "type": "string",
+            "const": "productionProvisionedSts"
+          },
+          "authenticated": {
+            "type": "boolean",
+            "const": true
+          },
+          "measuredAtMs": {
+            "type": "uint_decimal_string",
+            "max_digits": 20
+          }
+        },
+        "registrationRecord": {
+          "recordId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "fingerprint": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "alias": {"type": "alias"},
+          "aliasValidated": {"type": "boolean", "const": true},
+          "state": {"type": "enum_text", "values": ["pending", "approved", "rejected", "expired", "revoked"]},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "thresholdMm": {"type": "integer", "minimum": 100, "maximum": 30000},
+          "updatedAtMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "revocationTombstone": {
+          "recordId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "state": {"type": "enum_text", "values": ["revoked", "deleted"]},
+          "tombstoneGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "revokedAtMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "reasonCode": {"type": "string", "max_utf8_bytes": 64}
+        },
+        "reconcileIntent": {
+          "operationType": {"type": "enum_text", "values": ["registration.decision", "threshold.set"]},
+          "operationId": {"type": "uuid_lowercase"},
+          "operationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32}
+        },
+        "intentReceipt": {
+          "operationType": {"type": "enum_text", "values": ["registration.decision", "threshold.set"]},
+          "operationId": {"type": "uuid_lowercase"},
+          "operationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "disposition": {"type": "enum_text", "values": ["applied", "notApplied", "conflict"]}
+        }
+      },
+      "payload_identity_semantics": {
+        "envelope.messageId": "Transport delivery identity for every LAN envelope. It is the sole identity of a snapshot payload and changes for a newly sequenced delivery.",
+        "snapshot": "A snapshot has no payload-level recordId or synthetic snapshotId. Its envelope messageId identifies the delivery; boardRevision and policyRevision identify the authoritative board-state version; every nested registration/tombstone carries its own stable record identity.",
+        "recordId": "Stable board-assigned UUID for one SmartThings registration record. The board assigns it when accepting a registration, including direct approved enrollment or legacy pending enrollment; registrationRecord, registration.decision/result, threshold.set/result, ranging.sample, presence.changed, and revocationTombstone reuse the same value for that target registration. It MUST NOT be generated per message or fabricated for a snapshot.",
+        "registrationId": "Opaque 16-byte registration authorization identity shared with BLE state. It is independent of the SmartThings recordId and remains bound to deviceId.",
+        "registration.pending.requestId": "Stable application identifier of the originating registration submission, retained across notification retries and used to correlate the pending candidate.",
+        "registration.decision.decisionId": "Stable application operation ID for approve, reject, revoke, or delete; registration.result echoes it.",
+        "threshold.set.requestId": "Stable application operation ID for a threshold change; threshold.result echoes it.",
+        "presence.changed.eventId": "Stable identity of one presence transition, independent of envelope delivery/retry identity.",
+        "ack.ackedMessageId": "Envelope messageId acknowledged by this response; it exactly equals the non-null envelope correlationId. There is no generic resultGeneration because no single generation domain applies to every acknowledged message.",
+        "error.failedMessageId": "Envelope messageId rejected by this error response; it exactly equals the non-null envelope correlationId."
+      },
+      "payload_schemas": {
+        "pairing.button.request": {
+          "pairingCredentialId": {
+            "type": "base64url_no_padding",
+            "decoded_size_bytes": 16
+          },
+          "challengeNonce": {
+            "type": "base64url_no_padding",
+            "decoded_size_bytes": 16
+          },
+          "supportedProtocol": {
+            "type": "protocol_version_2_0"
+          }
+        },
+        "pairing.claim.request": {
+          "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "claimCode": {"type": "base64url_no_padding", "decoded_size_bytes": 16, "secret": true},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "supportedProtocol": {"type": "protocol_version_2_0"}
+        },
+        "pairing.claim.result": {
+          "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "pairingToken": {"type": "base64url_no_padding", "decoded_size_bytes": 32, "secret": true},
+          "keyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "boardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "claimedAtMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "hello.request": {
+          "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32, "secret": true, "exact_wire_capture": true},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "supportedProtocol": {"type": "lan_supported_protocol"}
+        },
+        "hello.result": {
+          "pairingCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "pairingAuthenticated": {"type": "boolean", "const": true},
+          "boardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "supportedProtocol": {"type": "lan_supported_protocol"}
+        },
+        "snapshot": {
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "registrations": {"type": "array_object_ref", "schema_ref": "registrationRecord", "max_items_ref": "max_registrations_per_snapshot"},
+          "revocationTombstones": {"type": "array_object_ref", "schema_ref": "revocationTombstone", "max_items_ref": "max_registrations_per_snapshot"}
+        },
+        "registration.pending": {
+          "recordId": {"type": "uuid_lowercase"},
+          "requestId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "fingerprint": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "alias": {"type": "alias"},
+          "aliasValidated": {"type": "boolean", "const": true},
+          "capabilities": {"type": "object", "max_serialized_bytes": 4096},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "registration.decision": {
+          "recordId": {"type": "uuid_lowercase"},
+          "decisionId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "action": {"type": "enum_text", "values": ["approve", "reject", "revoke", "delete"]},
+          "expectedStatusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "registration.result": {
+          "recordId": {"type": "uuid_lowercase"},
+          "decisionId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "state": {"type": "enum_text", "values": ["pending", "approved", "rejected", "expired", "revoked", "deleted"]},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "threshold.set": {
+          "recordId": {"type": "uuid_lowercase"},
+          "requestId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "thresholdMm": {"type": "integer", "minimum": 100, "maximum": 30000},
+          "expectedStatusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "threshold.result": {
+          "recordId": {"type": "uuid_lowercase"},
+          "requestId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "thresholdMm": {"type": "integer", "minimum": 100, "maximum": 30000},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "ranging.batch": {
+          "samples": {"type": "array_object_ref", "schema_ref": "rangingSample", "max_items_ref": "max_registrations_per_snapshot", "min_items": 1}
+        },
+        "ranging.sample": {
+          "recordId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "sampleSequence": {"type": "uint_decimal_string", "max_digits": 20},
+          "distanceMm": {"type": "integer", "minimum": -1000, "maximum": 99000},
+          "quality": {"type": "integer", "minimum": 0, "maximum": 100},
+          "qualityValid": {"type": "boolean", "const": true},
+          "securityMode": {"type": "string", "const": "productionProvisionedSts"},
+          "authenticated": {"type": "boolean", "const": true},
+          "measuredAtMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "presence.changed": {
+          "recordId": {"type": "uuid_lowercase"},
+          "eventId": {"type": "uuid_lowercase"},
+          "registrationId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "deviceId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "statusGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "policyRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "state": {"type": "enum_text", "values": ["present", "notPresent"]},
+          "distanceMm": {"type": "integer", "minimum": -1000, "maximum": 99000},
+          "quality": {"type": "integer", "minimum": 0, "maximum": 100},
+          "qualityValid": {"type": "boolean", "const": true},
+          "securityMode": {"type": "string", "const": "productionProvisionedSts"},
+          "authenticated": {"type": "boolean", "const": true},
+          "measuredAtMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "heartbeat": {
+          "boardRevision": {"type": "uint_decimal_string", "max_digits": 20},
+          "uptimeMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "ack": {
+          "ackedMessageId": {"type": "uuid_lowercase"}
+        },
+        "error": {
+          "failedMessageId": {"type": "uuid_lowercase"},
+          "errorCode": {"type": "string", "max_utf8_bytes": 64},
+          "retryable": {"type": "boolean"},
+          "safeDetail": {"type": "string", "max_utf8_bytes_ref": "max_error_detail_utf8_bytes"}
+        },
+        "controller.rotate.prepare": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "candidateCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "candidateKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 10},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32}
+        },
+        "controller.rotate.prove": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32}
+        },
+        "controller.rotate.commit": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32}
+        },
+        "controller.rotate.prepare.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "activeKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "rotationState": {"type": "enum_text", "values": ["PREPARED", "NEW_PROVEN", "COMMIT_REBOOT_REQUIRED", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "controller.rotate.prove.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "activeKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "rotationState": {"type": "enum_text", "values": ["PREPARED", "NEW_PROVEN", "COMMIT_REBOOT_REQUIRED", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "controller.rotate.commit.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "activeKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "rotationState": {"type": "enum_text", "values": ["PREPARED", "NEW_PROVEN", "COMMIT_REBOOT_REQUIRED", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "owner.recovery.challenge": {
+          "challengeRequestNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16}
+        },
+        "owner.recovery.challenge.result": {
+          "challengeRequestNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "windowGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "priorBoardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "nextBoardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "priorControllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "nextControllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "minimumCandidateKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "owner.recovery.authorize": {
+          "windowGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "priorBoardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "nextBoardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "priorControllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "nextControllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "candidateKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateProofKey": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "recoveryPublicKey": {"type": "base64url_no_padding", "decoded_size_bytes": 65},
+          "ownerSignature": {"type": "base64url_no_padding", "decoded_size_bytes": 64}
+        },
+        "owner.recovery.authorize.result": {
+          "requestDigest": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "activeKeyId": {"type": "uint_decimal_string", "max_digits": 10},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "boardEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "controllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "recoveryState": {"type": "string", "const": "AUTHORIZED_REBOOT_REQUIRED"},
+          "rebootRequired": {"type": "boolean", "const": true}
+        },
+        "tls.rotate.stage": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "fromGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCertificateSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateSpkiSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidatePrivateKeySha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateNotBeforeEpochMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateNotAfterEpochMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "activationNotBeforeEpochMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "activationNotAfterEpochMs": {"type": "uint_decimal_string", "max_digits": 20},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "vendorSignature": {"type": "base64url_no_padding", "decoded_size_bytes": 64},
+          "certificateDer": {"type": "base64url_no_padding", "maximum_decoded_size_bytes": 1024},
+          "senderEphemeralPublicKey": {"type": "base64url_no_padding", "decoded_size_bytes": 65},
+          "wrapNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 12},
+          "encryptedPrivateKey": {"type": "base64url_no_padding", "maximum_decoded_size_bytes": 512},
+          "authenticationTag": {"type": "base64url_no_padding", "decoded_size_bytes": 16}
+        },
+        "tls.rotate.probe": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "probeDeadlineEpochMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "tls.rotate.activate": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "graceDeadlineEpochMs": {"type": "uint_decimal_string", "max_digits": 20}
+        },
+        "tls.rotate.finalize": {
+          "proofCredentialId": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "controllerProof": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "challengeNonce": {"type": "base64url_no_padding", "decoded_size_bytes": 16},
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32}
+        },
+        "tls.rotate.stage.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCertificateSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateSpkiSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "rotationState": {"type": "enum_text", "values": ["STAGED_NEW", "PROBE_NEW", "NEW_AUTHENTICATED", "GRACE_OLD", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "tls.rotate.probe.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCertificateSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateSpkiSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "rotationState": {"type": "enum_text", "values": ["STAGED_NEW", "PROBE_NEW", "NEW_AUTHENTICATED", "GRACE_OLD", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "tls.rotate.activate.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCertificateSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateSpkiSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "rotationState": {"type": "enum_text", "values": ["STAGED_NEW", "PROBE_NEW", "NEW_AUTHENTICATED", "GRACE_OLD", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        },
+        "tls.rotate.finalize.result": {
+          "rotationId": {"type": "uuid_lowercase"},
+          "rotationHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "activeGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "candidateCertificateSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "candidateSpkiSha256": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "rotationState": {"type": "enum_text", "values": ["STAGED_NEW", "PROBE_NEW", "NEW_AUTHENTICATED", "GRACE_OLD", "FINALIZED"]},
+          "rebootRequired": {"type": "boolean"}
+        }
+      },
+      "bootstrap_payload_extensions": {
+        "pairing.claim.result": {
+          "lanResume": {"type": "pairing_lan_resume", "description": "Present only for a physical claim into an already-active LAN 2.1 board; binds the receipt epoch and the inherited receipt floor."}
+        },
+        "hello.request": {
+          "transitionId": {"type": "uuid_lowercase"},
+          "transitionHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "controllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "controllerGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10}
+        },
+        "hello.result": {
+          "selectedProtocol": {"type": "lan_selected_protocol", "required_when": "hello.request uses lan_supported_protocol range form"},
+          "receiptEpoch": {"type": "uint_decimal_string", "max_digits": 20, "required_when": "hello.request uses lan_supported_protocol range form"},
+          "transitionId": {"type": "uuid_lowercase"},
+          "transitionHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "controllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "controllerGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "transitionState": {"type": "enum_text", "values": ["PREPARED_TARGET", "ACTIVE_TARGET"]}
+        }
+      },
+      "target_control_payload_extensions": {
+        "hello.request": {
+          "transitionId": {"type": "uuid_lowercase"},
+          "transitionHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "controllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "controllerGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "credentialGeneration": {"type": "uint_decimal_string", "max_digits": 10}
+        },
+        "hello.result": {
+          "transitionId": {"type": "uuid_lowercase"},
+          "transitionHash": {"type": "base64url_no_padding", "decoded_size_bytes": 32},
+          "controllerEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+          "controllerGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+          "transitionState": {"type": "enum_text", "values": ["ACTIVE_TARGET"]}
+        }
+      },
+      "minor_payload_extensions": {
+        "1": {
+          "hello.request": {
+            "receiptEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+            "acknowledgedReceiptGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+            "reconcileIntents": {"type": "array_object_ref", "schema_ref": "reconcileIntent", "max_items_ref": "max_reconcile_intents"}
+          },
+          "hello.result": {
+            "selectedProtocol": {"type": "lan_selected_protocol", "const": {"major": 2, "minor": 1}},
+            "receiptEpoch": {"type": "uint_decimal_string", "max_digits": 20}
+          },
+          "snapshot": {
+            "receiptEpoch": {"type": "uint_decimal_string", "max_digits": 20},
+            "receiptGeneration": {"type": "uint_decimal_string", "max_digits": 20},
+            "intentReceipts": {"type": "array_object_ref", "schema_ref": "intentReceipt", "max_items_ref": "max_reconcile_intents"}
+          }
+        }
+      },
+      "limits": {
+        "max_message_bytes": 65536,
+        "max_registrations_per_snapshot": 8,
+        "max_registration_subjects_per_snapshot": 8,
+        "max_reconcile_intents": 8,
+        "max_receipt_wal_entries": 8,
+        "max_active_upgrade_transitions_per_credential": 1,
+        "max_samples_per_batch": 64,
+        "max_error_detail_utf8_bytes": 192,
+        "default_expiry_ms": 30000,
+        "maximum_clock_skew_ms": 120000,
+        "maintenance_maximum_authenticated_forward_gap": 32,
+        "exact_duplicate_result_cache_entries": 64,
+        "sequence_decimal_digits": 20,
+        "json_max_depth": 8,
+        "json_max_string_bytes": 4096,
+        "json_max_nodes_by_minor": {"0": 256, "1": 320},
+        "production_inbound_request_bytes": 4096,
+        "production_outbound_minimum_frame_bytes": 8192,
+        "maximum_canonical_hello_request_bytes_by_minor": {"0": 857, "1": 2006},
+        "maximum_canonical_control_hello_result_bytes_by_minor": {"0": 1044, "1": 1042},
+        "maximum_canonical_self_authenticated_maintenance_request_bytes": {"migration.resume": 1051, "migration.open": 1049, "migration.cutover": 1063},
+        "maximum_self_authenticated_maintenance_request_json_nodes": {"migration.resume": 26, "migration.open": 26, "migration.cutover": 26},
+        "maximum_canonical_snapshot_bytes_by_minor": {"0": 4732, "1": 6304},
+        "maximum_snapshot_json_nodes_by_minor": {"0": 132, "1": 175},
+        "frame_budget_fixture_ref": "lan_frame_budget_vectors"
+      },
+      "replay_policy": "pairing.claim.request/result are pre-auth records with epoch=sequence=0. C2/C3 are exact-wire controller-proof-authenticated sequence-0 control transactions governed only by their stable transitionId/hash journal. Neither class enters the application replay cache or changes an application floor. After claim, application hello begins at the persisted exact next sequence for each direction in the pairing credential and board epoch (1 for a new credential). An exact application retry reproduces the same canonical entire envelope and may select a cached result only while fresh. Reject unseen lower sequences, modified duplicates, expired exact retries, moved messageIds, command/event/control gaps, wrong epochs, and unauthenticated gaps. The only application forward-gap exceptions are the strictly bound hello request/result recovery rules in v2.lan.version_negotiation.application_hello_recovery.",
+      "application_idempotency": "registration.decision uses decisionId and threshold.set uses requestId as stable operation IDs across TLS reconnects. The operation hash is the exact typed-binary SHA-256 preimage in v2.lan.operation_hashes, never canonical JSON. The board persists operation ID, typed operation hash, WAL stage, and final result: the same ID/hash returns the result under a new envelope identity; the same ID with a different hash is conflict.",
+      "reconciliation_policy": "Authenticated board snapshot and persisted revocation tombstones are authoritative; revoke and delete win conflicts. LAN 2.1 receipts resolve persisted uncertain intents only under the receipt_reconciliation witness and binding rules."
+    }
+  },
+  "fira_configurations": {
+    "unicast_deferred_ds_twr_static_sts": {
+      "androidx_config_id": 1,
+      "sts_mode": "static",
+      "allowed_build_profile": "diagnostic"
+    },
+    "unicast_deferred_ds_twr_provisioned_sts": {
+      "androidx_config_id": 4,
+      "sts_mode": "provisioned",
+      "allowed_build_profile": "production"
+    }
+  },
+  "fira_profiles": {
+    "legacy_static_sts_deferred_ds_twr_6slot_v1": {
+      "configuration": "unicast_deferred_ds_twr_static_sts",
+      "android_role": "controller_initiator",
+      "board_role": "controlee_responder",
+      "slot_duration_rstu": 2400,
+      "slot_duration_us": 2000,
+      "schedule": [
+        {"slot": 0, "sender": "android", "message": "control"},
+        {"slot": 1, "sender": "android", "message": "rim"},
+        {"slot": 2, "sender": "board", "message": "rrm"},
+        {"slot": 3, "sender": "android", "message": "rfm"},
+        {"slot": 4, "sender": "android", "message": "mrm"},
+        {"slot": 5, "sender": "board", "message": "rrrm"}
+      ],
+      "presence_events_allowed": false
+    },
+    "production_provisioned_sts_deferred_ds_twr_6slot_v1": {
+      "configuration": "unicast_deferred_ds_twr_provisioned_sts",
+      "android_role": "controller_initiator",
+      "board_role": "controlee_responder",
+      "slot_duration_rstu": 2400,
+      "slot_duration_us": 2000,
+      "channel_and_preamble": "runtime_capability_negotiated",
+      "session_parameters": "fresh address, session_id, nonce, and P-STS key for every session",
+      "schedule": [
+        {"slot": 0, "sender": "android", "message": "control"},
+        {"slot": 1, "sender": "android", "message": "rim"},
+        {"slot": 2, "sender": "board", "message": "rrm"},
+        {"slot": 3, "sender": "android", "message": "rfm"},
+        {"slot": 4, "sender": "android", "message": "mrm"},
+        {"slot": 5, "sender": "board", "message": "rrrm"}
+      ],
+      "presence_events_allowed": true,
+      "authorization_required": "approved"
+    }
+  }
+}

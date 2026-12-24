@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangelink.invalid/contracts/ota-release-spec-v1.schema.json",
+  "title": "RangeLink canonical OTA release specification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "environment",
+    "productIdHex",
+    "imageRole",
+    "readerAbi",
+    "writerSchema",
+    "readableSchemaMask",
+    "journalAbi",
+    "authorityAbi",
+    "featureMask",
+    "softwareVersion",
+    "productTrustAnchor",
+    "sourceSecureVersion",
+    "secureVersion",
+    "targetPartition"
+  ],
+  "properties": {
+    "schema": { "const": 1 },
+    "environment": { "type": "string" },
+    "productIdHex": {
+      "const": "524c320045535033325752564457334b"
+    },
+    "imageRole": { "type": "integer" },
+    "readerAbi": { "type": "integer" },
+    "writerSchema": { "type": "integer" },
+    "readableSchemaMask": { "type": "integer" },
+    "journalAbi": { "type": "integer" },
+    "authorityAbi": { "type": "integer" },
+    "featureMask": { "type": "integer" },
+    "softwareVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18446744073709551615
+    },
+    "sourceSecureVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "secureVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "targetPartition": { "enum": ["ota_0", "ota_1"] },
+    "productTrustAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificateDerHex",
+        "certificateSha256",
+        "evidenceSha256",
+        "spkiSha256",
+        "trustedTimePolicy"
+      ],
+      "properties": {
+        "certificateDerHex": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 8192,
+          "pattern": "^(?:[0-9a-f]{2})+$"
+        },
+        "certificateSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidenceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "spkiSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "trustedTimePolicy": {
+          "const": "trusted-clock-required-fail-closed"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "environment": { "const": "rangelink_production" },
+            "imageRole": { "const": 1 },
+            "readerAbi": { "const": 5 },
+            "writerSchema": { "const": 4 },
+            "readableSchemaMask": { "const": 24 },
+            "journalAbi": { "const": 1 },
+            "authorityAbi": { "const": 1 },
+            "featureMask": { "const": 0 }
+          }
+        },
+        {
+          "properties": {
+            "environment": { "const": "rangelink_production_rescue" },
+            "imageRole": { "const": 2 },
+            "readerAbi": { "const": 5 },
+            "writerSchema": { "const": 4 },
+            "readableSchemaMask": { "const": 56 },
+            "journalAbi": { "const": 1 },
+            "authorityAbi": { "const": 1 },
+            "featureMask": { "const": 0 }
+          }
+        },
+        {
+          "properties": {
+            "environment": { "const": "rangelink_production_v5" },
+            "imageRole": { "const": 3 },
+            "readerAbi": { "const": 5 },
+            "writerSchema": { "const": 5 },
+            "readableSchemaMask": { "const": 48 },
+            "journalAbi": { "const": 1 },
+            "authorityAbi": { "const": 1 },
+            "featureMask": { "const": 0 }
+          }
+        }
+      ]
+    }
+  ],
+  "$comment": "The canonical parser additionally requires secureVersion to equal sourceSecureVersion, validates the complete X.509 trust anchor, rejects JSON numeric aliases such as 5.0, and requires canonical JSON bytes."
+}

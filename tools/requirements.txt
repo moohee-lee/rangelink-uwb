@@ -1,0 +1,6 @@
+cryptography==50.0.1
+esp-idf-nvs-partition-gen==0.3.0
+platformio==6.1.19
+
+# esptool used by the diagnostic PlatformIO builder imports Intel HEX support.
+intelhex==2.3.0

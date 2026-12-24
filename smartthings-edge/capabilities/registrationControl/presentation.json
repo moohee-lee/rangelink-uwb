@@ -1,0 +1,69 @@
+{
+  "dashboard": {
+    "states": [
+      {
+        "label": "{{authorizationStatus.value}}"
+      }
+    ],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "Authorization",
+      "displayType": "state",
+      "state": {
+        "label": "{{authorizationStatus.value}}"
+      }
+    },
+    {
+      "label": "Credential generation",
+      "displayType": "state",
+      "state": {
+        "label": "{{credentialGeneration.value}}"
+      }
+    },
+    {
+      "label": "Approve registration",
+      "displayType": "pushButton",
+      "pushButton": {
+        "command": "approve"
+      }
+    },
+    {
+      "label": "Reject registration",
+      "displayType": "pushButton",
+      "pushButton": {
+        "command": "reject"
+      }
+    },
+    {
+      "label": "Revoke registration",
+      "displayType": "pushButton",
+      "pushButton": {
+        "command": "revoke"
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "label": "Authorization",
+        "displayType": "list",
+        "list": {
+          "alternatives": [
+            {"key": "pending", "value": "Pending"},
+            {"key": "approved", "value": "Approved"},
+            {"key": "rejected", "value": "Rejected"},
+            {"key": "revoked", "value": "Revoked"}
+          ],
+          "value": "authorizationStatus.value",
+          "valueType": "string"
+        }
+      }
+    ],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.registrationControl",
+  "version": 1
+}

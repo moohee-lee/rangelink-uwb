@@ -1,0 +1,22 @@
+{
+  "dashboard": {
+    "states": [{"label": "{{pairingStatus.value}}"}],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "Board pairing",
+      "displayType": "state",
+      "state": {"label": "{{pairingStatus.value}}"}
+    },
+    {
+      "label": "Safe detail",
+      "displayType": "state",
+      "state": {"label": "{{safeDetail.value}}"}
+    }
+  ],
+  "automation": {"conditions": [], "actions": []},
+  "id": "__NAMESPACE__.pairingStatus",
+  "version": 1
+}

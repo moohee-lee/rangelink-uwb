@@ -1,0 +1,2 @@
+mdns:
+  - service: _uwb-access._tcp

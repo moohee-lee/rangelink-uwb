@@ -1,0 +1,110 @@
+{
+  "schema": "rangelink-lan-frame-budget-v1",
+  "canonical_encoding": "UTF-8 JSON with sorted object keys and separators ',' and ':'",
+  "node_counting": "one node for every object, array, and scalar value; object member names are not nodes",
+  "maximum_value_recipe": {
+    "alias": "32 copies of U+07FF (64 UTF-8 bytes)",
+    "uuid": "canonical lowercase RFC 4122 text",
+    "id16": "canonical unpadded base64url of 16 bytes",
+    "hash32": "canonical unpadded base64url of 32 bytes",
+    "controller_proof32": "canonical 43-character unpadded base64url of 32 bytes",
+    "signed_manifest192": "canonical 256-character unpadded base64url of 192 bytes",
+    "uint32_decimal": "4294967295",
+    "uint64_decimal": "18446744073709551615",
+    "longest_registration_state": "approved",
+    "longest_intent_operation": "registration.decision",
+    "longest_receipt_disposition": "notApplied"
+  },
+  "vectors": [
+    {
+      "name": "lan_2_0_c2_upgrade_control_request",
+      "minor": 0,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 857,
+      "json_nodes": 28
+    },
+    {
+      "name": "lan_2_0_c2_prepared_control_result",
+      "minor": 0,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 1044,
+      "json_nodes": 35
+    },
+    {
+      "name": "lan_2_0_self_authenticated_migration_open_request",
+      "minor": 0,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 1049,
+      "json_nodes": 26
+    },
+    {
+      "name": "lan_2_0_self_authenticated_migration_resume_request",
+      "minor": 0,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 1051,
+      "json_nodes": 26
+    },
+    {
+      "name": "lan_2_0_self_authenticated_migration_cutover_request",
+      "minor": 0,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 1063,
+      "json_nodes": 26
+    },
+    {
+      "name": "lan_2_0_snapshot_eight_live_records",
+      "minor": 0,
+      "live_registration_count": 8,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 4732,
+      "json_nodes": 132
+    },
+    {
+      "name": "lan_2_1_c3_commit_control_empty_reconciliation",
+      "minor": 1,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 953,
+      "json_nodes": 31
+    },
+    {
+      "name": "lan_2_1_c3_active_control_result",
+      "minor": 1,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 0,
+      "canonical_json_bytes": 1042,
+      "json_nodes": 35
+    },
+    {
+      "name": "lan_2_1_c4_application_hello_eight_reconcile_intents",
+      "minor": 1,
+      "live_registration_count": 0,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 8,
+      "canonical_json_bytes": 2006,
+      "json_nodes": 58
+    },
+    {
+      "name": "lan_2_1_snapshot_eight_live_records_and_receipts",
+      "minor": 1,
+      "live_registration_count": 8,
+      "tombstone_count": 0,
+      "reconcile_intent_count": 8,
+      "canonical_json_bytes": 6304,
+      "json_nodes": 175
+    }
+  ]
+}

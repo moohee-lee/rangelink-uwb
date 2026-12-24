@@ -1,0 +1,24 @@
+{
+  "tag": "en",
+  "label": "Registration Control",
+  "attributes": {
+    "authorizationStatus": {
+      "label": "Authorization",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "unregistered": {"label": "Unregistered"},
+          "pending": {"label": "Pending"},
+          "approved": {"label": "Approved"},
+          "rejected": {"label": "Rejected"},
+          "expired": {"label": "Expired"},
+          "revoked": {"label": "Revoked"}
+        }
+      }
+    },
+    "credentialGeneration": {
+      "label": "Credential generation",
+      "displayTemplate": "Generation {{value}}"
+    }
+  }
+}

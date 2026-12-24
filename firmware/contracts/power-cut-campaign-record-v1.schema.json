@@ -1,0 +1,150 @@
+{
+  "$comment": "records.jsonl contains one canonical object per line. recordDigestSha256 is SHA-256 of the same object without recordDigestSha256, serialized canonically with one trailing LF.",
+  "$id": "https://rangelink.local/contracts/power-cut-campaign-record-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapterConfigSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "adapterId": {
+      "pattern": "^[a-z][a-z0-9.-]{2,63}$",
+      "type": "string"
+    },
+    "adapterVersion": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$",
+      "type": "string"
+    },
+    "bootCount": {
+      "maximum": 10000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "boundaryId": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "campaignId": {
+      "pattern": "^[0-9a-f]{32}$",
+      "type": "string"
+    },
+    "credentialRetained": {
+      "type": "boolean"
+    },
+    "domain": {
+      "enum": [
+        "ota",
+        "storage"
+      ]
+    },
+    "durationMs": {
+      "maximum": 86400000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "evidenceByteLength": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "evidenceDigestSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "invocationId": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "manifestDigestSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedCredentialContinuitySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedCredentialGeneration": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "observedImageSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observedSecureVersion": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "previousRecordDigestSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "recordDigestSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "recoveryState": {
+      "enum": [
+        "clear",
+        "sticky"
+      ]
+    },
+    "repetition": {
+      "maximum": 100000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "retiredOldAccepted": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "rangelink.power-cut-campaign.record.v1"
+    },
+    "sequence": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "terminalState": {
+      "enum": [
+        "complete-new",
+        "complete-old"
+      ]
+    }
+  },
+  "required": [
+    "adapterConfigSha256",
+    "adapterId",
+    "adapterVersion",
+    "bootCount",
+    "boundaryId",
+    "campaignId",
+    "credentialRetained",
+    "domain",
+    "durationMs",
+    "evidenceByteLength",
+    "evidenceDigestSha256",
+    "invocationId",
+    "manifestDigestSha256",
+    "observedCredentialContinuitySha256",
+    "observedCredentialGeneration",
+    "observedImageSha256",
+    "observedSecureVersion",
+    "passed",
+    "previousRecordDigestSha256",
+    "recordDigestSha256",
+    "recoveryState",
+    "repetition",
+    "retiredOldAccepted",
+    "schema",
+    "sequence",
+    "terminalState"
+  ],
+  "title": "RangeLink Phase-2 power-cut campaign record v1",
+  "type": "object"
+}

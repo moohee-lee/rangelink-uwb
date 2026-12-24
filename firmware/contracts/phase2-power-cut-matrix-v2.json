@@ -1,0 +1,1909 @@
+{
+  "schema": "rangelink.phase2-power-cut-matrix.v2",
+  "matrixVersion": 2,
+  "minimumRepetitionsPerTuple": 100,
+  "tupleCount": 101,
+  "boundedCaseCount": 10100,
+  "tuples": [
+    {
+      "tupleId": "writer.role1.legacy-root.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "compatibility-storage",
+      "storeId": "legacy-root",
+      "operationId": "commit-generation",
+      "transitionId": "legacy-root.commit-generation",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-root.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "compatibility-storage",
+      "storeId": "legacy-root",
+      "operationId": "commit-generation",
+      "transitionId": "legacy-root.commit-generation",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-root.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "compatibility-storage",
+      "storeId": "legacy-root",
+      "operationId": "commit-generation",
+      "transitionId": "legacy-root.commit-generation",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-root.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "compatibility-storage",
+      "storeId": "legacy-root",
+      "operationId": "commit-generation",
+      "transitionId": "legacy-root.commit-generation",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-root.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "compatibility-storage",
+      "storeId": "legacy-root",
+      "operationId": "commit-generation",
+      "transitionId": "legacy-root.commit-generation",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.ota-journal.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.ota-journal.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.ota-journal.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.ota-journal.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.ota-journal.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.v5-capsule.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "v5-capsule",
+      "operationId": "commit-shadow",
+      "transitionId": "v5-capsule.commit-shadow",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.v5-capsule.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "v5-capsule",
+      "operationId": "commit-shadow",
+      "transitionId": "v5-capsule.commit-shadow",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.v5-capsule.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "v5-capsule",
+      "operationId": "commit-shadow",
+      "transitionId": "v5-capsule.commit-shadow",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.v5-capsule.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "v5-capsule",
+      "operationId": "commit-shadow",
+      "transitionId": "v5-capsule.commit-shadow",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.v5-capsule.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "v5-capsule",
+      "operationId": "commit-shadow",
+      "transitionId": "v5-capsule.commit-shadow",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority-commit.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority-commit.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority-commit.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority-commit.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-authority-commit.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-lifecycle.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-lifecycle",
+      "operationId": "forbid-legacy",
+      "transitionId": "migration-lifecycle.forbid-legacy",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-lifecycle.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-lifecycle",
+      "operationId": "forbid-legacy",
+      "transitionId": "migration-lifecycle.forbid-legacy",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-lifecycle.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-lifecycle",
+      "operationId": "forbid-legacy",
+      "transitionId": "migration-lifecycle.forbid-legacy",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-lifecycle.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-lifecycle",
+      "operationId": "forbid-legacy",
+      "transitionId": "migration-lifecycle.forbid-legacy",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-lifecycle.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-lifecycle",
+      "operationId": "forbid-legacy",
+      "transitionId": "migration-lifecycle.forbid-legacy",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-ota-bridge.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "legacy-ota-bridge",
+      "operationId": "stage-legacy-ota",
+      "transitionId": "legacy-ota-bridge.stage-legacy-ota",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-ota-bridge.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "legacy-ota-bridge",
+      "operationId": "stage-legacy-ota",
+      "transitionId": "legacy-ota-bridge.stage-legacy-ota",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-ota-bridge.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "legacy-ota-bridge",
+      "operationId": "stage-legacy-ota",
+      "transitionId": "legacy-ota-bridge.stage-legacy-ota",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-ota-bridge.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "legacy-ota-bridge",
+      "operationId": "stage-legacy-ota",
+      "transitionId": "legacy-ota-bridge.stage-legacy-ota",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.legacy-ota-bridge.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "legacy-ota-bridge",
+      "operationId": "stage-legacy-ota",
+      "transitionId": "legacy-ota-bridge.stage-legacy-ota",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-operational-intent.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-operational-intent",
+      "operationId": "stage-operational",
+      "transitionId": "migration-operational-intent.stage-operational",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-operational-intent.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-operational-intent",
+      "operationId": "stage-operational",
+      "transitionId": "migration-operational-intent.stage-operational",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-operational-intent.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-operational-intent",
+      "operationId": "stage-operational",
+      "transitionId": "migration-operational-intent.stage-operational",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-operational-intent.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-operational-intent",
+      "operationId": "stage-operational",
+      "transitionId": "migration-operational-intent.stage-operational",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.migration-operational-intent.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-operational-intent",
+      "operationId": "stage-operational",
+      "transitionId": "migration-operational-intent.stage-operational",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.role1-compatibility-checkpoint.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "role1-compatibility-checkpoint",
+      "operationId": "save-or-consume",
+      "transitionId": "role1-compatibility-checkpoint.save-or-consume",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.role1-compatibility-checkpoint.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "role1-compatibility-checkpoint",
+      "operationId": "save-or-consume",
+      "transitionId": "role1-compatibility-checkpoint.save-or-consume",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.role1-compatibility-checkpoint.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "role1-compatibility-checkpoint",
+      "operationId": "save-or-consume",
+      "transitionId": "role1-compatibility-checkpoint.save-or-consume",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.role1-compatibility-checkpoint.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "role1-compatibility-checkpoint",
+      "operationId": "save-or-consume",
+      "transitionId": "role1-compatibility-checkpoint.save-or-consume",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role1.role1-compatibility-checkpoint.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "role1-compatibility-checkpoint",
+      "operationId": "save-or-consume",
+      "transitionId": "role1-compatibility-checkpoint.save-or-consume",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.ota-journal.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.ota-journal.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.ota-journal.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.ota-journal.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.ota-journal.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-journal",
+      "operationId": "commit-phase",
+      "transitionId": "ota-journal.commit-phase",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority",
+      "operationId": "commit-root",
+      "transitionId": "migration-authority.commit-root",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority-commit.before-set-blob",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "before-set-blob",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority-commit.after-set-before-nvs-commit",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-set-before-nvs-commit",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority-commit.after-nvs-commit-before-full-readback",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-nvs-commit-before-full-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority-commit.after-full-readback-before-owner-promotion",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "after-full-readback-before-owner-promotion",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "writer.role2.migration-authority-commit.commit-succeeded-api-failed",
+      "domain": "persistent-writer",
+      "executorRole": 2,
+      "transactionKind": "v5-migration",
+      "storeId": "migration-authority-commit",
+      "operationId": "commit-transaction-journal",
+      "transitionId": "migration-authority-commit.commit-transaction-journal",
+      "cutpointId": "commit-succeeded-api-failed",
+      "faultMode": "ambiguous-commit-result",
+      "powerInterrupted": false,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.shadow.after-capsule-before-authority-shadow-written",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "shadow.after-capsule-before-authority-shadow-written",
+      "transitionId": "shadow.after-capsule-before-authority-shadow-written",
+      "cutpointId": "after-capsule-before-authority-shadow-written",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.shadow.after-authority-shadow-written-before-capsule-validation",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "shadow.after-authority-shadow-written-before-capsule-validation",
+      "transitionId": "shadow.after-authority-shadow-written-before-capsule-validation",
+      "cutpointId": "after-authority-shadow-written-before-capsule-validation",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.shadow.after-capsule-validation-before-authority-shadow-validated",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "shadow.after-capsule-validation-before-authority-shadow-validated",
+      "transitionId": "shadow.after-capsule-validation-before-authority-shadow-validated",
+      "cutpointId": "after-capsule-validation-before-authority-shadow-validated",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.rescue.after-partition-readback-before-checkpoint-save",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "rescue.after-partition-readback-before-checkpoint-save",
+      "transitionId": "rescue.after-partition-readback-before-checkpoint-save",
+      "cutpointId": "after-partition-readback-before-checkpoint-save",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.rescue.after-checkpoint-before-journal-image-verified",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "rescue.after-checkpoint-before-journal-image-verified",
+      "transitionId": "rescue.after-checkpoint-before-journal-image-verified",
+      "cutpointId": "after-checkpoint-before-journal-image-verified",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.rescue.after-terminal-before-authority-rescue-verified",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "rescue.after-terminal-before-authority-rescue-verified",
+      "transitionId": "rescue.after-terminal-before-authority-rescue-verified",
+      "cutpointId": "after-terminal-before-authority-rescue-verified",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.rescue.after-authority-before-checkpoint-consume",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "rescue.after-authority-before-checkpoint-consume",
+      "transitionId": "rescue.after-authority-before-checkpoint-consume",
+      "cutpointId": "after-authority-before-checkpoint-consume",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.cutover.after-intent-replication-before-first-authority-arm",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "cutover.after-intent-replication-before-first-authority-arm",
+      "transitionId": "cutover.after-intent-replication-before-first-authority-arm",
+      "cutpointId": "after-intent-replication-before-first-authority-arm",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.cutover.after-first-arm-before-authority-peer-replication",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "cutover.after-first-arm-before-authority-peer-replication",
+      "transitionId": "cutover.after-first-arm-before-authority-peer-replication",
+      "cutpointId": "after-first-arm-before-authority-peer-replication",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.cutover.after-peer-replication-before-lifecycle-forbid",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "cutover.after-peer-replication-before-lifecycle-forbid",
+      "transitionId": "cutover.after-peer-replication-before-lifecycle-forbid",
+      "cutpointId": "after-peer-replication-before-lifecycle-forbid",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "workflow.cutover.after-lifecycle-first-peer-before-second-peer",
+      "domain": "workflow",
+      "executorRole": 1,
+      "transactionKind": "migration-workflow",
+      "storeId": "cross-store",
+      "operationId": "cutover.after-lifecycle-first-peer-before-second-peer",
+      "transitionId": "cutover.after-lifecycle-first-peer-before-second-peer",
+      "cutpointId": "after-lifecycle-first-peer-before-second-peer",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.before-target-erase",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "before-target-erase",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-erase-before-first-chunk",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-erase-before-first-chunk",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-first-chunk",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-first-chunk",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-midpoint-chunk",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-midpoint-chunk",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-final-chunk-before-full-verify",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-final-chunk-before-full-verify",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-full-verify-before-image-verified-journal",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-full-verify-before-image-verified-journal",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-image-verified-journal-before-boot-select",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-image-verified-journal-before-boot-select",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-boot-select-before-boot-selected-journal",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-boot-select-before-boot-selected-journal",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-boot-selected-before-reboot",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-boot-selected-before-reboot",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.first-role2-boot-before-running-pending",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "first-role2-boot-before-running-pending",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-running-pending-before-local-health",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-running-pending-before-local-health",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-health-before-mark-valid",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-health-before-mark-valid",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-mark-valid-before-terminal-journal",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-mark-valid-before-terminal-journal",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-terminal-before-source-return-select",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-terminal-before-source-return-select",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.after-source-return-select-before-reboot",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "after-source-return-select-before-reboot",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.first-role1-return-before-rescue-parked",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "first-role1-return-before-rescue-parked",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.rollback-before-journal-reset",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "rollback-before-journal-reset",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-role2.rollback-after-journal-reset",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-role2-role1",
+      "transitionId": "role1-role2-role1",
+      "cutpointId": "rollback-after-journal-reset",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old",
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-handle-reserved-before-intent",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-handle-reserved-before-intent",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-intent-before-invalidate",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-intent-before-invalidate",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-invalidated-before-first-write",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-invalidated-before-first-write",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-offset0-write-progress",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-offset0-write-progress",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-full-write-before-readback",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-full-write-before-readback",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role1-rescue-validation.role1-rv-readback-before-image-verified",
+      "domain": "ota-role-transition",
+      "executorRole": 1,
+      "transactionKind": "rescue-validation",
+      "storeId": "ota-partition-journal",
+      "operationId": "role1-rescue-validation-target-write",
+      "transitionId": "role1-rescue-validation-target-write",
+      "cutpointId": "role1-rv-readback-before-image-verified",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.before-handle-resume-no-durable-intent",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.before-handle-resume-no-durable-intent",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.after-handle-resume-before-target-write-intent",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.after-handle-resume-before-target-write-intent",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-old"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-old"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.after-target-write-intent-before-inactive-otadata-invalidate",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.after-target-write-intent-before-inactive-otadata-invalidate",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.after-inactive-otadata-invalidate-before-target-erase",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.after-inactive-otadata-invalidate-before-target-erase",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.after-each-target-write-before-next-write",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.after-each-target-write-before-next-write",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    },
+    {
+      "tupleId": "ota.role2-rescue-operational.operational-return.after-full-target-readback-before-image-verified",
+      "domain": "ota-role-transition",
+      "executorRole": 2,
+      "transactionKind": "phase2-ota",
+      "storeId": "ota-partition-journal",
+      "operationId": "role2-rescue-to-operational",
+      "transitionId": "role2-rescue-to-operational",
+      "cutpointId": "operational-return.after-full-target-readback-before-image-verified",
+      "faultMode": "power-loss",
+      "powerInterrupted": true,
+      "allowedTerminalStates": [
+        "complete-new"
+      ],
+      "requiredObservedTerminalStates": [
+        "complete-new"
+      ]
+    }
+  ]
+}

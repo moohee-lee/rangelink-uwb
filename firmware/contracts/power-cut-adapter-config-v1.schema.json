@@ -1,0 +1,71 @@
+{
+  "$comment": "The coordinator requires argv[0] to be an absolute executable regular file and invokes it directly with shell=false and a minimal environment.",
+  "$id": "https://rangelink.local/contracts/power-cut-adapter-config-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapterId": {
+      "pattern": "^[a-z][a-z0-9.-]{2,63}$",
+      "type": "string"
+    },
+    "adapterVersion": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$",
+      "type": "string"
+    },
+    "argv": {
+      "items": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "fileReceipts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "argumentIndex": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "byteLength": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "argumentIndex",
+          "byteLength",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "rangelink.power-cut-adapter.config.v1"
+    },
+    "timeoutSeconds": {
+      "maximum": 3600,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "adapterId",
+    "adapterVersion",
+    "argv",
+    "fileReceipts",
+    "schema",
+    "timeoutSeconds"
+  ],
+  "title": "RangeLink power-cut adapter config v1",
+  "type": "object"
+}

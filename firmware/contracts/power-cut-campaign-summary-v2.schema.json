@@ -1,0 +1,169 @@
+{
+  "$comment": "The runtime derives this summary from the complete 10,100-record chain and requires both terminal outcomes for every tuple that declares both in requiredObservedTerminalStates. A Role-pair receipt v1 is preproduction-only, so productionQualification is permanently false.",
+  "$id": "https://rangelink.local/contracts/power-cut-campaign-summary-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink Phase-2 power-cut campaign summary v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "rangelink.power-cut-campaign.summary.v2"
+    },
+    "manifestDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "campaignId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "devicePseudonym": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "adapterConfigSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "adapterId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{2,63}$"
+    },
+    "adapterVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$"
+    },
+    "releasePairReceiptSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "qualificationMatrixSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "totalTuples": {
+      "const": 101
+    },
+    "minimumRepetitionsPerTuple": {
+      "const": 100
+    },
+    "expectedRecordCount": {
+      "const": 10100
+    },
+    "recordCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10100
+    },
+    "passedCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10100
+    },
+    "failedCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10100
+    },
+    "firstRecordDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "finalRecordDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 101,
+      "maxItems": 101,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tupleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "tupleSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "repetitions": {
+            "const": 100
+          },
+          "completeOldCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "completeNewCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "passedCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "requiredObservedTerminalStates": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "complete-old",
+                "complete-new"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "coveragePassed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tupleId",
+          "tupleSha256",
+          "repetitions",
+          "completeOldCount",
+          "completeNewCount",
+          "passedCount",
+          "requiredObservedTerminalStates",
+          "coveragePassed"
+        ]
+      }
+    },
+    "productionQualification": {
+      "const": false
+    },
+    "passed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "manifestDigestSha256",
+    "campaignId",
+    "devicePseudonym",
+    "adapterConfigSha256",
+    "adapterId",
+    "adapterVersion",
+    "releasePairReceiptSha256",
+    "qualificationMatrixSha256",
+    "totalTuples",
+    "minimumRepetitionsPerTuple",
+    "expectedRecordCount",
+    "recordCount",
+    "passedCount",
+    "failedCount",
+    "firstRecordDigestSha256",
+    "finalRecordDigestSha256",
+    "coverage",
+    "productionQualification",
+    "passed"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "rangelink-smartthings-edge-build-tools",
+  "private": true,
+  "scripts": {
+    "minify-driver": "node scripts/minify_driver.js"
+  },
+  "devDependencies": {
+    "luaparse": "0.2.1"
+  }
+}

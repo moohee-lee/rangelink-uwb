@@ -1,0 +1,222 @@
+{
+  "$comment": "Schema v1 is deliberately preproduction-only and non-promotable. The verifier additionally requires installedImageSha256 to equal logicalFirmwareSha256 for each role, distinct Role-1/Role-2 images, equal secureVersion values, exact pair compatibility, and a byte-exact canonical receipt digest. A production-final signed receipt requires a distinct future schema.",
+  "$id": "https://rangelink.local/contracts/production-role-pair-receipt-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RangeLink preproduction Role-1/Role-2 pair receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "rangelink.production-role-pair.receipt.v1"
+    },
+    "evidenceClass": {
+      "const": "preproduction"
+    },
+    "productionSignable": {
+      "const": false
+    },
+    "externallySecureBootSigned": {
+      "const": false
+    },
+    "productId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "readerAbi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "writerSchema": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "journalAbi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "authorityAbi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "featureMask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "sourceSecureVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "productTrustAnchorSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "commonArtifactsSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "sourceInputManifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceDateEpoch": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,11}$"
+    },
+    "toolchainManifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "role1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageRole": {
+          "const": 1
+        },
+        "releaseSpecSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "buildEvidenceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "logicalFirmwareSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "installedImageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "firmwareSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "softwareVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "secureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "readableSchemaMask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "targetPartition": {
+          "const": "ota_0"
+        }
+      },
+      "required": [
+        "imageRole",
+        "releaseSpecSha256",
+        "buildEvidenceSha256",
+        "logicalFirmwareSha256",
+        "installedImageSha256",
+        "firmwareSize",
+        "softwareVersion",
+        "secureVersion",
+        "readableSchemaMask",
+        "targetPartition"
+      ]
+    },
+    "role2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imageRole": {
+          "const": 2
+        },
+        "releaseSpecSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "buildEvidenceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "logicalFirmwareSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "installedImageSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "firmwareSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "softwareVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "secureVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "readableSchemaMask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "targetPartition": {
+          "const": "ota_1"
+        }
+      },
+      "required": [
+        "imageRole",
+        "releaseSpecSha256",
+        "buildEvidenceSha256",
+        "logicalFirmwareSha256",
+        "installedImageSha256",
+        "firmwareSize",
+        "softwareVersion",
+        "secureVersion",
+        "readableSchemaMask",
+        "targetPartition"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "evidenceClass",
+    "productionSignable",
+    "externallySecureBootSigned",
+    "productId",
+    "readerAbi",
+    "writerSchema",
+    "journalAbi",
+    "authorityAbi",
+    "featureMask",
+    "sourceSecureVersion",
+    "productTrustAnchorSha256",
+    "commonArtifactsSha256",
+    "sourceInputManifestSha256",
+    "sourceDateEpoch",
+    "toolchainManifestSha256",
+    "role1",
+    "role2"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Registration Control",
+  "attributes": {
+    "authorizationStatus": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "unregistered",
+              "pending",
+              "approved",
+              "rejected",
+              "expired",
+              "revoked"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": ["value"]
+      },
+      "enumCommands": []
+    },
+    "credentialGeneration": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "additionalProperties": false,
+        "required": ["value"]
+      }
+    }
+  },
+  "commands": {
+    "approve": {
+      "name": "approve",
+      "arguments": []
+    },
+    "reject": {
+      "name": "reject",
+      "arguments": []
+    },
+    "revoke": {
+      "name": "revoke",
+      "arguments": []
+    },
+    "deleteRegistration": {
+      "name": "deleteRegistration",
+      "arguments": []
+    }
+  }
+}

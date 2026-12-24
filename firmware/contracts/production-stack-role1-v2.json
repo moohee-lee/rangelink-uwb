@@ -1,0 +1,1684 @@
+{
+  "constructorSafetyFloorBytes": 4096,
+  "entryPatterns": [
+    "^void setup\\(\\)$",
+    "^void loop\\(\\)$"
+  ],
+  "externalLeafPatterns": [
+    "^_Z12dwt_setpanidt$",
+    "^_Z13dwt_configureP12dwt_config_t$",
+    "^_Z13dwt_softresetv$",
+    "^_Z14dwt_initialiseh$",
+    "^_Z15dwt_checkidlercv$",
+    "^_Z15dwt_forcetrxoffv$",
+    "^_Z16dwt_setinterruptmm17dwt_INT_options_e$",
+    "^_Z16dwt_setlnapamodeh$",
+    "^_Z17dwt_configuretxrfP14dwt_txconfig_t$",
+    "^_Z20dwt_configurestsmodeh$",
+    "^_Z21dwt_setrxantennadelayt$",
+    "^_Z21dwt_settxantennadelayt$",
+    "^_Z24dwt_configureframefiltertt$",
+    "^_Z8spiBeginhh$",
+    "^_Z9spiSelecth$",
+    "^_ZN11WiFiAPClass6softAPEPKcS1_iiib16wifi_auth_mode_t18wifi_cipher_type_t$",
+    "^_ZN12WiFiSTAClass6statusEv$",
+    "^_ZN13MDNSResponder10addServiceEPcS0_t$",
+    "^_ZN13MDNSResponder13addServiceTxtEPcS0_S0_S0_$",
+    "^_ZN13MDNSResponder3endEv$",
+    "^_ZN13MDNSResponder5beginERK6String$",
+    "^_ZN14HardwareSerial5beginEmmaabmh$",
+    "^_ZN16WiFiGenericClass10persistentEb$",
+    "^_ZN16WiFiGenericClass4modeE11wifi_mode_t$",
+    "^_ZN5Print6printfEPKcz$",
+    "^_ZN6StringC1EPKc$",
+    "^_ZN6StringD1Ev$",
+    "^__ashldi3$",
+    "^__bswapsi2$",
+    "^__cxa_atexit$",
+    "^__divdi3$",
+    "^__errno$",
+    "^__lshrdi3$",
+    "^__udivdi3$",
+    "^__umoddi3$",
+    "^attachInterruptArg$",
+    "^close$",
+    "^configTime$",
+    "^delay$",
+    "^detachInterrupt$",
+    "^digitalRead$",
+    "^digitalWrite$",
+    "^esp_aes_gcm_auth_decrypt$",
+    "^esp_aes_gcm_crypt_and_tag$",
+    "^esp_aes_gcm_free$",
+    "^esp_aes_gcm_init$",
+    "^esp_aes_gcm_setkey$",
+    "^esp_ble_gap_config_adv_data$",
+    "^esp_ble_gap_register_callback$",
+    "^esp_ble_gap_set_device_name$",
+    "^esp_ble_gap_start_advertising$",
+    "^esp_ble_gap_stop_advertising$",
+    "^esp_ble_gatt_set_local_mtu$",
+    "^esp_ble_gatts_app_register$",
+    "^esp_ble_gatts_app_unregister$",
+    "^esp_ble_gatts_close$",
+    "^esp_ble_gatts_register_callback$",
+    "^esp_ble_gatts_send_indicate$",
+    "^esp_ble_gatts_stop_service$",
+    "^esp_bluedroid_disable$",
+    "^esp_bluedroid_enable$",
+    "^esp_bluedroid_get_status$",
+    "^esp_bluedroid_init$",
+    "^esp_bt_controller_disable$",
+    "^esp_bt_controller_enable$",
+    "^esp_bt_controller_get_status$",
+    "^esp_bt_controller_init$",
+    "^esp_bt_controller_mem_release$",
+    "^esp_chip_info$",
+    "^esp_efuse_get_coding_scheme$",
+    "^esp_efuse_mac_get_default$",
+    "^esp_efuse_read_field_bit$",
+    "^esp_efuse_read_secure_version$",
+    "^esp_fill_random$",
+    "^esp_flash_encryption_cfg_verify_release_mode$",
+    "^esp_flash_encryption_enabled$",
+    "^esp_get_flash_encryption_mode$",
+    "^esp_image_verify$",
+    "^esp_mbedtls_get_ssl_context$",
+    "^esp_ota_abort$",
+    "^esp_ota_end$",
+    "^esp_ota_get_boot_partition$",
+    "^esp_ota_get_partition_description$",
+    "^esp_ota_get_running_partition$",
+    "^esp_ota_get_state_partition$",
+    "^esp_ota_invalidate_inactive_ota_data_slot$",
+    "^esp_ota_mark_app_invalid_rollback_and_reboot$",
+    "^esp_ota_mark_app_valid_cancel_rollback$",
+    "^esp_ota_resume$",
+    "^esp_ota_set_boot_partition$",
+    "^esp_ota_write$",
+    "^esp_partition_find_first$",
+    "^esp_partition_read$",
+    "^esp_random$",
+    "^esp_restart$",
+    "^esp_secure_boot_cfg_verify_release_mode$",
+    "^esp_task_wdt_reset$",
+    "^esp_task_wdt_status$",
+    "^esp_timer_get_time$",
+    "^esp_tls_conn_read$",
+    "^esp_tls_conn_write$",
+    "^esp_tls_init$",
+    "^esp_tls_server_session_continue_async$",
+    "^esp_tls_server_session_delete$",
+    "^esp_tls_server_session_init$",
+    "^esp_tls_set_conn_state$",
+    "^esp_wifi_connect$",
+    "^esp_wifi_deinit$",
+    "^esp_wifi_disconnect$",
+    "^esp_wifi_get_config$",
+    "^esp_wifi_get_mode$",
+    "^esp_wifi_init$",
+    "^esp_wifi_set_config$",
+    "^esp_wifi_set_mode$",
+    "^esp_wifi_set_storage$",
+    "^esp_wifi_start$",
+    "^esp_wifi_stop$",
+    "^fcntl$",
+    "^gettimeofday$",
+    "^heap_caps_aligned_alloc$",
+    "^heap_caps_free$",
+    "^heap_caps_malloc$",
+    "^lwip_accept$",
+    "^lwip_bind$",
+    "^lwip_listen$",
+    "^lwip_setsockopt$",
+    "^lwip_shutdown$",
+    "^lwip_socket$",
+    "^httpd_register_uri_handler$",
+    "^httpd_ssl_start$",
+    "^httpd_ssl_stop$",
+    "^mbedtls_asn1_get_bool$",
+    "^mbedtls_asn1_get_tag$",
+    "^mbedtls_ecdh_compute_shared$",
+    "^mbedtls_ecdsa_sign$",
+    "^mbedtls_ecdsa_verify$",
+    "^mbedtls_ecp_check_pubkey$",
+    "^mbedtls_ecp_gen_keypair$",
+    "^mbedtls_ecp_group_free$",
+    "^mbedtls_ecp_group_init$",
+    "^mbedtls_ecp_group_load$",
+    "^mbedtls_ecp_point_free$",
+    "^mbedtls_ecp_point_init$",
+    "^mbedtls_ecp_point_read_binary$",
+    "^mbedtls_ecp_point_write_binary$",
+    "^mbedtls_md_free$",
+    "^mbedtls_md_hmac_finish$",
+    "^mbedtls_md_hmac_starts$",
+    "^mbedtls_md_hmac_update$",
+    "^mbedtls_md_info_from_type$",
+    "^mbedtls_md_init$",
+    "^mbedtls_md_setup$",
+    "^mbedtls_mpi_cmp_int$",
+    "^mbedtls_mpi_cmp_mpi$",
+    "^mbedtls_mpi_copy$",
+    "^mbedtls_mpi_free$",
+    "^mbedtls_mpi_init$",
+    "^mbedtls_mpi_read_binary$",
+    "^mbedtls_mpi_shift_r$",
+    "^mbedtls_mpi_sub_mpi$",
+    "^mbedtls_mpi_write_binary$",
+    "^mbedtls_pk_check_pair$",
+    "^mbedtls_pk_free$",
+    "^mbedtls_pk_init$",
+    "^mbedtls_pk_parse_key$",
+    "^mbedtls_sha256_finish$",
+    "^mbedtls_sha256_free$",
+    "^mbedtls_sha256_init$",
+    "^mbedtls_sha256_starts$",
+    "^mbedtls_sha256_update$",
+    "^mbedtls_ssl_close_notify$",
+    "^mbedtls_ssl_read$",
+    "^mbedtls_x509_crt_check_key_usage$",
+    "^mbedtls_x509_crt_free$",
+    "^mbedtls_x509_crt_get_ca_istrue$",
+    "^mbedtls_x509_crt_init$",
+    "^mbedtls_x509_crt_parse_der$",
+    "^mbedtls_x509_crt_verify_with_profile$",
+    "^mbedtls_x509_free_subject_alt_name$",
+    "^mbedtls_x509_parse_subject_alt_name$",
+    "^memcmp$",
+    "^memcpy$",
+    "^memmove$",
+    "^memset$",
+    "^millis$",
+    "^network_prov_mgr_deinit$",
+    "^nvs_close$",
+    "^nvs_commit$",
+    "^nvs_erase_key$",
+    "^nvs_flash_deinit_partition$",
+    "^nvs_flash_read_security_cfg$",
+    "^nvs_flash_secure_init_partition$",
+    "^nvs_get_blob$",
+    "^nvs_open_from_partition$",
+    "^nvs_set_blob$",
+    "^pinMode$",
+    "^snprintf$",
+    "^strlen$",
+    "^vPortExitCritical$",
+    "^vPortYield$",
+    "^xPortEnterCriticalTimeout$",
+    "^xQueueCreateMutexStatic$",
+    "^xQueueGenericSend$",
+    "^xQueueSemaphoreTake$",
+    "^xTaskCreatePinnedToCore$",
+    "^xTaskGenericNotify$",
+    "^xTaskGetCurrentTaskHandle$",
+    "^_ZN11WiFiAPClass8softAPIPEv$",
+    "^_ZN12WiFiSTAClass7localIPEv$",
+    "^_ZN9IPAddressC1ERKS_$",
+    "^_ZN9IPAddressC1Ehhhh$",
+    "^xQueueGenericCreateStatic$",
+    "^_ZN11WiFiAPClass12softAPConfigE9IPAddressS0_S0_S0_S0_$",
+    "^_ZN16WiFiGenericClass8setSleepE14wifi_ps_type_t$",
+    "^__atomic_compare_exchange_1$",
+    "^__atomic_compare_exchange_4$",
+    "^esp_sha_try_lock_engine$",
+    "^eTaskGetState$",
+    "^esp_event_handler_instance_register$",
+    "^esp_event_handler_instance_unregister$",
+    "^esp_event_post$",
+    "^esp_netif_dhcps_get_clients_by_mac$",
+    "^esp_wifi_ap_get_sta_list$",
+    "^esp_wifi_clear_ap_list$",
+    "^esp_wifi_get_ps$",
+    "^esp_wifi_scan_start$",
+    "^esp_wifi_scan_stop$",
+    "^httpd_start$",
+    "^httpd_stop$",
+    "^esp_netif_get_handle_from_ifkey$",
+    "^esp_aes_crypt_ecb$",
+    "^esp_aes_setkey$",
+    "^mbedtls_ecp_write_key_ext$",
+    "^mbedtls_pk_can_do$",
+    "^select$",
+    "^mbedtls_ecp_keypair_get_group_id$",
+    "^mbedtls_pk_get_type$",
+    "^_ZN5Print7printlnEPKc$",
+    "^heap_caps_get_free_size$",
+    "^strnlen$",
+    "^lwip_recvfrom$",
+    "^lwip_sendto$",
+    "^xTaskCreateStaticPinnedToCore$",
+    "^_ZNK9IPAddressixEi$",
+    "^__atomic_exchange_1$",
+    "^__atomic_exchange_4$",
+    "^__atomic_fetch_sub_4$",
+    "^_ZN16WiFiGenericClass16useStaticBuffersEb$",
+    "^_esp_error_check_failed$",
+    "^esp_aes_free$",
+    "^esp_aes_init$",
+    "^esp_dport_access_read_buffer$",
+    "^esp_sha_lock_memory_block$",
+    "^esp_sha_unlock_engine$",
+    "^esp_sha_unlock_memory_block$",
+    "^mbedtls_sha256_clone$",
+    "^mbedtls_ssl_set_bio$",
+    "^sha_hal_wait_idle$",
+    "^vQueueDelete$",
+    "^vTaskDelay$",
+    "^vTaskDelete$",
+    "^esp_tls_get_ssl_context$",
+    "^esp_wifi_scan_get_ap_num$",
+    "^esp_wifi_scan_get_ap_record$"
+  ],
+  "externalRuntimeReserveBytes": 4096,
+  "indirectTargets": [
+    {
+      "callerPattern": "^lib/rangelink_production/src/wifi_credential_journal\\.cpp:_ZN9rangelink10production12_GLOBAL__N_117writeJournalExactERNS0_30WifiCredentialJournalBlobStoreEhRKNS0_27WifiCredentialJournalRecordEPhj$",
+      "targetPatterns": [
+        "^_ZThn64_N9rangelink10production20EspProtectedNvsStore29readWifiCredentialJournalSlotEhPhjRj$",
+        "^_ZThn64_N9rangelink10production20EspProtectedNvsStore30writeWifiCredentialJournalSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31writeWifiCredentialWithReadbackERNS0_23WifiCredentialBlobStoreEhRKNS0_14WifiCredentialEPhj$",
+      "targetPatterns": [
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore22readWifiCredentialSlotEhPhjRj$",
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore23writeWifiCredentialSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production18loadWifiCredentialERNS0_23WifiCredentialBlobStoreEhyRNS0_14WifiCredentialEPhj$",
+      "targetPatterns": [
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore22readWifiCredentialSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28recoverWifiCredentialJournalERNS0_30WifiCredentialJournalBlobStoreEPhj$",
+      "targetPatterns": [
+        "^_ZThn64_N9rangelink10production20EspProtectedNvsStore29readWifiCredentialJournalSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30reconcileWifiCredentialRuntimeERNS0_30WifiCredentialJournalBlobStoreERNS0_23WifiCredentialBlobStoreEPhjRNS0_27WifiCredentialJournalRecordERNS0_14WifiCredentialE$",
+      "targetPatterns": [
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore23eraseWifiCredentialSlotEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31activateWifiCredentialCandidateERNS0_30WifiCredentialJournalBlobStoreERNS0_23WifiCredentialBlobStoreERNS0_27WifiCredentialJournalRecordEPhj$",
+      "targetPatterns": [
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore23eraseWifiCredentialSlotEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30abandonWifiCredentialCandidateERNS0_30WifiCredentialJournalBlobStoreERNS0_23WifiCredentialBlobStoreERNS0_27WifiCredentialJournalRecordEPhj$",
+      "targetPatterns": [
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore23eraseWifiCredentialSlotEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production27finalizeWifiCredentialResetERNS0_30WifiCredentialJournalBlobStoreERNS0_23WifiCredentialBlobStoreERNS0_27WifiCredentialJournalRecordE$",
+      "targetPatterns": [
+        "^_ZThn64_N9rangelink10production20EspProtectedNvsStore30eraseWifiCredentialJournalSlotEh$",
+        "^_ZThn68_N9rangelink10production20EspProtectedNvsStore23eraseWifiCredentialSlotEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production24TrustedTimeAnchorJournal7recoverERNS0_26TrustedTimeAnchorBlobStoreEPhj$",
+      "targetPatterns": [
+        "^_ZThn76_N9rangelink10production20EspProtectedNvsStore25readTrustedTimeAnchorSlotEhPhjRj$",
+        "^_ZThn76_N9rangelink10production20EspProtectedNvsStore26writeTrustedTimeAnchorSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production24TrustedTimeAnchorJournal7persistERNS0_26TrustedTimeAnchorBlobStoreERKNS0_17TrustedTimeAnchorEPhj$",
+      "targetPatterns": [
+        "^_ZThn76_N9rangelink10production20EspProtectedNvsStore25readTrustedTimeAnchorSlotEhPhjRj$",
+        "^_ZThn76_N9rangelink10production20EspProtectedNvsStore26writeTrustedTimeAnchorSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^src/production_main\\.cpp:_ZN9rangelink10production31stopAndZeroizeAllRangingRecordsERNS0_30RangingAuthorizationTerminatorEj\\$part\\$0$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^(?:lib/rangelink_production/src/factory_identity\\.cpp:_ZN9rangelink10production35loadAndVerifyFactoryIdentityMirrorsERNS0_24FactoryIdentityBlobStoreEPKhPhjRNS0_24FactoryIdentityBindingV1E\\$part\\$0|_ZN9rangelink10production35loadAndVerifyFactoryIdentityMirrorsERNS0_24FactoryIdentityBlobStoreEPKhPhjRNS0_24FactoryIdentityBindingV1E)$",
+      "targetPatterns": [
+        "^_ZThn44_N9rangelink10production20EspProtectedNvsStore23readFactoryIdentitySlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production25recoverControllerRotationERNS0_27ControllerRotationBlobStoreEPhj$",
+      "targetPatterns": [
+        "^_ZThn48_N9rangelink10production20EspProtectedNvsStore26readControllerRotationSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/controller_rotation\\.cpp:_ZN9rangelink10production12_GLOBAL__N_114writeAndVerifyERNS0_27ControllerRotationBlobStoreEhPKhPh$",
+      "targetPatterns": [
+        "^_ZThn48_N9rangelink10production20EspProtectedNvsStore26readControllerRotationSlotEhPhjRj$",
+        "^_ZThn48_N9rangelink10production20EspProtectedNvsStore27writeControllerRotationSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38reconcileControllerRotationRuntimeIntoERNS0_27ControllerRotationBlobStoreERNS0_29ControllerAuthorityStateStoreEPhjRNS0_31ControllerRotationRuntimeResultE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production42EspPersistentControllerAuthorityStateStore23loadControllerAuthorityERNS0_28ControllerAuthorityStateViewE$",
+        "^_ZN9rangelink10production42EspPersistentControllerAuthorityStateStore25commitControllerAuthorityERKNS0_28ControllerAuthorityStateViewES4_$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production18OtaBootCoordinator4stepEyRKNS0_18OtaBootObservationERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreERNS0_16OtaJournalRecordERNS0_25OtaCoordinatorPlatformOpsE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production25EspOtaCoordinatorPlatform19selectBootPartitionERKNS0_20OtaPartitionIdentityE$",
+        "^_ZN9rangelink10production25EspOtaCoordinatorPlatform21markRunningImageValidEv$",
+        "^_ZN9rangelink10production25EspOtaCoordinatorPlatform26applyTargetPersistentStateERKNS0_21OtaJournalTransactionE$",
+        "^_ZN9rangelink10production25EspOtaCoordinatorPlatform29rollbackRunningImageAndRebootEv$",
+        "^_ZN9rangelink10production25EspOtaCoordinatorPlatform7restartEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production19BoardBleApplication10disconnectERKNS0_17BoardBleHandshakeE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production19BoardBleApplication25acknowledgeSessionStartedEjyy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production19BoardBleApplication6expireEy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production19BoardBleApplication7processERNS0_17BoardBleHandshakeERNS0_29BleApplicationConnectionStateEPKhjyPhjRj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production20AtomicV5CapsuleStore14loadReferencedERNS0_18V5CapsuleBlobStoreERKNS0_18V5CapsuleReferenceEPhjRNS0_15PersistentStateERNS0_17V5CapsuleMetadataE$",
+      "targetPatterns": [
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production20AtomicV5CapsuleStore19issueLoadedEvidenceERNS0_18V5CapsuleBlobStoreEPhjRNS0_23V5LoadedCapsuleEvidenceE$",
+      "targetPatterns": [
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production20AtomicV5CapsuleStore21consumeLoadedEvidenceERNS0_23V5LoadedCapsuleEvidenceERKNS0_17V5CapsuleMetadataEhPhj$",
+      "targetPatterns": [
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production20AtomicV5CapsuleStore26recoverOrCommitFirstShadowERNS0_18V5CapsuleBlobStoreERNS0_19V5ShadowWritePermitERNS0_14StateBlobStoreEhRNS0_15PersistentStateEPhjRNS0_17V5CapsuleMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$",
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$",
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore16writeCapsuleSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production20AtomicV5CapsuleStore36recoverOrCommitRescueVerifiedCatchUpERNS0_18V5CapsuleBlobStoreERNS0_29Role1ReplayFloorCatchUpPermitERNS0_14StateBlobStoreEhRNS0_15PersistentStateEPhjRNS0_17V5CapsuleMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$",
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$",
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore16writeCapsuleSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicOtaJournalStore16repairRedundancyERNS0_19OtaJournalBlobStoreERKNS0_16OtaJournalRecordE$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$",
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore16writeJournalSlotENS0_21OtaJournalStorageSlotEPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicOtaJournalStore25verifyActiveSlotUnchangedERNS0_19OtaJournalBlobStoreE$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicOtaJournalStore30verifyRecoverablePeerUnchangedERNS0_19OtaJournalBlobStoreENS0_21OtaJournalStorageSlotE$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicOtaJournalStore4loadERNS0_19OtaJournalBlobStoreERNS0_16OtaJournalRecordE$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicPersistentStore10commitImplERNS0_14StateBlobStoreERNS0_15PersistentStateE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$",
+        "^_ZN9rangelink10production20EspProtectedNvsStore9writeSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicPersistentStore11inspectSlotERNS0_14StateBlobStoreEhRyRjPhRbRNS0_15PersistentStateE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production21AtomicPersistentStore8loadImplERNS0_14StateBlobStoreERNS0_15PersistentStateE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production23AtomicLanReceiptJournal10initializeERNS0_26LanReceiptJournalBlobStoreEyy$",
+      "targetPatterns": [
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore18readLanReceiptSlotEhPhjRj$",
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore19writeLanReceiptSlotEhPKhj$",
+        "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter33authenticatedCutoverResultWrittenERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production23AtomicLanReceiptJournal4loadERNS0_26LanReceiptJournalBlobStoreE$",
+      "targetPatterns": [
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore18readLanReceiptSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production23AtomicLanReceiptJournal6commitERNS0_26LanReceiptJournalBlobStoreERKNS0_23LanReceiptJournalRecordE(?:\\$part\\$0)?$",
+      "targetPatterns": [
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore18readLanReceiptSlotEhPhjRj$",
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore19writeLanReceiptSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production25StrictRole1MigrationTlsIo28writeRole1MigrationWireBytesEPKhj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production22EspRole1MigrationTlsIo9writeOnceEPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production25StrictRole1MigrationTlsIo37continueRole1MigrationReciprocalCloseEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production22EspRole1MigrationTlsIo19readPeerCloseNotifyEv$",
+        "^_ZN9rangelink10production22EspRole1MigrationTlsIo21flushLocalCloseNotifyEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform33clearRolledBackLegacyPendingStateERKNS0_23LegacyOtaBridgeIdentityE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform35commitLegacyConfirmedProtectedStateERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26LegacyOtaBridgeCoordinator4stepEyRKNS0_16OtaJournalRecordERKNS0_18OtaBootObservationEPKNS0_31VerifiedLegacyOtaBridgeEvidenceERKNS0_38LegacyOtaBridgeDurableStageObservationERNS0_26LegacyOtaBridgePlatformOpsE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform19stageLegacyRollbackERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform27finalizeRolledBackBootstrapERKNS0_23LegacyOtaBridgeIdentityE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform27markLegacyRunningImageValidERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform27stageCompatibilityBootstrapERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform30finalizeCompatibilityBootstrapERKNS0_23LegacyOtaBridgeIdentityE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform33clearRolledBackLegacyPendingStateERKNS0_23LegacyOtaBridgeIdentityE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform35commitLegacyConfirmedProtectedStateERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$",
+        "^_ZN9rangelink10production26EspLegacyOtaBridgePlatform35rollbackLegacyRunningImageAndRebootERKNS0_31VerifiedLegacyOtaBridgeEvidenceE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28ProductionBleInternalStorage7acquireEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_122freeBleInternalStorageEPvS2_$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_123initializeRawBleStorageEPvS2_j$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_123scrubBleInternalStorageEPvS2_j$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_126allocateBleInternalStorageEPvj$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_131initializeGattConnectionStorageEPvS2_j$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28ProductionBleInternalStorage7releaseEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_120destroyRawBleStorageEPvS2_j$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_122freeBleInternalStorageEPvS2_$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_123scrubBleInternalStorageEPvS2_j$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_128destroyGattConnectionStorageEPvS2_j$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28Role1MigrationExactWritePump27pumpTerminalReciprocalCloseERNS0_34Role1MigrationTlsReciprocalCloseIoE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production25StrictRole1MigrationTlsIo37continueRole1MigrationReciprocalCloseEv$",
+        "^_ZThn8_N9rangelink10production22EspRole1MigrationTlsIo37continueRole1MigrationReciprocalCloseEv$",
+        "^lib/rangelink_production/src/role1_migration_transport_service\\.cpp:_ZN9rangelink10production12_GLOBAL__N_117DisconnectCloseIo37continueRole1MigrationReciprocalCloseEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28Role1MigrationExactWritePump9pumpWriteERNS0_29Role1MigrationTlsExactWriteIoE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production25StrictRole1MigrationTlsIo28writeRole1MigrationWireBytesEPKhj$",
+        "^_ZThn4_N9rangelink10production22EspRole1MigrationTlsIo28writeRole1MigrationWireBytesEPKhj$",
+        "^lib/rangelink_production/src/role1_migration_transport_service\\.cpp:_ZN9rangelink10production12_GLOBAL__N_117DisconnectWriteIo28writeRole1MigrationWireBytesEPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production28applyLanRegistrationDecisionERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreERNS0_19BoardBleApplicationERNS0_30RangingAuthorizationTerminatorERKNS0_30LanRegistrationDecisionRequestEPKhyRNS0_17LanControlOutcomeE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production39applyLanRegistrationDecisionWithReceiptERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreERNS0_19BoardBleApplicationERNS0_30RangingAuthorizationTerminatorERNS0_23AtomicLanReceiptJournalERNS0_26LanReceiptJournalBlobStoreERKNS0_30LanRegistrationDecisionRequestEPKhyRNS0_17LanControlOutcomeE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore15bootstrapLegacyERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalERKNS0_24MigrationAuthorityRecordERKNS0_26MigrationBootstrapIdentityERNS0_29MigrationBootstrapCoordinatorERNS0_45MigrationPristineCompatibilityBootstrapPermitERKNS0_23LegacyOtaBridgeIdentityEyyPhjRNS0_26MigrationAuthorityMetadataE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production26EspLegacyOtaBridgePlatform30completeCompatibilityBootstrapERKNS0_26MigrationBootstrapIdentityERKNS0_30MigrationLifecycleRootIdentityE$",
+        "^_ZThn4_N9rangelink10production26EspLegacyOtaBridgePlatform35stagePristineCompatibilityBootstrapERKNS0_26MigrationBootstrapIdentityE$",
+        "^_ZThn4_N9rangelink10production26EspLegacyOtaBridgePlatform38consumeCompletedCompatibilityBootstrapERKNS0_26MigrationBootstrapIdentityERKNS0_30MigrationLifecycleRootIdentityE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore17currentBootPolicyEPNS0_23V5LoadedCapsuleEvidenceEPNS0_24MigrationRuntimeEvidenceEPNS0_29MigrationLifecycleAttestationEPhj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore20commitWithWorkingSetERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalERKNS0_24MigrationAuthorityRecordEPNS0_23V5LoadedCapsuleEvidenceEPKhjPNS0_25MigrationEvidenceVerifierEPhjRNS0_26MigrationAuthorityMetadataEPv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZThn20_N9rangelink10production20EspProtectedNvsStore18writeAuthoritySlotEhPKhj$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore21verifyRuntimeEvidenceERNS0_25MigrationEvidenceVerifierERNS0_23V5LoadedCapsuleEvidenceEPhjRNS0_24MigrationRuntimeEvidenceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore22issueShadowWritePermitERNS0_29MigrationLifecycleAttestationEPNS0_23V5LoadedCapsuleEvidenceERKNS0_14V5ActivationIdEPhjRNS0_19V5ShadowWritePermitE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore23commitFirstCutoverArmedERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalERKNS0_24MigrationAuthorityRecordEPNS0_23V5LoadedCapsuleEvidenceEPKhjRNS0_24MigrationRuntimeEvidenceERNS0_37AtomicMigrationOperationalIntentStoreERNS0_35MigrationOperationalIntentBlobStoreERNS0_37MigrationOperationalIntentStagePermitEPhjRNS0_26MigrationAuthorityMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore24consumeShadowWritePermitERNS0_19V5ShadowWritePermitEPKNS0_18V5CapsuleReferenceEPhj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore25issueLifecycleAttestationERNS0_26MigrationLifecycleVerifierERNS0_29MigrationLifecycleAttestationE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore26issueLifecycleForbidPermitERNS0_24MigrationRuntimeEvidenceEPhjRNS0_30MigrationLifecycleForbidPermitE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore28issueRescueMaintenancePermitERNS0_24MigrationRuntimeEvidenceERNS0_29MigrationLifecycleAttestationERNS0_32MigrationRescueMaintenancePermitE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore33commitCutoverArmedPeerReplicationERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalERNS0_23V5LoadedCapsuleEvidenceEPKhjRNS0_24MigrationRuntimeEvidenceERNS0_37AtomicMigrationOperationalIntentStoreERNS0_35MigrationOperationalIntentBlobStoreEPhjRNS0_26MigrationAuthorityMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore37issueAcceptedParkedRescueContinuationERNS0_24MigrationRuntimeEvidenceERNS0_29MigrationLifecycleAttestationERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreERKNS0_16OtaJournalRecordEPhjRNS0_38AcceptedParkedRescueContinuationPermitERNS0_29OtaDurableAuthorityAcceptanceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production25MigrationEvidenceVerifier38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore44consumeRescueMaintenanceBootSelectionBindingERNS0_49MigrationRescueMaintenanceBootSelectionCapabilityE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore44consumeRescueMaintenancePermitWithWorkingSetERNS0_32MigrationRescueMaintenancePermitERKNS0_27MigrationOtaJournalIdentityERKNS0_34MigrationMaintenanceIntentIdentityEPhjPv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore46consumeAcceptedParkedRescueContinuationBindingERNS0_38AcceptedParkedRescueContinuationPermitERNS0_18OtaTerminalReceiptERy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production25MigrationEvidenceVerifier38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore46consumeRescueMaintenancePermitForBootSelectionERNS0_32MigrationRescueMaintenancePermitERKNS0_27MigrationOtaJournalIdentityERKNS0_34MigrationMaintenanceIntentIdentityERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreERKNS0_16OtaJournalRecordEPhjRNS0_49MigrationRescueMaintenanceBootSelectionCapabilityE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production25MigrationEvidenceVerifier38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore48verifyAcceptedParkedRescueOperationalPredecessorERNS0_24MigrationRuntimeEvidenceERNS0_29MigrationLifecycleAttestationERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreERKNS0_16OtaJournalRecordEPhjRNS0_14OtaReceiptLinkE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production25MigrationEvidenceVerifier38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource38attestAcceptedParkedRescueContinuationERKNS0_24MigrationAuthorityRecordERNS0_18OtaTerminalReceiptE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore4loadERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalEPhjRNS0_24MigrationAuthorityRecordERNS0_26MigrationAuthorityMetadataE$",
+      "targetPatterns": [
+        "^_ZThn20_N9rangelink10production20EspProtectedNvsStore18writeAuthoritySlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationAuthorityStore57consumePristineCompatibilityBootstrapPermitWithWorkingSetERNS0_45MigrationPristineCompatibilityBootstrapPermitENS0_21LegacyOtaBridgeActionENS0_32MigrationPristineMutationPurposeERKNS0_23LegacyOtaBridgeIdentityEyyNS0_33LegacyOtaBridgeDurableStageStatusEhyPhjPv$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production26EspLegacyOtaBridgePlatform45consumePristineCompatibilityMutationAdmissionERKNS0_23LegacyOtaBridgeIdentityENS0_21LegacyOtaBridgeActionENS0_32MigrationPristineMutationPurposeENS0_33LegacyOtaBridgeDurableStageStatusEhyyyyyPKNS0_30MigrationLifecycleRootIdentityE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch14persistCurrentERNS0_27MigrationLifecycleBlobStoreEb$",
+      "targetPatterns": [
+        "^_ZThn28_N9rangelink10production20EspProtectedNvsStore17readLifecycleSlotEhPhjRj$",
+        "^_ZThn28_N9rangelink10production20EspProtectedNvsStore18writeLifecycleSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch4loadERNS0_27MigrationLifecycleBlobStoreEPKh$",
+      "targetPatterns": [
+        "^_ZThn28_N9rangelink10production20EspProtectedNvsStore17readLifecycleSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller17finishAndReadbackERNS0_26VerifiedRole1RescueInstallE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10abortFlashEv$",
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps11finishFlashEPh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller18beginPreparedFlashEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10beginFlashERKNS0_20OtaPartitionIdentityEm$",
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps16armFlashMutationERKNS0_20OtaPartitionIdentityE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller22requireRecoveryRestartEb$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10abortFlashEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller27readAndValidateFullReadbackEPKhRNS0_31Role1RescueFullReadbackEvidenceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps12fullReadbackERKNS0_20OtaPartitionIdentityEmRNS0_31Role1RescueFullReadbackEvidenceE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller31recoverPreparedFromFullReadbackERNS0_26VerifiedRole1RescueInstallE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10abortFlashEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller5resetEb$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10abortFlashEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller5writeEmPKhj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps10writeFlashEmPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30ProductionRole1RescueInstaller7prepareERKNS0_22Role1RescueInstallPlanE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps12reserveFlashERKNS0_20OtaPartitionIdentityEm$",
+        "^_ZN9rangelink10production34EspRole1RescueInstallerPlatformOps23observeRunningPartitionERNS0_20OtaPartitionIdentityE$",
+        "^_ZNK9rangelink10production34EspRole1RescueInstallerPlatformOps14resourcesReadyEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31AtomicLegacyOtaBridgeStageStore16repairRedundancyERNS0_29LegacyOtaBridgeStageBlobStoreEPhj$",
+      "targetPatterns": [
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore20readLegacyBridgeSlotEhPhjRj$",
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore21writeLegacyBridgeSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31AtomicLegacyOtaBridgeStageStore27recoverFirstWriteAuthorizedERNS0_29LegacyOtaBridgeStageBlobStoreENS0_33LegacyOtaBridgeDurableStageStatusERKNS0_31VerifiedLegacyOtaBridgeEvidenceEPhj$",
+      "targetPatterns": [
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore20readLegacyBridgeSlotEhPhjRj$",
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore21writeLegacyBridgeSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31AtomicLegacyOtaBridgeStageStore4loadERNS0_29LegacyOtaBridgeStageBlobStoreEPhjRNS0_38LegacyOtaBridgeDurableStageObservationE$",
+      "targetPatterns": [
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore20readLegacyBridgeSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31AtomicLegacyOtaBridgeStageStore6commitERNS0_29LegacyOtaBridgeStageBlobStoreENS0_33LegacyOtaBridgeDurableStageStatusERKNS0_23LegacyOtaBridgeIdentityEPKNS0_30MigrationLifecycleRootIdentityEPhj$",
+      "targetPatterns": [
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore20readLegacyBridgeSlotEhPhjRj$",
+        "^_ZThn32_N9rangelink10production20EspProtectedNvsStore21writeLegacyBridgeSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31Role1CutoverParkingOrchestrator23preflightInitialRequestERKNS0_39Role1CutoverParkingAuthenticatedRequestERNS0_33Role1CutoverParkingEvidenceSourceERNS0_28Role1CutoverParkingWorkspaceERNS0_29AtomicMigrationAuthorityStoreERNS0_27MigrationAuthorityBlobStoreERNS0_31MigrationAuthorityCommitJournalERNS0_24MigrationAuthorityRecordERNS0_26MigrationAuthorityMetadataERNS0_29AtomicMigrationLifecycleLatchERNS0_27MigrationLifecycleBlobStoreERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreERNS0_16OtaJournalRecordEPhj$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource24issueRuntimeAndLifecycleERNS0_29AtomicMigrationAuthorityStoreERNS0_24MigrationRuntimeEvidenceERNS0_29MigrationLifecycleAttestationE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource30issueVerifiedOperationalTargetERKNS0_24MigrationAuthorityRecordERKNS0_26MigrationAuthorityMetadataEPKNS0_32MigrationOperationalIntentRecordERKNS0_13OtaManifestV2ERKNS0_14OtaReceiptLinkERNS0_30VerifiedRole1OperationalTargetE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31Role1CutoverParkingOrchestrator7advanceERKNS0_39Role1CutoverParkingAuthenticatedRequestERNS0_33Role1CutoverParkingEvidenceSourceERNS0_34Role1RescueMaintenanceBootSelectorERNS0_28Role1CutoverParkingWorkspaceEPKhjPhj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production48ProductionRole1MigrationConsumedLiveRootVerifier23verifyConsumedLiveRootsERKNS0_29Role1MigrationTransportRecordE$",
+        "^_ZNK9rangelink10production48ProductionRole1MigrationConsumedLiveRootVerifier10lastStatusEv$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource12issueRuntimeERNS0_29AtomicMigrationAuthorityStoreERNS0_24MigrationRuntimeEvidenceE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource24issueRuntimeAndLifecycleERNS0_29AtomicMigrationAuthorityStoreERNS0_24MigrationRuntimeEvidenceERNS0_29MigrationLifecycleAttestationE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource28issueRuntimeAndCommitCapsuleERNS0_29AtomicMigrationAuthorityStoreERNS0_24MigrationRuntimeEvidenceERNS0_23V5LoadedCapsuleEvidenceE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production43ProductionRole1CutoverParkingEvidenceSource30issueVerifiedOperationalTargetERKNS0_24MigrationAuthorityRecordERKNS0_26MigrationAuthorityMetadataEPKNS0_32MigrationOperationalIntentRecordERKNS0_13OtaManifestV2ERKNS0_14OtaReceiptLinkERNS0_30VerifiedRole1OperationalTargetE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production34Role1ReplayFloorCatchUpCoordinator13finishCatchUpERKNS0_31Role1MigrationReplayFloorExportERKNS0_22V5LegacySourceIdentityEhyyRNS0_41Role1MigrationReplayFloorMergeObservationE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch47recoverOrCommitRescueVerifiedReplayFloorCatchUpERNS0_38Role1ReplayFloorLifecycleCatchUpPermitERNS0_23MigrationLifecycleStateE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production34Role1RescueMaintenanceBootSelector6selectERNS0_49MigrationRescueMaintenanceBootSelectionCapabilityE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_137EspRole1RescueMaintenanceBootSelector14applySelectionERKNS0_35Role1RescueMaintenanceBootSelectionE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36AtomicRole1MigrationTransportJournal15commitCandidateERNS0_39Role1MigrationTransportJournalBlobStoreERNS0_29Role1MigrationTransportRecordES5_$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production42EspRole1MigrationTransportJournalBlobStore31readRole1MigrationTransportSlotEhPhjRj$",
+        "^_ZN9rangelink10production42EspRole1MigrationTransportJournalBlobStore32writeRole1MigrationTransportSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36AtomicRole1MigrationTransportJournal28consumeFinalReplayFloorMergeERNS0_39Role1MigrationTransportJournalBlobStoreERNS0_38Role1MigrationReplayFloorMergeVerifierERNS0_29Role1MigrationTransportRecordE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34Role1ReplayFloorCatchUpCoordinator32recoverOrConsumeReplayFloorMergeERKNS0_31Role1MigrationReplayFloorExportERNS0_41Role1MigrationReplayFloorMergeObservationE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter10advanceOneERNS0_21AtomicPersistentStore12ScratchLeaseE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl29cutoverParkingBoundaryLatchedEv$",
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl29cutoverParkingRuntimeTornDownEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter26acceptAuthenticatedCutoverERKNS0_11LanEnvelopeEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingENS0_28Role1MaintenanceIngressPlaneE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_N9rangelink10production33ProductionRole1MigrationSubsystem4Impl27enterCutoverParkingBoundaryERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl29cutoverParkingBoundaryLatchedEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter5beginERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_20EspProtectedNvsStoreERNS0_21AtomicOtaJournalStoreERNS0_36AtomicRole1MigrationTransportJournalERNS0_42EspRole1MigrationTransportJournalBlobStoreERNS0_29AtomicMigrationLifecycleLatchERNS0_29AtomicMigrationAuthorityStoreERNS0_20AtomicV5CapsuleStoreERNS0_32Role1CutoverParkingWriterBarrierERNS4_12ScratchLeaseE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_N9rangelink10production33ProductionRole1MigrationSubsystem4Impl29recoverCutoverParkingBoundaryERNS0_33Role1CutoverParkingRecoveryPermitE$",
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl29cutoverParkingBoundaryLatchedEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport10initializeEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort10initializeEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport10receiveRawEPKhjyRj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort10receiveRawEPKhjyRj$",
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort23recoveryRestartRequiredEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport15pumpExactOutputERNS0_29Role1MigrationTlsExactWriteIoERNS0_34Role1MigrationTlsReciprocalCloseIoE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort14pumpExactWriteERNS0_29Role1MigrationTlsExactWriteIoE$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort15beginExactWriteERNS0_28Role1MigrationExactWritePumpE$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort19pumpReciprocalCloseERNS0_34Role1MigrationTlsReciprocalCloseIoE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport16mapServiceStatusENS0_36Role1MigrationTransportServiceStatusE$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort16restartPermittedEv$",
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort23recoveryRestartRequiredEv$",
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport18acceptStickyResumeEPKhjS3_yy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort12acceptResumeEPKhjS3_yy$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport24bindBridgeOwnedWorkspaceERNS0_36Role1MigrationTransportWireWorkspaceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort17bindWireWorkspaceERNS0_36Role1MigrationTransportWireWorkspaceE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport29acceptNormalAuthenticatedOpenEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEbyyNS0_28Role1MaintenanceIngressPlaneE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort13acceptInitialEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEyyNS0_28Role1MaintenanceIngressPlaneE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport32preflightNormalAuthenticatedOpenEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEyyNS0_28Role1MaintenanceIngressPlaneE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort16preflightInitialEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEyyNS0_28Role1MaintenanceIngressPlaneE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport35abandonServiceBeforePumpDestructionEy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort10disconnectEy$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production36ProductionRole1MigrationLanTransport4tickEy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanServicePort4tickEy$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production37ProductionRole1MigrationRuntimeFacade16abortAttemptOnceEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation19abortRole1MigrationERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production37ProductionRole1MigrationRuntimeFacade17openAuthenticatedERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEPKhjy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation29deriveSignedRescueInstallPlanERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEERKNS0_13OtaManifestV2ERNS0_22Role1RescueInstallPlanE$",
+        "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation31prepareRescueInstallPublicationERKNS_4core10FixedBytesILj16EEERNS0_33ProductionRole1MigrationPlanOwnerE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production37ProductionRole1MigrationRuntimeFacade7publishEb$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation28publishVerifiedRescueInstallERKNS_4core10FixedBytesILj16EEERNS0_33ProductionRole1MigrationPlanOwnerE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationBootReconciler9reconcileERNS0_29Role1MigrationTransportRecordERNS0_24MigrationAuthorityRecordERNS0_26MigrationAuthorityMetadataERNS0_16OtaJournalRecordEPKNS0_18OtaTerminalReceiptEPNS0_26VerifiedOtaTerminalReceiptEPNS0_23V5LoadedCapsuleEvidenceE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production48ProductionRole1MigrationConsumedLiveRootVerifier23verifyConsumedLiveRootsERKNS0_29Role1MigrationTransportRecordE$",
+        "^_ZNK9rangelink10production48ProductionRole1MigrationConsumedLiveRootVerifier10lastStatusEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps18reserveInitialOpenERKNS0_11LanEnvelopeERKNS0_23LanMigrationOpenRequestEPKhRKNS0_36Role1MigrationInitialOpenObservationEyNS0_28Role1MaintenanceIngressPlaneERNS0_34Role1MigrationTransportPreparationE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl26enterV4ReservationBoundaryERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps22recoverPreFreezeIntentERKNS0_38Role1MigrationTransportPreFreezeIntentERNS0_34Role1MigrationTransportPreparationE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZNK9rangelink10production33ProductionRole1MigrationSubsystem4Impl35stickyPreFreezeRecoveryBoundaryLiveERKNS0_38Role1MigrationTransportPreFreezeIntentE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps23revalidateFrozenSessionERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZNK9rangelink10production33ProductionRole1MigrationSubsystem4Impl17frozenSessionLiveERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps24authenticateStickyResumeERKNS0_11LanEnvelopeERKNS0_25LanMigrationResumeRequestEPKhjS9_RKNS0_38Role1MigrationTransportCampaignBindingENS0_28Role1MaintenanceIngressPlaneEyyRNS0_37Role1MigrationStickyResumeObservationE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl30bindStickyAuthenticatedSessionERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps24observeFrozenLocalHealthERKNS_4core10FixedBytesILj16EEERNS0_14OtaLocalHealthE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl24observeFrozenLocalHealthERKNS_4core10FixedBytesILj16EEERNS0_14OtaLocalHealthE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps26makeFrozenOutboundEnvelopeENS0_14LanMessageTypeERKNS_4core10FixedBytesILj16EEEyRKNS0_41Role1MigrationAuthenticatedSessionBindingERNS0_19LanOutboundEnvelopeE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn4_N9rangelink10production33ProductionRole1MigrationSubsystem4Impl10randomUuidERNS_4core10FixedBytesILj16EEE$",
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn4_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl24trustedEpochMillisecondsEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps26observeInitialOpenReadOnlyERKNS0_11LanEnvelopeERKNS0_23LanMigrationOpenRequestERKNS0_41Role1MigrationAuthenticatedSessionBindingENS0_28Role1MaintenanceIngressPlaneERNS0_36Role1MigrationInitialOpenObservationE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZNK9rangelink10production33ProductionRole1MigrationSubsystem4Impl30normalAuthenticatedBindingLiveERKNS0_41Role1MigrationAuthenticatedSessionBindingE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps29bindFreshAuthenticatedAttemptERKNS0_29Role1MigrationTransportRecordERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEy$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl39bindStickyAuthenticatedTransportAttemptERKNS0_29Role1MigrationTransportRecordERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEy$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps30beginAuthenticatedWriterFreezeERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl22freezeAllNormalWritersERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31finishAuthenticatedWriterFreezeERKNS_4core10FixedBytesILj16EEEb$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl19finishFrozenSessionERKNS_4core10FixedBytesILj16EEEb$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31rejectFreshAuthenticatedAttemptEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl41rejectStickyAuthenticatedTransportAttemptEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31serializeFreshMandatorySnapshotERKNS0_19LanOutboundEnvelopeEyPhjRj$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZNK9rangelink10production33ProductionRole1MigrationSubsystem4Impl17frozenSessionLiveERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production39AtomicRole1CompatibilityCheckpointStore13writeMirroredERNS0_37Role1CompatibilityCheckpointBlobStoreERKNS0_34Role1CompatibilityCheckpointRecordERNS0_36Role1CompatibilityCheckpointMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1CompatibilityCheckpointBlobStore18readCheckpointSlotEhPhjRj$",
+        "^_ZN9rangelink10production40EspRole1CompatibilityCheckpointBlobStore19writeCheckpointSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production39AtomicRole1CompatibilityCheckpointStore4loadERNS0_37Role1CompatibilityCheckpointBlobStoreERNS0_34Role1CompatibilityCheckpointRecordERNS0_36Role1CompatibilityCheckpointMetadataE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1CompatibilityCheckpointBlobStore18readCheckpointSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps22endAuthenticatedFreezeERKNS_4core10FixedBytesILj16EEENS0_28Role1NormalWriterDispositionE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production38ProductionRole1MigrationLanPlatformOps13releaseFrozenERKNS_4core10FixedBytesILj16EEENS0_28Role1NormalWriterDispositionE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps24beginAuthenticatedFreezeERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production38ProductionRole1MigrationLanPlatformOps19revalidateAndFreezeERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production38ProductionRole1MigrationLanPlatformOps16revalidateFrozenERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps26observeFrozenCompatibilityERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreERNS4_12ScratchLeaseERKNS0_16OtaJournalRecordERNS0_18OtaBootObservationERNS0_16OtaImageContractE$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production38ProductionRole1MigrationLanPlatformOps24observeFrozenLocalHealthERKNS_4core10FixedBytesILj16EEERNS0_14OtaLocalHealthE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService10disconnectEy$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService17buildRequiredWireENS0_28Role1MigrationExactWriteKindE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps26makeFrozenOutboundEnvelopeENS0_14LanMessageTypeERKNS_4core10FixedBytesILj16EEEyRKNS0_41Role1MigrationAuthenticatedSessionBindingERNS0_19LanOutboundEnvelopeE$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31serializeFreshMandatorySnapshotERKNS0_19LanOutboundEnvelopeEyPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService20abandonActiveAttemptEyNS0_36Role1MigrationTransportServiceStatusE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production35ProductionRole1MigrationRuntimePort23disconnectAuthenticatedERKNS0_41Role1MigrationAuthenticatedSessionBindingEy$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService20mapRuntimeOpenResultENS0_27Role1MigrationRuntimeStatusE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31rejectFreshAuthenticatedAttemptEv$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort14terminalResultERNS0_28Role1MigrationTerminalResultE$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService20onExactWriteCompleteENS0_28Role1MigrationExactWriteKindE$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService21initializeFromJournalEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps22recoverPreFreezeIntentERKNS0_38Role1MigrationTransportPreFreezeIntentERNS0_34Role1MigrationTransportPreparationE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService22advanceCompletedStagesEv$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService22pumpRequiredExactWriteERNS0_29Role1MigrationTlsExactWriteIoE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps23revalidateFrozenSessionERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService23beginRequiredExactWriteERNS0_28Role1MigrationExactWritePumpE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps23revalidateFrozenSessionERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService28receiveRawAuthenticatedBytesEPKhjyRj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production35ProductionRole1MigrationRuntimePort25receiveAuthenticatedBytesERKNS0_41Role1MigrationAuthenticatedSessionBindingEPKhjyRj$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps23revalidateFrozenSessionERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort14terminalResultERNS0_28Role1MigrationTerminalResultE$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService30acceptAuthenticatedInitialOpenEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEyyNS0_28Role1MaintenanceIngressPlaneE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production35ProductionRole1MigrationRuntimePort17openAuthenticatedERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEPKhjy$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps18reserveInitialOpenERKNS0_11LanEnvelopeERKNS0_23LanMigrationOpenRequestEPKhRKNS0_36Role1MigrationInitialOpenObservationEyNS0_28Role1MaintenanceIngressPlaneERNS0_34Role1MigrationTransportPreparationE$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps26observeInitialOpenReadOnlyERKNS0_11LanEnvelopeERKNS0_23LanMigrationOpenRequestERKNS0_41Role1MigrationAuthenticatedSessionBindingENS0_28Role1MaintenanceIngressPlaneERNS0_36Role1MigrationInitialOpenObservationE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService33preflightAuthenticatedInitialOpenEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingEyyNS0_28Role1MaintenanceIngressPlaneE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps26observeInitialOpenReadOnlyERKNS0_11LanEnvelopeERKNS0_23LanMigrationOpenRequestERKNS0_41Role1MigrationAuthenticatedSessionBindingENS0_28Role1MaintenanceIngressPlaneERNS0_36Role1MigrationInitialOpenObservationE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService31acceptAuthenticatedStickyResumeEPKhjS3_yy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production35ProductionRole1MigrationRuntimePort17openAuthenticatedERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEPKhjy$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps24authenticateStickyResumeERKNS0_11LanEnvelopeERKNS0_25LanMigrationResumeRequestEPKhjS9_RKNS0_38Role1MigrationTransportCampaignBindingENS0_28Role1MaintenanceIngressPlaneEyyRNS0_37Role1MigrationStickyResumeObservationE$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps29bindFreshAuthenticatedAttemptERKNS0_29Role1MigrationTransportRecordERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEEy$",
+        "^_ZN9rangelink10production38ProductionRole1MigrationLanPlatformOps31rejectFreshAuthenticatedAttemptEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production40ProductionRole1MigrationTransportService4tickEy$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production35ProductionRole1MigrationRuntimePort4tickEy$",
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation13finishAttemptENS0_28Role1NormalWriterDispositionE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps22endAuthenticatedFreezeERKNS_4core10FixedBytesILj16EEENS0_28Role1NormalWriterDispositionE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation19loadFreshLegacyRootERNS0_22V5LegacySourceIdentityERj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation28publishVerifiedRescueInstallERKNS_4core10FixedBytesILj16EEERNS0_33ProductionRole1MigrationPlanOwnerE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation29deriveSignedRescueInstallPlanERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEERKNS0_13OtaManifestV2ERNS0_22Role1RescueInstallPlanE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps24beginAuthenticatedFreezeERKNS0_41Role1MigrationAuthenticatedSessionBindingERKNS_4core10FixedBytesILj16EEE$",
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$",
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps26observeFrozenCompatibilityERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreERNS4_12ScratchLeaseERKNS0_16OtaJournalRecordERNS0_18OtaBootObservationERNS0_16OtaImageContractE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation29verifyCompletedMigrationStateEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation31prepareRescueInstallPublicationERKNS_4core10FixedBytesILj16EEERNS0_33ProductionRole1MigrationPlanOwnerE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production43Role1RescueValidationBootRetryAuthorization7consumeERNS0_36TrustedRole1MigrationPlanCoordinatorERNS0_21AtomicOtaJournalStoreERNS0_19OtaJournalBlobStoreEyRKNS0_16OtaJournalRecordEPKhSC_Phj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production33ProductionRole1MigrationSubsystem45consumeRescueValidationBootRetryAuthorizationEPKvyyyyPKh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore34readRole1CutoverParkingRequestSlotEhPhjRj$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend4readEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore35writeRole1CutoverParkingRequestSlotEhPKhj$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5closeEv$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5stageEhPKhj$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend6commitEv$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend9freshOpenEv$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZNK9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5readyEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore3endEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5closeEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore5beginEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend9freshOpenEv$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZNK9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5readyEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production48ProductionRole1MigrationConsumedLiveRootVerifier23verifyConsumedLiveRootsERKNS0_29Role1MigrationTransportRecordE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production36ProductionRole1CutoverParkingAdapter28readyForAuthenticatedCutoverEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn8_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl29cutoverParkingBoundaryLatchedEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production36ProductionRole1MigrationLanTransport25serviceAttemptMayBeActiveEv$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort5stateEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production40ProductionRole1MigrationTransportService23recoveryRestartRequiredEv$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production35ProductionRole1MigrationRuntimePort23recoveryRestartRequiredEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore5readyEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZNK9rangelink10production12_GLOBAL__N_136EspRole1CutoverParkingRequestBackend5readyEv$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/lan_protocol\\.cpp:_ZN9rangelink10production12_GLOBAL__N_118parsePayloadObjectINS0_23LanMigrationOpenRequestEPFNS0_9LanStatusERNS1_10JsonCursorEPKhjRS3_RmEEES4_NS0_9JsonSliceERT_mT0_\\$constprop\\$0$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/lan_protocol\\.cpp:_ZN9rangelink10production12_GLOBAL__N_124migrationOpenFieldParserERNS1_10JsonCursorEPKhjRNS0_23LanMigrationOpenRequestERm$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/lan_protocol\\.cpp:_ZN9rangelink10production12_GLOBAL__N_118parsePayloadObjectINS0_30LanRegistrationDecisionRequestEPFNS0_9LanStatusERNS1_10JsonCursorEPKhjRS3_RmEEES4_NS0_9JsonSliceERT_mT0_\\$constprop\\$0$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/lan_protocol\\.cpp:_ZN9rangelink10production12_GLOBAL__N_131registrationDecisionFieldParserERNS1_10JsonCursorEPKhjRNS0_30LanRegistrationDecisionRequestERm$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_authority\\.cpp:_ZN9rangelink10production12_GLOBAL__N_117inspectCommitSlotERNS0_31MigrationAuthorityCommitJournalEhPhjRNS1_20CommitSlotInspectionE$",
+      "targetPatterns": [
+        "^_ZThn24_N9rangelink10production20EspProtectedNvsStore14readCommitSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_authority\\.cpp:_ZN9rangelink10production12_GLOBAL__N_118selectCommitRecordERNS0_31MigrationAuthorityCommitJournalEPhjRNS0_30MigrationAuthorityCommitRecordERhRNS1_26AuthorityPrivateWorkingSetE\\$constprop\\$0$",
+      "targetPatterns": [
+        "^_ZThn24_N9rangelink10production20EspProtectedNvsStore14readCommitSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_authority\\.cpp:_ZN9rangelink10production12_GLOBAL__N_119persistCommitRecordERNS0_31MigrationAuthorityCommitJournalEhRKNS0_30MigrationAuthorityCommitRecordEPhj$",
+      "targetPatterns": [
+        "^_ZThn24_N9rangelink10production20EspProtectedNvsStore14readCommitSlotEhPhjRj$",
+        "^_ZThn24_N9rangelink10production20EspProtectedNvsStore15writeCommitSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_authority\\.cpp:_ZN9rangelink10production12_GLOBAL__N_120inspectAuthoritySlotERNS0_27MigrationAuthorityBlobStoreEhPhjRNS1_23AuthoritySlotInspectionE$",
+      "targetPatterns": [
+        "^_ZThn20_N9rangelink10production20EspProtectedNvsStore17readAuthoritySlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_operational_intent\\.cpp:_ZN9rangelink10production12_GLOBAL__N_116writeAndReadbackERNS0_35MigrationOperationalIntentBlobStoreEhPKh$",
+      "targetPatterns": [
+        "^_ZThn36_N9rangelink10production20EspProtectedNvsStore25readOperationalIntentSlotEhPhjRj$",
+        "^_ZThn36_N9rangelink10production20EspProtectedNvsStore26writeOperationalIntentSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/migration_operational_intent\\.cpp:_ZN9rangelink10production12_GLOBAL__N_18readSlotERNS0_35MigrationOperationalIntentBlobStoreEhRNS1_15SlotObservationE$",
+      "targetPatterns": [
+        "^_ZThn36_N9rangelink10production20EspProtectedNvsStore25readOperationalIntentSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/ota_journal\\.cpp:_ZN9rangelink10production12_GLOBAL__N_111inspectSlotERNS0_19OtaJournalBlobStoreENS0_21OtaJournalStorageSlotEPhRNS1_14SlotInspectionE$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/ota_journal\\.cpp:_ZN9rangelink10production21AtomicOtaJournalStore15commitCandidateERNS0_19OtaJournalBlobStoreERNS0_16OtaJournalRecordERKS4_\\$part\\$0\\$constprop\\$0$",
+      "targetPatterns": [
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore15readJournalSlotENS0_21OtaJournalStorageSlotEPhjRj$",
+        "^_ZThn12_N9rangelink10production20EspProtectedNvsStore16writeJournalSlotENS0_21OtaJournalStorageSlotEPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production36ProductionRole1MigrationLanTransport24initialOpenJournalAbsentEv$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort24initialOpenJournalAbsentEv$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZNK9rangelink10production36ProductionRole1MigrationLanTransport25initialOpenCommitEvidenceERKNS_4core10FixedBytesILj16EEES6_PKhPh$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production38ProductionRole1MigrationLanServicePort25initialOpenCommitEvidenceERKNS_4core10FixedBytesILj16EEES6_PKhPh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl22initializeReceiptStateEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZThn12_NK9rangelink10production33ProductionRole1MigrationSubsystem4Impl28crossImageMaintenancePresentEv$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl25processMaintenanceCutoverERKNS0_11LanEnvelopeEPKhjb$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter26acceptAuthenticatedCutoverERKNS0_11LanEnvelopeEPKhjRKNS0_41Role1MigrationAuthenticatedSessionBindingENS0_28Role1MaintenanceIngressPlaneE$",
+        "^_ZNK9rangelink10production36ProductionRole1CutoverParkingAdapter28readyForAuthenticatedCutoverEv$",
+        "^_ZNK9rangelink10production36ProductionRole1CutoverParkingAdapter36maintenanceAdmissionDownstreamAnchorERbPh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl34recoverPendingMaintenanceAdmissionEv$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production36ProductionRole1CutoverParkingAdapter36maintenanceAdmissionDownstreamAnchorERbPh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl35completePendingMaintenanceAdmissionERKNS0_23LanMaintenanceAdmissionE$",
+      "targetPatterns": [
+        "^_ZNK9rangelink10production36ProductionRole1CutoverParkingAdapter34maintenanceAdmissionCommitEvidenceERKNS0_23LanMaintenanceAdmissionEPh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl11closeClientEbb$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production36ProductionRole1CutoverParkingAdapter35authenticatedCutoverResultUncertainERKNS_4core10FixedBytesILj16EEE$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl12onTxCompleteENS0_12_GLOBAL__N_16TxKindERKNS_4core10FixedBytesILj16EEEy\\$part\\$0$",
+      "targetPatterns": [
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore18readLanReceiptSlotEhPhjRj$",
+        "^_ZThn40_N9rangelink10production20EspProtectedNvsStore19writeLanReceiptSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production28ProductionMigrationBootGuard4ImplD2Ev$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production12_GLOBAL__N_140scrubRole2AuthenticatedInstallWorkingSetEPvS2_j$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production12_GLOBAL__N_142releaseRole2AuthenticatedInstallWorkingSetEPvS2_$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_ota\\.cpp:_ZN9rangelink10production12_GLOBAL__N_124hashActivePersistentRootERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreEPhjS6_Rj$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production32Role1CutoverParkingResourceOwner5clearEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_120scrubCutoverInternalEPvS2_j$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_122releaseCutoverInternalEPvS2_$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production32Role1CutoverParkingResourceOwner7reserveERKNS1_10OperationsEj$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_120scrubCutoverInternalEPvS2_j$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_123allocateCutoverInternalEPvj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production37Role1CutoverParkingAdapterMemoryArena12clearWorkingEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZN9rangelink10production12_GLOBAL__N_131destroyCutoverParkingWorkingSetEPvS2_j$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_migration_boot_reconciler\\.cpp:_ZN9rangelink10production12_GLOBAL__N_122inspectCurrentV4SourceERNS0_21AtomicPersistentStoreERNS2_12ScratchLeaseERNS0_14StateBlobStoreERNS0_15PersistentStateERKNS0_29Role1MigrationTransportRecordERNS0_22V5LegacySourceIdentityE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_migration_continuation\\.cpp:_ZN9rangelink10production41ProductionRole1MigrationLocalContinuation19runOwnerPublicationERNS0_33ProductionRole1MigrationPlanOwnerEb\\$part\\$0$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps25revalidateFrozenAuthorityERKNS_4core10FixedBytesILj16EEE$",
+        "^_ZN9rangelink10production40EspRole1MigrationContinuationPlatformOps26observeFrozenCompatibilityERNS0_15PersistentStateERNS0_21AtomicPersistentStoreERNS0_14StateBlobStoreERNS4_12ScratchLeaseERKNS0_16OtaJournalRecordERNS0_18OtaBootObservationERNS0_16OtaImageContractE$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl23quiesceAllNormalWritersEv$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production18ProductionUwbRadio20stopAndZeroizeRecordEh$",
+        "^lib/rangelink_production/src/platform_lan\\.cpp:_ZN9rangelink10production19ProductionLanBridge4Impl20stopAndZeroizeRecordEh$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/platform_role1_migration_subsystem\\.cpp:_ZN9rangelink10production33ProductionRole1MigrationSubsystem4Impl38preflightRescueValidationWriteRecoveryERNS0_21AtomicPersistentStore12ScratchLeaseE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_cutover_parking_request_store\\.cpp:_ZN9rangelink10production12_GLOBAL__N_114writeAndVerifyERNS0_35Role1CutoverParkingRequestBlobStoreEhPKh$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore34readRole1CutoverParkingRequestSlotEhPhjRj$",
+        "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore35writeRole1CutoverParkingRequestSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_cutover_parking_request_store\\.cpp:_ZN9rangelink10production12_GLOBAL__N_17inspectERNS0_35Role1CutoverParkingRequestBlobStoreEhRNS1_10InspectionENS0_32Role1CutoverParkingRequestStatusE\\$constprop\\$0$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production46FreshCommitRole1CutoverParkingRequestBlobStore34readRole1CutoverParkingRequestSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_migration_transport_journal\\.cpp:_ZN9rangelink10production12_GLOBAL__N_111inspectSlotERNS0_39Role1MigrationTransportJournalBlobStoreEhRNS1_15SlotObservationE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production42EspRole1MigrationTransportJournalBlobStore31readRole1MigrationTransportSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_migration_transport_journal\\.cpp:_ZN9rangelink10production12_GLOBAL__N_121observeDurableJournalERNS0_39Role1MigrationTransportJournalBlobStoreERNS1_21JournalLoadWorkingSetERNS1_29JournalDurableObservationViewE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production42EspRole1MigrationTransportJournalBlobStore31readRole1MigrationTransportSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_replay_floor_catchup\\.cpp:_ZN9rangelink10production12_GLOBAL__N_113readStateSlotERNS0_14StateBlobStoreEhPhjRNS0_15PersistentStateERjS4_$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production20EspProtectedNvsStore8readSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/role1_replay_floor_catchup\\.cpp:_ZN9rangelink10production12_GLOBAL__N_121attestCatchUpBoundaryERNS0_26MigrationLifecycleVerifierERNS0_25MigrationEvidenceVerifierERKNS0_24MigrationAuthorityRecordERKNS0_26MigrationAuthorityMetadataERKNS0_22V5LegacySourceIdentityESE_$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production28EspMigrationEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch24attestMigrationLifecycleERKNS0_30MigrationLifecycleRootIdentityERNS0_23MigrationLifecycleStateE$",
+        "^_ZN9rangelink10production29AtomicMigrationLifecycleLatch38attestRescueVerifiedReplayFloorCatchUpERKNS0_30MigrationLifecycleRootIdentityERKNS0_22V5LegacySourceIdentityES7_RNS0_23MigrationLifecycleStateE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production41ProductionRescueOtaPreTlsEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_migration\\.cpp:_ZN9rangelink10production50ProductionRescueOperationalInstallEvidenceVerifier23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$",
+        "^lib/rangelink_production/src/platform_role1_cutover_parking_adapter\\.cpp:_ZThn20_N9rangelink10production43ProductionRole1CutoverParkingEvidenceSource23verifyMigrationEvidenceENS0_24MigrationEvidencePurposeENS0_20MigrationReceiptKindERKNS0_24MigrationAuthorityRecordE$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/state_capsule_v5\\.cpp:_ZN9rangelink10production12_GLOBAL__N_111inspectSlotERNS0_18V5CapsuleBlobStoreEhPhjRNS0_15PersistentStateERNS1_14SlotInspectionE\\$isra\\$0$",
+      "targetPatterns": [
+        "^_ZThn16_N9rangelink10production20EspProtectedNvsStore15readCapsuleSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/trusted_role1_migration_plan\\.cpp:_ZN9rangelink10production39AtomicRole1CompatibilityCheckpointStore16repairRedundancyERNS0_37Role1CompatibilityCheckpointBlobStoreE\\$part\\$0$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production40EspRole1CompatibilityCheckpointBlobStore18readCheckpointSlotEhPhjRj$",
+        "^_ZN9rangelink10production40EspRole1CompatibilityCheckpointBlobStore19writeCheckpointSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production27recoverOwnerRecoveryJournalERNS0_22OwnerRecoveryBlobStoreEPhj$",
+      "targetPatterns": [
+        "^_ZThn52_N9rangelink10production20EspProtectedNvsStore21readOwnerRecoverySlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/owner_recovery\\.cpp:_ZN9rangelink10production12_GLOBAL__N_127writeOwnerRecoveryAndVerifyERNS0_22OwnerRecoveryBlobStoreEhPKhPh$",
+      "targetPatterns": [
+        "^_ZThn52_N9rangelink10production20EspProtectedNvsStore21readOwnerRecoverySlotEhPhjRj$",
+        "^_ZThn52_N9rangelink10production20EspProtectedNvsStore22writeOwnerRecoverySlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production25loadTlsIdentityCredentialERNS0_30TlsIdentityCredentialBlobStoreEhRKNS0_21TlsIdentityDescriptorERNS0_21TlsIdentityCredentialEPhj$",
+      "targetPatterns": [
+        "^_ZThn60_N9rangelink10production20EspProtectedNvsStore29readTlsIdentityCredentialSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production38writeTlsIdentityCredentialWithReadbackERNS0_30TlsIdentityCredentialBlobStoreEhRKNS0_21TlsIdentityCredentialEPhj$",
+      "targetPatterns": [
+        "^_ZThn60_N9rangelink10production20EspProtectedNvsStore29readTlsIdentityCredentialSlotEhPhjRj$",
+        "^_ZThn60_N9rangelink10production20EspProtectedNvsStore30writeTlsIdentityCredentialSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production30recoverTlsIdentityRotationIntoERNS0_28TlsIdentityRotationBlobStoreEPhjRNS0_27TlsIdentityRotationRecoveryE$",
+      "targetPatterns": [
+        "^_ZThn56_N9rangelink10production20EspProtectedNvsStore27readTlsIdentityRotationSlotEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^lib/rangelink_production/src/tls_identity_rotation\\.cpp:_ZN9rangelink10production12_GLOBAL__N_111writeVerifyERNS0_28TlsIdentityRotationBlobStoreEhPKhPh$",
+      "targetPatterns": [
+        "^_ZThn56_N9rangelink10production20EspProtectedNvsStore27readTlsIdentityRotationSlotEhPhjRj$",
+        "^_ZThn56_N9rangelink10production20EspProtectedNvsStore28writeTlsIdentityRotationSlotEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production31reconcileTlsIdentityRuntimeIntoERNS0_28TlsIdentityRotationBlobStoreERNS0_30TlsIdentityCredentialBlobStoreERNS0_27TlsIdentityActiveStateStoreEPhjRNS0_21TlsIdentityCredentialES7_jRNS0_24TlsIdentityRuntimeResultE$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspPersistentTlsIdentityStateStore21loadActiveTlsIdentityERNS0_21TlsIdentityDescriptorE$",
+        "^_ZN9rangelink10production34EspPersistentTlsIdentityStateStore23commitActiveTlsIdentityERKNS0_21TlsIdentityDescriptorERKNS0_21TlsIdentityCredentialE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production23stageTlsIdentityRuntimeERNS0_28TlsIdentityRotationBlobStoreERNS0_30TlsIdentityCredentialBlobStoreERNS0_27TlsIdentityMaterialVerifierERNS0_25TlsIdentityRotationRecordERKNS0_28TlsIdentityWrappedCredentialEPKhSD_PhjRNS0_21TlsIdentityCredentialESE_j$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production30EspTlsIdentityMaterialVerifier25verifyTlsIdentityMaterialERKNS0_21TlsIdentityCredentialE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26activateTlsIdentityRuntimeERNS0_28TlsIdentityRotationBlobStoreERNS0_30TlsIdentityCredentialBlobStoreERNS0_27TlsIdentityActiveStateStoreERNS0_25TlsIdentityRotationRecordEyyPhjRNS0_21TlsIdentityCredentialES9_j$",
+      "targetPatterns": [
+        "^_ZN9rangelink10production34EspPersistentTlsIdentityStateStore23commitActiveTlsIdentityERKNS0_21TlsIdentityDescriptorERKNS0_21TlsIdentityCredentialE$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26finalizeTlsIdentityRuntimeERNS0_28TlsIdentityRotationBlobStoreERNS0_30TlsIdentityCredentialBlobStoreERNS0_25TlsIdentityRotationRecordEyPhj$",
+      "targetPatterns": [
+        "^_ZThn60_N9rangelink10production20EspProtectedNvsStore30eraseTlsIdentityCredentialSlotEh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production18RegistrationAccess5beginERNS0_23RegistrationAccessStoreE$",
+      "targetPatterns": [
+        "^_ZThn8_N9rangelink10production20EspProtectedNvsStore22readRegistrationAccessEhPhjRj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production18RegistrationAccess9configureEPKh$",
+      "targetPatterns": [
+        "^_ZThn8_N9rangelink10production20EspProtectedNvsStore22readRegistrationAccessEhPhjRj$",
+        "^_ZThn8_N9rangelink10production20EspProtectedNvsStore23writeRegistrationAccessEhPKhj$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production15WifiPowerPolicy5beginERNS0_22WifiPowerSettingsStoreEy$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production20EspProtectedNvsStore21readWifiPowerSettingsEPhRb$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production15WifiPowerPolicy9configureERKNS0_17WifiPowerSettingsEy$",
+      "targetPatterns": [
+        "^_ZThn4_N9rangelink10production20EspProtectedNvsStore21readWifiPowerSettingsEPhRb$",
+        "^_ZThn4_N9rangelink10production20EspProtectedNvsStore22writeWifiPowerSettingsEPKh$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26ProductionBleInboundRecord6acceptEPKhjy$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZN9rangelink10production12_GLOBAL__N_126allocateBleInternalStorageEPvj$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZZN9rangelink10production12_GLOBAL__N_131initializeGattConnectionStorageEPvS2_jENUlS2_S2_E_4_FUNES2_S2_$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZZN9rangelink10production12_GLOBAL__N_131initializeGattConnectionStorageEPvS2_jENUlS2_S2_jE_4_FUNES2_S2_j$"
+      ]
+    },
+    {
+      "callerPattern": "^_ZN9rangelink10production26ProductionBleInboundRecord5resetEv$",
+      "targetPatterns": [
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZZN9rangelink10production12_GLOBAL__N_131initializeGattConnectionStorageEPvS2_jENUlS2_S2_E_4_FUNES2_S2_$",
+        "^lib/rangelink_production/src/platform_ble\\.cpp:_ZZN9rangelink10production12_GLOBAL__N_131initializeGattConnectionStorageEPvS2_jENUlS2_S2_jE_4_FUNES2_S2_j$"
+      ]
+    }
+  ],
+  "knownProjectCeilingBytes": 8192,
+  "loopSafetyFloorBytes": 4096,
+  "maxReachableFrameBytes": 1024,
+  "projectTranslationUnitCount": 91,
+  "projectTranslationUnitSetSha256": "3fa47325ef455e6dcd17f9d725755b49f2450a99f19588b63248caff15fe7fdf",
+  "requiredFunctionPatterns": [
+    "^size_t getArduinoLoopTaskStackSize\\(\\)$",
+    "ProductionRole1MigrationSubsystem::reconcileBoot"
+  ],
+  "role": 1,
+  "schema": "rangelink.production-stack-contract.v2",
+  "startupRomLinkerSha256": "0a5891603311f260fdf9732cea8e58b4aa6fb118b8b5732c44caf2068ad61ae8",
+  "startupSourceSha256": "98447f9e3562015bce39337d4f15e35e739f40c1e63d97aec72b25d62de98a44",
+  "startupStackBytes": 11264,
+  "taskStackBytes": 16384,
+  "unreachableLargeFramePatterns": []
+}

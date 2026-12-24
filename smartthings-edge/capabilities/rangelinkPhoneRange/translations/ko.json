@@ -1,0 +1,35 @@
+{
+  "tag": "ko",
+  "label": "휴대폰 거리",
+  "attributes": {
+    "distanceCentimeters": {
+      "label": "거리",
+      "displayTemplate": "{{value}} {{unit}}"
+    },
+    "distanceDisplay": {
+      "label": "거리",
+      "displayTemplate": "{{value}}"
+    },
+    "connectionState": {
+      "label": "측정상태",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "측정중"
+          },
+          "stale": {
+            "label": "측정없음"
+          },
+          "offline": {
+            "label": "연결끊김"
+          },
+          "connecting": {
+            "label": "연결중"
+          }
+        }
+      }
+    }
+  },
+  "commands": {}
+}

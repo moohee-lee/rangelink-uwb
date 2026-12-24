@@ -1,0 +1,90 @@
+{
+  "tag": "ko",
+  "label": "연동된 휴대폰",
+  "attributes": {
+    "alias": {
+      "label": "휴대폰 이름",
+      "displayTemplate": "{{value}}"
+    },
+    "recordId": {
+      "label": "휴대폰 항목",
+      "displayTemplate": "{{value}}"
+    },
+    "verificationCode": {
+      "label": "확인번호",
+      "displayTemplate": "{{value}}"
+    },
+    "distanceDisplay": {
+      "label": "거리",
+      "displayTemplate": "{{value}}"
+    },
+    "rowState": {
+      "label": "휴대폰",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "approved": {
+            "label": "연동됨"
+          }
+        }
+      }
+    },
+    "distanceMeters": {
+      "label": "거리",
+      "displayTemplate": "{{value}}"
+    },
+    "connectionState": {
+      "label": "거리 측정 상태",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "측정 중"
+          },
+          "stale": {
+            "label": "측정 없음"
+          },
+          "offline": {
+            "label": "측정 없음"
+          }
+        }
+      }
+    },
+    "securityMode": {
+      "label": "인증 방식",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "productionPsts": {
+            "label": "productionPsts"
+          },
+          "unavailable": {
+            "label": "unavailable"
+          }
+        }
+      }
+    },
+    "rangingQuality": {
+      "label": "측정 품질",
+      "displayTemplate": "{{value}}"
+    },
+    "lastSeen": {
+      "label": "최근 측정 시각",
+      "displayTemplate": "{{value}}"
+    },
+    "rowDisplay": {
+      "label": "휴대폰 · 거리",
+      "displayTemplate": "{{value}}"
+    }
+  },
+  "commands": {
+    "managePhone": {
+      "label": "휴대폰 관리",
+      "arguments": {
+        "action": {
+          "label": "동작"
+        }
+      }
+    }
+  }
+}

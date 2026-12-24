@@ -1,0 +1,20 @@
+{
+  "schema": "rangelink-lan-transition-hash-v1",
+  "algorithm": "SHA-256",
+  "vector": {
+    "name": "upgrade_transition_control",
+    "transition_id": "44444444-4444-4444-8444-444444444444",
+    "pairing_credential_id_hex": "0102030405060708090a0b0c0d0e0f10",
+    "board_id_hex": "2122232425262728292a2b2c2d2e2f30",
+    "controller_epoch": 5,
+    "controller_generation": 6,
+    "board_epoch": 7,
+    "key_id": 8,
+    "credential_generation": 9,
+    "baseline_minor": 0,
+    "target_minor": 1,
+    "preimage_hex": "52616e67654c696e6b2d76322f6c616e2d757067726164652d7472616e736974696f6e444444444444444484444444444444440102030405060708090a0b0c0d0e0f102122232425262728292a2b2c2d2e2f3000000000000000050000000000000006000000000000000700000008000000090001",
+    "sha256_hex": "bb76c7ad49c3558426dda8c3cc84b87dd02f65a45d2e98e6c372221fbae70003",
+    "sha256_base64url": "u3bHrUnDVYQm3ajDzIS4fdAvZaRdLpjmw3IiH7rnAAM"
+  }
+}

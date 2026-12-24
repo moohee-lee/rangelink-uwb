@@ -1,0 +1,13 @@
+name: uwb-registration-terminal
+components:
+  - id: main
+    capabilities:
+      - id: refresh
+        version: 1
+      - id: healthCheck
+        version: 1
+      - id: __NAMESPACE__.registrationStatus
+        version: 1
+    categories: []
+metadata:
+  ocfDeviceType: oic.d.sensor

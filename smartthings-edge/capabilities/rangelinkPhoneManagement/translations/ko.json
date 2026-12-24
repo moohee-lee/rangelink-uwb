@@ -1,0 +1,66 @@
+{
+  "tag": "ko",
+  "label": "RangeLink 휴대폰 관리",
+  "attributes": {
+    "passwordStatus": {
+      "label": "휴대폰 등록 비밀번호",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "notSet": {
+            "label": "SmartThings에서 설정 필요"
+          },
+          "syncing": {
+            "label": "보드에 적용 중"
+          },
+          "configured": {
+            "label": "설정됨"
+          },
+          "error": {
+            "label": "비밀번호와 연결을 확인하세요"
+          }
+        }
+      }
+    },
+    "registeredPhones": {
+      "label": "등록된 휴대폰",
+      "displayTemplate": "{{value}}"
+    },
+    "registrationEvent": {
+      "label": "휴대폰 등록 이벤트",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "added": {
+            "label": "휴대폰 추가"
+          },
+          "approved": {
+            "label": "휴대폰 승인"
+          },
+          "rejected": {
+            "label": "등록 거부"
+          },
+          "expired": {
+            "label": "등록 요청 만료"
+          },
+          "revoked": {
+            "label": "휴대폰 권한 해제"
+          },
+          "deleted": {
+            "label": "휴대폰 삭제"
+          }
+        }
+      }
+    }
+  },
+  "commands": {
+    "deletePhone": {
+      "label": "확인번호로 휴대폰 삭제",
+      "arguments": {
+        "verificationCode": {
+          "label": "휴대폰 확인번호 12자리"
+        }
+      }
+    }
+  }
+}

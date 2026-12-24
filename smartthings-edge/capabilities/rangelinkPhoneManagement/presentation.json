@@ -1,0 +1,79 @@
+{
+  "dashboard": {
+    "states": [],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "label": "Phone registration password",
+      "displayType": "state",
+      "state": {
+        "label": "{{passwordStatus.value}}"
+      }
+    },
+    {
+      "label": "Registered phones",
+      "displayType": "state",
+      "state": {
+        "label": "{{registeredPhones.value}}"
+      }
+    },
+    {
+      "label": "Delete phone by verification code",
+      "displayType": "textField",
+      "textField": {
+        "command": "deletePhone",
+        "argumentType": "string"
+      }
+    },
+    {
+      "label": "Registration event",
+      "displayType": "state",
+      "state": {
+        "label": "{{registrationEvent.value}}"
+      }
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "label": "Registration event",
+        "displayType": "list",
+        "list": {
+          "value": "registrationEvent.value",
+          "valueType": "string",
+          "alternatives": [
+            {
+              "key": "added",
+              "value": "Phone added"
+            },
+            {
+              "key": "approved",
+              "value": "Phone approved"
+            },
+            {
+              "key": "rejected",
+              "value": "Phone rejected"
+            },
+            {
+              "key": "expired",
+              "value": "Request expired"
+            },
+            {
+              "key": "revoked",
+              "value": "Phone access revoked"
+            },
+            {
+              "key": "deleted",
+              "value": "Phone deleted"
+            }
+          ]
+        }
+      }
+    ],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangelinkPhoneManagement",
+  "version": 1
+}

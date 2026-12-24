@@ -1,0 +1,62 @@
+{
+  "tag": "ko",
+  "label": "거리 측정 상태",
+  "attributes": {
+    "distanceMeters": {
+      "label": "거리",
+      "displayTemplate": "{{value}} {{unit}}"
+    },
+    "rangingQuality": {
+      "label": "측정 품질",
+      "displayTemplate": "{{value}}%"
+    },
+    "lastSeen": {
+      "label": "마지막 인증 측정",
+      "displayTemplate": "{{value}}"
+    },
+    "securityMode": {
+      "label": "보안 모드",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "productionPsts": {
+            "label": "인증된 거리 측정"
+          },
+          "diagnosticStaticSts": {
+            "label": "진단용 Static STS"
+          },
+          "unauthenticated": {
+            "label": "미인증"
+          },
+          "unavailable": {
+            "label": "사용 불가"
+          }
+        }
+      }
+    },
+    "connectionState": {
+      "label": "연결",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "connected": {
+            "label": "연결됨"
+          },
+          "reconnecting": {
+            "label": "재연결 중"
+          },
+          "stale": {
+            "label": "측정 신호 대기"
+          },
+          "offline": {
+            "label": "연결 대기"
+          }
+        }
+      }
+    },
+    "distanceDisplay": {
+      "label": "최근 거리",
+      "displayTemplate": "{{value}}"
+    }
+  }
+}

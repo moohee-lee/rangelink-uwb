@@ -1,0 +1,11 @@
+{
+  "name": "rangelink_production",
+  "version": "0.1.0",
+  "description": "Bounded production protocol, persistence, session, LAN and OTA primitives",
+  "build": {
+    "srcFilter": "+<*>"
+  },
+  "dependencies": {
+    "rangelink_core": "*"
+  }
+}

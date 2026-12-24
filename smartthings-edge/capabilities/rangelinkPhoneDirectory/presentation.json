@@ -1,0 +1,14 @@
+{
+  "dashboard": {
+    "states": [],
+    "actions": [],
+    "basicPlus": []
+  },
+  "detailView": [],
+  "automation": {
+    "conditions": [],
+    "actions": []
+  },
+  "id": "__NAMESPACE__.rangelinkPhoneDirectory",
+  "version": 1
+}

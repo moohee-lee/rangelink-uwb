@@ -1,0 +1,47 @@
+{
+  "tag": "en",
+  "label": "Registration status",
+  "attributes": {
+    "alias": {
+      "label": "Phone alias",
+      "displayTemplate": "{{value}}"
+    },
+    "authorizationStatus": {
+      "label": "Authorization",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "unregistered": {
+            "label": "Unregistered"
+          },
+          "pending": {
+            "label": "Pending"
+          },
+          "approved": {
+            "label": "Approved"
+          },
+          "rejected": {
+            "label": "Rejected"
+          },
+          "expired": {
+            "label": "Expired"
+          },
+          "revoked": {
+            "label": "Revoked"
+          },
+          "deleted": {
+            "label": "Deleted"
+          }
+        }
+      }
+    },
+    "credentialGeneration": {
+      "label": "Credential generation",
+      "displayTemplate": "Generation {{value}}"
+    },
+    "verificationCode": {
+      "label": "Verification code",
+      "displayTemplate": "{{value}}"
+    }
+  }
+}

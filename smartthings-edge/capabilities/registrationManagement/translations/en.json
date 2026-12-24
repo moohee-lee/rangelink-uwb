@@ -1,0 +1,16 @@
+{
+  "tag": "en",
+  "label": "Registration management",
+  "attributes": {
+    "managementActions": {
+      "label": "Management actions",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "available": {"label": "Available"},
+          "unavailable": {"label": "Unavailable"}
+        }
+      }
+    }
+  }
+}

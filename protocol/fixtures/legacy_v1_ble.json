@@ -1,0 +1,54 @@
+{
+  "fixture_set": "legacy_v1_ble",
+  "protocol_version": 1,
+  "ble_uuids": {
+    "service": "7a0a0001-7e6d-4f42-9a39-54b83f134001",
+    "board_info": "7a0a0002-7e6d-4f42-9a39-54b83f134001",
+    "session": "7a0a0003-7e6d-4f42-9a39-54b83f134001",
+    "command": "7a0a0004-7e6d-4f42-9a39-54b83f134001",
+    "telemetry": "7a0a0005-7e6d-4f42-9a39-54b83f134001"
+  },
+  "board_address_hex": "0200",
+  "static_sts_key_info_hex": "0708010203040506",
+  "board_info": {
+    "boot_ch5_p10_hex": "0102020001050A01",
+    "configured_ch9_p11_hex": "0102020001090B01"
+  },
+  "session_packets": [
+    {
+      "name": "legacy_ch5_p10_diagnostic_fixture",
+      "session_id": 305419896,
+      "phone_address_hex": "0100",
+      "board_address_hex": "0200",
+      "channel": 5,
+      "preamble_index": 10,
+      "slot_duration_rstu": 2400,
+      "packet_hex": "011234567801000200050A07080102030405060960"
+    },
+    {
+      "name": "legacy_ch9_p11_interop_fixture",
+      "session_id": 305419896,
+      "phone_address_hex": "57D5",
+      "board_address_hex": "0200",
+      "channel": 9,
+      "preamble_index": 11,
+      "slot_duration_rstu": 2400,
+      "packet_hex": "011234567857D50200090B07080102030405060960"
+    }
+  ],
+  "commands": {
+    "stop_hex": "00",
+    "start_hex": "01",
+    "reset_counters_hex": "02"
+  },
+  "telemetry": {
+    "counter_endian_fixture_hex": "0102015A010000000200000003000000D2040000",
+    "expected_state": 2,
+    "expected_cperr": true,
+    "expected_sts_quality": 90,
+    "expected_rim_count": 1,
+    "expected_response_count": 2,
+    "expected_final_count": 3,
+    "expected_distance_mm": 1234
+  }
+}

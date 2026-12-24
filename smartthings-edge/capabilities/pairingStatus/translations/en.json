@@ -1,0 +1,20 @@
+{
+  "tag": "en",
+  "label": "Pairing Status",
+  "attributes": {
+    "pairingStatus": {
+      "label": "Board pairing",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "required": {"label": "Physical code required"},
+          "claiming": {"label": "Claiming"},
+          "paired": {"label": "Paired"},
+          "rejected": {"label": "Claim rejected"},
+          "unavailable": {"label": "Unavailable"}
+        }
+      }
+    },
+    "safeDetail": {"label": "Safe detail", "displayTemplate": "{{value}}"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Pairing Status",
+  "attributes": {
+    "pairingStatus": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": ["required", "claiming", "paired", "rejected", "unavailable"]
+          }
+        },
+        "additionalProperties": false,
+        "required": ["value"]
+      },
+      "enumCommands": []
+    },
+    "safeDetail": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "value": {"type": "string", "minLength": 1, "maxLength": 64}
+        },
+        "additionalProperties": false,
+        "required": ["value"]
+      }
+    }
+  },
+  "commands": {}
+}

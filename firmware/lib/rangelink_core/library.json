@@ -1,0 +1,8 @@
+{
+  "name": "rangelink_core",
+  "version": "0.1.0",
+  "description": "Fixed-capacity portable core state machines for RangeLink firmware",
+  "build": {
+    "srcFilter": "+<*>"
+  }
+}

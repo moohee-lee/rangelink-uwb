@@ -1,0 +1,13 @@
+name: uwb-phone
+components:
+  - id: main
+    capabilities:
+      - id: refresh
+        version: 1
+      - id: healthCheck
+        version: 1
+      - id: __NAMESPACE__.rangelinkPhoneRange
+        version: 1
+    categories: []
+metadata:
+  ocfDeviceType: oic.d.sensor

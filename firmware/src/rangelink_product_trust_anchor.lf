@@ -1,0 +1,13 @@
+[sections:rangelink_product_trust_anchor]
+entries:
+    .rangelink.product_trust_anchor
+
+[scheme:rangelink_product_trust_anchor_default]
+entries:
+    rangelink_product_trust_anchor -> flash_rodata
+
+[mapping:rangelink_product_trust_anchor]
+archive: *
+entries:
+    * (rangelink_product_trust_anchor_default);
+        rangelink_product_trust_anchor -> flash_rodata KEEP()

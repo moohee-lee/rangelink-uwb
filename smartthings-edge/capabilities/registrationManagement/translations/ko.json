@@ -1,0 +1,16 @@
+{
+  "tag": "ko",
+  "label": "등록 관리",
+  "attributes": {
+    "managementActions": {
+      "label": "관리 작업",
+      "displayTemplate": "{{value}}",
+      "i18n": {
+        "value": {
+          "available": {"label": "사용 가능"},
+          "unavailable": {"label": "사용 불가"}
+        }
+      }
+    }
+  }
+}
